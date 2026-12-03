@@ -43,14 +43,15 @@
 \contentsline {section}{\numberline {5.1}Mục tiêu và cấu trúc mạch thực tế}{51}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Thiết kế khối NE555}{52}{section.5.2}%
 \contentsline {section}{\numberline {5.3}Thiết kế khối tích phân}{52}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Đo thực tế bằng DSO138}{52}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Phân tích sai lệch và kết luận}{53}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Ứng dụng thực tế và Kết luận}{54}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Bộ điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}{54}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Nguyên lý tạo xung PWM và phương trình tuyến tính}{54}{subsection.6.1.1}%
-\contentsline {section}{\numberline {6.2}Máy phát hàm phòng thí nghiệm (Function Generator)}{55}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi Điện áp -- Tần số}{56}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Ứng dụng trong đo lường thông số linh kiện và kiểm tra mạch điện tử}{57}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Tổng hợp lựa chọn cấu trúc và linh kiện cho từng ứng dụng}{57}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Kết luận chung và hướng phát triển}{58}{section.6.6}%
-\contentsline {chapter}{Tài liệu tham khảo}{60}{section*.59}%
+\contentsline {section}{\numberline {5.4}Mô phỏng LTspice}{53}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Thi công}{53}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Đo thực tế bằng DSO138}{54}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Phân tích sai lệch}{55}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Ứng dụng thực tế và Kết luận}{57}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}{57}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Máy phát hàm phòng thí nghiệm}{57}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi điện áp -- tần số}{58}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Đo lường và kiểm tra mạch điện tử}{58}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Tổng hợp lựa chọn cấu trúc và linh kiện cho từng ứng dụng}{59}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Kết luận}{59}{section.6.6}%
+\contentsline {chapter}{Tài liệu tham khảo}{61}{section*.62}%

@@ -4,7 +4,7 @@
 
 Để kiểm chứng các công thức giải tích đã chứng minh ở Chương 2 và Chương 3, cả hai cấu trúc mạch được xây dựng dưới dạng sơ đồ OrCAD Capture và tệp mô phỏng Netlist chuẩn của \textbf{Cadence PSpice A/D} \cite{PSpiceRef} sử dụng mô hình đại số thực tế của vi mạch \texttt{LM741} trích xuất từ thư viện \texttt{lm741.lib} (PSpice for TI).
 
-Một điểm kỹ thuật quan trọng khi mô phỏng miền thời gian (\texttt{.TRAN}) cho các mạch tự dao động đối xứng lý tưởng trên SPICE là hiện tượng \textbf{điểm cân bằng siêu bền (Metastable DC Operating Point)}: tại $t = 0$, trình giải xác định điểm tĩnh DC với mọi tụ điện hở mạch, cho nghiệm cân bằng $V(N\_POS1) = V(N\_INV1) = V(VOUT\_SQUARE) = 0\ V$; do mô phỏng số không có tạp âm nhiệt tự nhiên như mạch phần cứng thật, mạch có thể đứng yên tại $0\ V$. Để khởi động dao động tức thời mà không làm sai lệch đáp ứng xác lập, một xung dòng kích cực ngắn \texttt{I\_START} có biên độ $50\ \mu A$, độ rộng $10\ \mu s$ tại $t = 1\ \mu s$ được bơm vào nút không đảo \texttt{N\_POS1}; sau $t = 13\ \mu s$, nguồn dòng hoàn toàn bằng $0\ A$ (tương đương hở mạch tuyệt đối).
+Một điểm kỹ thuật quan trọng khi mô phỏng miền thời gian (\texttt{.TRAN}) cho các mạch tự dao động đối xứng lý tưởng trên SPICE là hiện tượng \textbf{điểm cân bằng siêu bền (Metastable DC Operating Point)}: tại $t = 0$, trình giải xác định điểm tĩnh DC với mọi tụ điện hở mạch, cho nghiệm cân bằng $V(N\_POS1) = V(N\_INV1) = V(VOUT\_SQUARE) = 0\ V$, do mô phỏng số không có tạp âm nhiệt tự nhiên như mạch phần cứng thật, mạch có thể đứng yên tại $0\ V$. Để khởi động dao động tức thời mà không làm sai lệch đáp ứng xác lập, một xung dòng kích cực ngắn \texttt{I\_START} có biên độ $50\ \mu A$, độ rộng $10\ \mu s$ tại $t = 1\ \mu s$ được bơm vào nút không đảo \texttt{N\_POS1}, sau $t = 13\ \mu s$, nguồn dòng hoàn toàn bằng $0\ A$ (tương đương hở mạch tuyệt đối).
 
 \subsection{Netlist PSpice của mạch tạo sóng gián tiếp}
 
@@ -72,7 +72,7 @@ R4 N_POS2      0             10k
 
 \section{Kết quả mô phỏng và phân tích hiệu ứng thực tế của \texorpdfstring{\texttt{LM741}}{LM741}}
 
-Các kết quả mô phỏng mạch chuẩn dưới đây được thực hiện trực tiếp với \textbf{đúng bộ giá trị linh kiện và thiết lập \texttt{.TRAN} trong hai tệp Netlist hiện tại} tại Listing~\ref{lst:indirect_cir} và Listing~\ref{lst:direct_cir}. Bảng~\ref{tab:sim_baseline_params} tổng hợp toàn bộ thông số chạy mô phỏng hiện tại cùng các dòng để ghi nhận kết quả đo từ PSpice Probe trước khi trình bày đồ thị dạng sóng ở Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}.
+Các kết quả mô phỏng mạch chuẩn dưới đây được thực hiện trực tiếp với \textbf{đúng bộ giá trị linh kiện và thiết lập \texttt{.TRAN} trong hai tệp Netlist hiện tại} tại Listing~\ref{lst:indirect_cir} và Listing~\ref{lst:direct_cir}. Bảng~\ref{tab:sim_baseline_params} tổng hợp toàn bộ thông số chạy mô phỏng hiện tại cùng kết quả đo từ PSpice Probe trước khi trình bày đồ thị dạng sóng ở Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}.
 
 \begin{table}[H]
     \centering
@@ -98,7 +98,7 @@ Các kết quả mô phỏng mạch chuẩn dưới đây được thực hiện
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{image/sim_indirect_baseline_40ms_60ms.png}
-    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số tại (Bảng~\ref{tab:sim_baseline_params}).}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số Netlist hiện tại (Bảng~\ref{tab:sim_baseline_params}).}
     \label{fig:sim_indirect}
 \end{figure}
 
@@ -131,8 +131,11 @@ Khi đối chiếu kết quả giải tích lý tưởng với mô hình \texttt
     \item \textbf{Tốc độ tăng áp hữu hạn (Slew Rate $SR \approx 0.5\ V/\mu s$):}
     Do tụ bù tần số nội $C_c = 30\ pF$ bên trong \texttt{LM741} chỉ được nạp bởi dòng nguồn đuôi giới hạn, mỗi sườn chuyển trạng thái giữa $-V_{sat}$ và $+V_{sat}$ cần khoảng thời gian trễ sườn:
     \begin{equation}
-        \Delta t_{edge} \approx \frac{2 V_{sat}}{SR} = \frac{27.74\ V}{0.5\ V/\mu s} \approx 55.5\ \mu s \quad (\mbox{gián tiếp}), \qquad
-        \frac{21.88\ V}{0.5\ V/\mu s} \approx 43.8\ \mu s \quad (\mbox{trực tiếp})
+        \Delta t_{edge} \approx \frac{2 V_{sat}}{SR} =
+        \begin{cases}
+            \dfrac{27.74\ V}{0.5\ V/\mu s} \approx 55.5\ \mu s & (\mbox{gián tiếp}) \\[8pt]
+            \dfrac{21.88\ V}{0.5\ V/\mu s} \approx 43.8\ \mu s & (\mbox{trực tiếp})
+        \end{cases}
     \end{equation}
     Trong một chu kỳ có hai lần chuyển mạch ($2\Delta t_{edge} \approx 0.111\ ms$ ở mạch gián tiếp và $\approx 0.088\ ms$ ở mạch trực tiếp, chiếm khoảng $4\% \div 5\%$ chu kỳ $\approx 2\ ms$), khiến chu kỳ thực tế dài hơn lý thuyết đôi chút: tần số mô phỏng của mạch gián tiếp đạt $436.5\ Hz$ (so với $455.1\ Hz$ lý tưởng) và mạch trực tiếp đạt $469.7\ Hz$ (so với $500.0\ Hz$ lý tưởng).
 
@@ -147,7 +150,7 @@ Khi đối chiếu kết quả giải tích lý tưởng với mô hình \texttt
 \end{figure}
 \section{Khảo sát mô phỏng thay đổi các phần tử \texorpdfstring{$R, C$}{R, C} trên PSpice}
 
-Để kiểm chứng trực quan các quy luật ảnh hưởng khi tăng, giảm từng phần tử điện trở và tụ điện đã phân tích lý thuyết tại Bảng~\ref{tab:ind_param_effect} (Chương~2) và Bảng~\ref{tab:dir_param_effect} (Chương~3), mục này thiết lập sẵn các bảng bộ thông số linh kiện tương ứng cho từng kịch bản khảo sát. Ở mỗi bảng, phần tử thay đổi so với mạch chuẩn được \textbf{in đậm}, kèm giá trị kỳ vọng theo lý thuyết ($f_{LT}$, $V_{tri,LT}$) cùng kết quả đo trực tiếp từ PSpice Probe ($f_{sim}$, $V_{tri,sim}$); ngay dưới mỗi bảng là hình tương ứng cho ảnh chụp dạng sóng \texttt{V(VOUT\_SQUARE)} và \texttt{V(VOUT\_TRIANGLE)} (dạng sóng mạch chuẩn mặc định được đặt tại Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}).
+Để kiểm chứng trực quan các quy luật ảnh hưởng khi tăng, giảm từng phần tử điện trở và tụ điện đã phân tích lý thuyết tại Bảng~\ref{tab:ind_param_effect} (Chương~2) và Bảng~\ref{tab:dir_param_effect} (Chương~3), mục này mô phỏng lại từng kịch bản tăng, giảm linh kiện. Ở mỗi bảng, phần tử thay đổi so với mạch chuẩn được \textbf{in đậm}, kèm giá trị kỳ vọng theo lý thuyết ($f_{LT}$, $V_{tri,LT}$) cùng kết quả đo trực tiếp từ PSpice Probe ($f_{sim}$, $V_{tri,sim}$), ngay dưới mỗi bảng là ảnh chụp dạng sóng \texttt{V(VOUT\_SQUARE)} và \texttt{V(VOUT\_TRIANGLE)} (dạng sóng mạch chuẩn mặc định được đặt tại Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}).
 
 \subsection{Các trường hợp tăng, giảm \texorpdfstring{$R, C$}{R, C} của mạch gián tiếp (\texorpdfstring{$\pm V_{CC} = \pm 15\ V$}{+/-VCC = +/-15V})}
 
@@ -495,9 +498,9 @@ Bảng~\ref{tab:comparison_full} tổng hợp đối chiếu kỹ thuật giữa
         \midrule
         Biên độ đỉnh sóng tam giác & $V_{tri,\max} = \dfrac{V_{sat}}{2}\dfrac{R_1 C_1}{R_4 C_2}\ln\left(1 + \dfrac{2R_3}{R_2}\right)$ \textbf{(phụ thuộc ngược vào tần số $f$)}. & $V_{tri,\max} = \dfrac{R_1}{R_2}V_{sat}$ \textbf{(hoàn toàn độc lập với tần số $f$)}. \\
         \midrule
-        Khả năng điều chỉnh tần số dải rộng & Kém linh hoạt: giảm $f$ gây bão hòa xén đỉnh tam giác; tăng $f$ làm biên độ tam giác suy hao nhỏ dần. & Rất tốt: thay đổi $R_3$ hoặc $C_1$ quét tần số rộng mà biên độ sóng tam giác không đổi. \\
+        Khả năng điều chỉnh tần số dải rộng & Kém linh hoạt: giảm $f$ gây bão hòa xén đỉnh tam giác, tăng $f$ làm biên độ tam giác suy hao nhỏ dần. & Rất tốt: thay đổi $R_3$ hoặc $C_1$ quét tần số rộng mà biên độ sóng tam giác không đổi. \\
         \midrule
-        Ổn định DC và độ tuyến tính sườn & Bắt buộc dùng trở rò $R_5 \parallel C_2$, gây độ cong hàm mũ nhẹ và mất $\sim 4\tau_{DC}$ để xác lập DC. & Tự ổn định DC ngay từ chu kỳ đầu không cần trở rò; nạp dòng hằng cho độ tuyến tính rất cao. \\
+        Ổn định DC và độ tuyến tính sườn & Bắt buộc dùng trở rò $R_5 \parallel C_2$, gây độ cong hàm mũ nhẹ và mất $\sim 4\tau_{DC}$ để xác lập DC. & Tự ổn định DC ngay từ chu kỳ đầu không cần trở rò, nạp dòng hằng cho độ tuyến tính rất cao. \\
         \midrule
         Mở rộng điều khiển $V_{in}$ (PWM / VCO) & Hạn chế (thay đổi hệ số lấp đầy ở Tầng 1 làm trôi mức DC nặng ở Tầng 2). & Rất thuận lợi khi cấp $V_{in}$ vào \texttt{IC2(+)} để tạo sóng răng cưa, điều chế PWM và VCO. \\
         \bottomrule

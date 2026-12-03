@@ -11,7 +11,7 @@
     \label{fig:direct_ref}
 \end{figure}
 
-Từ sơ đồ tham khảo, mạch được vẽ lại trên OrCAD Capture như Hình~\ref{fig:direct_schematic}. Các điện trở của khối Schmitt Trigger được đánh số lại ($R_2 \to R_1$ nối từ ngõ ra tam giác, $R_1 \to R_2$ nối từ ngõ ra sóng vuông); điện trở $R_4$ mắc song song với tụ $C$ trong sơ đồ tham khảo được lược bỏ trong thiết kế này. Ký hiệu $R_4$ trên sơ đồ vẽ lại được dùng cho điện trở nối từ chân không đảo \texttt{IC2(+)} xuống đất.
+Từ sơ đồ tham khảo, mạch được vẽ lại trên OrCAD Capture như Hình~\ref{fig:direct_schematic}. Các điện trở của khối Schmitt Trigger được đánh số lại ($R_2 \to R_1$ nối từ ngõ ra tam giác, $R_1 \to R_2$ nối từ ngõ ra sóng vuông), điện trở $R_4$ mắc song song với tụ $C$ trong sơ đồ tham khảo được lược bỏ trong thiết kế này. Ký hiệu $R_4$ trên sơ đồ vẽ lại được dùng cho điện trở nối từ chân không đảo \texttt{IC2(+)} xuống đất.
 
 \begin{figure}[H]
     \centering
@@ -40,7 +40,7 @@ Cấu tạo chi tiết của mạch trực tiếp theo tệp thiết kế \textt
 
 \section{Chứng minh ngưỡng lật Schmitt Trigger và điều kiện dao động}
 
-Mạch trực tiếp được phân tích theo phương pháp ở Mục~\ref{sec:method}: \texttt{IC1} (hồi tiếp dương) làm việc ở chế độ bão hòa, \texttt{IC2} (hồi tiếp âm) làm việc ở chế độ tuyến tính. Phương trình nút tại chân không đảo \texttt{IC1(+)} cho ngưỡng lật, phương trình nút tại chân đảo \texttt{IC2(-)} cho quy luật biến thiên tuyến tính của sóng tam giác; ghép hai kết quả trên từng nửa chu kỳ cho chu kỳ $T$ và tần số $f$.
+Mạch trực tiếp được phân tích theo phương pháp ở Mục~\ref{sec:method}: \texttt{IC1} (hồi tiếp dương) làm việc ở chế độ bão hòa, \texttt{IC2} (hồi tiếp âm) làm việc ở chế độ tuyến tính. Phương trình nút tại chân không đảo \texttt{IC1(+)} cho ngưỡng lật, phương trình nút tại chân đảo \texttt{IC2(-)} cho quy luật biến thiên tuyến tính của sóng tam giác, ghép hai kết quả trên từng nửa chu kỳ cho chu kỳ $T$ và tần số $f$.
 
 Đặt $V_{sq}(t) \equiv V_{out,sq}(t)$ và $V_{tri}(t) \equiv V_{out,tri}(t)$. Xét Khối 1 (\texttt{IC1}) theo lý thuyết Op-Amp lý tưởng:
 \begin{equation}
@@ -80,7 +80,7 @@ Xét tương ứng với hai mức bão hòa của $V_{sq}$:
     \label{eq:dir_vh}
 \end{equation}
 
-\textbf{Điều kiện bắt buộc để mạch dao động:} Điện áp ngưỡng $\left|V_{UT}\right|$ phải nhỏ hơn biên độ bão hòa cực đại $V_{sat}$ mà ngõ ra bộ tích phân \texttt{IC2} có thể đạt tới; nếu không, \texttt{IC2} sẽ bị bão hòa nguồn trước khi kịp kích lật \texttt{IC1} và mạch bị khóa cứng ở một trạng thái DC:
+\textbf{Điều kiện bắt buộc để mạch dao động:} Điện áp ngưỡng $\left|V_{UT}\right|$ phải nhỏ hơn biên độ bão hòa cực đại $V_{sat}$ mà ngõ ra bộ tích phân \texttt{IC2} có thể đạt tới, nếu không, \texttt{IC2} sẽ bị bão hòa nguồn trước khi kịp kích lật \texttt{IC1} và mạch bị khóa cứng ở một trạng thái DC:
 \begin{equation}
     \frac{R_1}{R_2}V_{sat} < V_{sat} \iff R_2 > R_1
     \label{eq:dir_osc_cond}
@@ -232,9 +232,9 @@ Thay số vào công thức \eqref{eq:dir_vut} và \eqref{eq:dir_freq}:
     V_{tri,\max} = \frac{10\ k\Omega}{20\ k\Omega}V_{sat} = 0.50\,V_{sat} = 6.00\ V \quad (V_{sat} = 12\ V)
 \end{equation*}
 
-\textbf{Lựa chọn $R_4$ sau khi xác định $R_3$ và $C_1$:} Tại DC, tụ $C_1$ hở mạch; nếu coi ngõ ra Schmitt Trigger có trở kháng nhỏ, điện trở nhìn từ chân đảo \texttt{IC2(-)} xấp xỉ $R_3$. Chọn $R_4 \approx R_3 = 10\ k\Omega$ để giảm sai lệch do dòng phân cực hai ngõ vào. Đây là phép bù xấp xỉ, không loại bỏ điện áp lệch không hoặc sai khác giữa hai dòng phân cực. Trong mô hình lý tưởng, dòng ngõ vào bằng không nên $R_4$ không xuất hiện trong công thức tần số và biên độ.
+\textbf{Lựa chọn $R_4$ sau khi xác định $R_3$ và $C_1$:} Tại DC, tụ $C_1$ hở mạch, nếu coi ngõ ra Schmitt Trigger có trở kháng nhỏ, điện trở nhìn từ chân đảo \texttt{IC2(-)} xấp xỉ $R_3$. Chọn $R_4 \approx R_3 = 10\ k\Omega$ để giảm sai lệch do dòng phân cực hai ngõ vào. Đây là phép bù xấp xỉ, không loại bỏ điện áp lệch không hoặc sai khác giữa hai dòng phân cực. Trong mô hình lý tưởng, dòng ngõ vào bằng không nên $R_4$ không xuất hiện trong công thức tần số và biên độ.
 
-Sơ đồ này không có điện trở song song với $C_1$: vòng hồi tiếp toàn cục cho phép dao động trong mô hình lý tưởng. Với Op-Amp thực tế vẫn cần kiểm tra ảnh hưởng của độ lệch, dòng phân cực và giới hạn ngõ ra; nếu bổ sung điện trở song song tụ, các công thức lý tưởng trên không còn chính xác nguyên vẹn.
+Sơ đồ này không có điện trở song song với $C_1$: vòng hồi tiếp toàn cục cho phép dao động trong mô hình lý tưởng. Với Op-Amp thực tế vẫn cần kiểm tra ảnh hưởng của độ lệch, dòng phân cực và giới hạn ngõ ra, nếu bổ sung điện trở song song tụ, các công thức lý tưởng trên không còn chính xác nguyên vẹn.
 
 Kết quả đối chiếu chi tiết giữa mô hình lý tưởng và vi mạch \texttt{LM741} thực tế được trình bày ở Bảng~\ref{tab:dir_calc}.
 
@@ -273,11 +273,11 @@ Bảng~\ref{tab:dir_param_effect} tổng hợp quy luật đáp ứng của mạ
         \toprule
         \textbf{Phần tử tăng} & \textbf{Sóng vuông $V_{out,sq}$} & \textbf{Sóng tam giác $V_{out,tri}$} & \textbf{Giải thích và giới hạn} \\
         \midrule
-        Tăng $R_3$ hoặc $C_1$ & Biên độ $\pm V_{sat}$ không đổi; $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & $f$ giảm tỉ lệ nghịch; \textbf{biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giữ nguyên không đổi}. & Độ dốc giảm bao nhiêu lần thì thời gian quét tới ngưỡng tự kéo dài bấy nhiêu lần. \\
+        Tăng $R_3$ hoặc $C_1$ & Biên độ $\pm V_{sat}$ không đổi, $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & $f$ giảm tỉ lệ nghịch, \textbf{biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giữ nguyên không đổi}. & Độ dốc giảm bao nhiêu lần thì thời gian quét tới ngưỡng tự kéo dài bấy nhiêu lần. \\
         \midrule
-        Tăng $R_1$ (giữ $R_1 < R_2$) & Biên độ $\pm V_{sat}$ không đổi; $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ tăng} tỉ lệ thuận; $f$ giảm do quãng đường áp dài hơn. & Nếu tăng $R_1 \ge R_2$, ngưỡng $\ge V_{sat}$ làm \texttt{IC2} bão hòa, \textbf{mạch ngừng dao động}. \\
+        Tăng $R_1$ (giữ $R_1 < R_2$) & Biên độ $\pm V_{sat}$ không đổi, $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ tăng} tỉ lệ thuận, $f$ giảm do quãng đường áp dài hơn. & Nếu tăng $R_1 \ge R_2$, ngưỡng $\ge V_{sat}$ làm \texttt{IC2} bão hòa, \textbf{mạch ngừng dao động}. \\
         \midrule
-        Tăng $R_2$ & Biên độ $\pm V_{sat}$ không đổi; $T$ giảm, $f$ tăng tỉ lệ thuận với $R_2$. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giảm} tỉ lệ nghịch; $f$ tăng do vùng trễ thu hẹp. & Chọn tỉ số $R_1/R_2$ cố định trước, chỉnh tần số bằng $R_3$ và $C_1$. \\
+        Tăng $R_2$ & Biên độ $\pm V_{sat}$ không đổi, $T$ giảm, $f$ tăng tỉ lệ thuận với $R_2$. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giảm} tỉ lệ nghịch, $f$ tăng do vùng trễ thu hẹp. & Chọn tỉ số $R_1/R_2$ cố định trước, chỉnh tần số bằng $R_3$ và $C_1$. \\
         \midrule
         Thay đổi $R_4$ & Không ảnh hưởng trong mô hình lý tưởng. & Lý tưởng: không đổi. Thực tế: ảnh hưởng sai lệch do dòng phân cực ở \texttt{IC2}. & Chọn $R_4 \approx R_3$ để giảm sai lệch này. \\
         \bottomrule
@@ -288,7 +288,7 @@ Bảng~\ref{tab:dir_param_effect} tổng hợp quy luật đáp ứng của mạ
 
 \begin{enumerate}
     \item \textbf{Khi thay đổi nguồn cấp đối xứng $\pm V_{CC}$:}
-    Tương tự mạch gián tiếp, $V_{sat}$ triệt tiêu khỏi công thức \eqref{eq:dir_freq} nên tần số $f = \frac{R_2}{4 R_1 R_3 C_1}$ không đổi; biên độ đỉnh của cả hai sóng ($V_{sq,\max} = V_{sat}$ và $V_{tri,\max} = \frac{R_1}{R_2}V_{sat}$) tỉ lệ thuận với $V_{CC}$.
+    Tương tự mạch gián tiếp, $V_{sat}$ triệt tiêu khỏi công thức \eqref{eq:dir_freq} nên tần số $f = \frac{R_2}{4 R_1 R_3 C_1}$ không đổi, biên độ đỉnh của cả hai sóng ($V_{sq,\max} = V_{sat}$ và $V_{tri,\max} = \frac{R_1}{R_2}V_{sat}$) tỉ lệ thuận với $V_{CC}$.
 
     \item \textbf{Trường hợp 1 của $V_{in}$ -- Đưa điện áp điều khiển DC $V_{in}$ vào chân đảo \texttt{IC1(-)} của Schmitt Trigger (thay vì nối đất):}
     Điểm lật trạng thái lúc này xảy ra khi $V_1^+ = V_1^- = V_{in}$. Từ phương trình nút \eqref{eq:dir_v1plus}:
@@ -296,7 +296,7 @@ Bảng~\ref{tab:dir_param_effect} tổng hợp quy luật đáp ứng của mạ
         \frac{R_2 V_{tri} + R_1 V_{sq}}{R_1 + R_2} = V_{in}
         \implies V_{tri} = \left(1 + \frac{R_1}{R_2}\right)V_{in} - \frac{R_1}{R_2}V_{sq}
     \end{equation}
-    Hai ngưỡng lật mới là $V_{UT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} + \frac{R_1}{R_2}V_{sat}$ và $V_{LT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} - \frac{R_1}{R_2}V_{sat}$. Vì bề rộng vùng trễ $V_{UT} - V_{LT} = \frac{2R_1}{R_2}V_{sat}$ và dòng nạp tụ $\pm\frac{V_{sat}}{R_3}$ đều không đổi, nên \textbf{tần số $f$, hệ số lấp đầy $D = 50\%$ và biên độ đỉnh -- đỉnh $V_{tri,pp}$ đều giữ nguyên}; toàn bộ sóng tam giác chỉ tịnh tiến mức DC lên/xuống một lượng $+\left(1 + \frac{R_1}{R_2}\right)V_{in}$ (với điều kiện $|V_{UT}|, |V_{LT}| < V_{sat}$).
+    Hai ngưỡng lật mới là $V_{UT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} + \frac{R_1}{R_2}V_{sat}$ và $V_{LT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} - \frac{R_1}{R_2}V_{sat}$. Vì bề rộng vùng trễ $V_{UT} - V_{LT} = \frac{2R_1}{R_2}V_{sat}$ và dòng nạp tụ $\pm\frac{V_{sat}}{R_3}$ đều không đổi, nên \textbf{tần số $f$, hệ số lấp đầy $D = 50\%$ và biên độ đỉnh -- đỉnh $V_{tri,pp}$ đều giữ nguyên}, toàn bộ sóng tam giác chỉ tịnh tiến mức DC lên/xuống một lượng $+\left(1 + \frac{R_1}{R_2}\right)V_{in}$ (với điều kiện $|V_{UT}|, |V_{LT}| < V_{sat}$).
 
     \item \textbf{Trường hợp 2 của $V_{in}$ -- Đưa điện áp điều khiển DC $V_{in}$ vào chân không đảo \texttt{IC2(+)} của Mạch tích phân ($|V_{in}| < V_{sat}$):}
     Áp dụng ngắn mạch ảo tại \texttt{IC2} ta có $V_2^- = V_2^+ = V_{in}$. Phương trình KCL + KVL tại nút \texttt{IC2(-)} trở thành:

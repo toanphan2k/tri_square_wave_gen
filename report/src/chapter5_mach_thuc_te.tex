@@ -2,22 +2,42 @@
 
 \section{Mục tiêu và cấu trúc mạch thực tế}
 
-Chương này trình bày mạch tạo sóng vuông -- tam giác thực tế chạy trên nguồn đơn $5\ V$, bao gồm mạch dao động NE555 ở chế độ astable tạo xung vuông và tầng tích phân đảo dùng op-amp \texttt{MCP602} tạo sóng tam giác. Kết quả thực tế được đối chiếu với lý thuyết và mô phỏng LTspice để đánh giá sai lệch và nguyên nhân.
+Khi thi công, nhóm không có đủ linh kiện để lắp đúng hai mạch dùng \texttt{LM741} với nguồn đối xứng như thiết kế ở Chương~2 và Chương~3. Nhóm giữ nguyên ý tưởng của mạch gián tiếp (khối tạo xung vuông nối tiếp khối tích phân) nhưng thay bằng linh kiện sẵn có: mạch dao động NE555 ở chế độ astable tạo xung vuông và tầng tích phân đảo dùng op-amp rail-to-rail \texttt{MCP602} tạo sóng tam giác, toàn mạch chạy trên nguồn đơn $5\ V$. Kết quả đo thực tế được đối chiếu với lý thuyết và mô phỏng LTspice để đánh giá sai lệch và nguyên nhân.
 
-Mạch gồm hai khối nối tiếp:
+Mạch gồm hai khối nối tiếp (Hình~\ref{fig:real_schematic}):
 \begin{itemize}
     \item Khối NE555 astable: $R_1=1.8\ k\Omega$, $R_2=10\ k\Omega$, $C_1=100\ nF$, nguồn $V_{CC}=5\ V$.
     \item Khối tích phân đảo: $R_{\mathrm{in}}=50\ k\Omega$, $C_{\mathrm{in}}=100\ nF$, $R_f=1\ M\Omega$, $C_f=10\ nF$, tải $100\ k\Omega$. Mức tham chiếu $V_{\mathrm{ref}}=V_{CC}/2=2.5\ V$ được tạo bằng cầu chia hai điện trở $R_{b1}=R_{b2}=10\ k\Omega$ và tụ lọc $1\ \mu F$.
 \end{itemize}
 
-Sơ đồ mạch và kết quả quan sát bằng DSO138 được thể hiện ở Hình~\ref{fig:real555_mach_thuc_te}.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{image/mo_phong_mach_thuc_te.jpg}
-    \caption{Sơ đồ và dạng sóng thực tế của mạch 555 astable kết nối tầng tích phân MCP602.}
-    \label{fig:real555_mach_thuc_te}
+    \includegraphics[width=0.95\textwidth]{image/real/schematic.png}
+    \caption{Sơ đồ nguyên lý mạch thực tế: NE555 astable nối tầng tích phân đảo \texttt{MCP602}, nguồn đơn $5\ V$.}
+    \label{fig:real_schematic}
 \end{figure}
+
+Bảng~\ref{tab:real_vs_design} tóm tắt các điểm thay đổi so với thiết kế gián tiếp ở Chương~2.
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh thiết kế gián tiếp ban đầu và mạch thực tế.}
+    \label{tab:real_vs_design}
+    \small
+    \begin{tabular}{p{3.8cm} p{4.9cm} p{4.9cm}}
+        \toprule
+        \textbf{Hạng mục} & \textbf{Thiết kế gián tiếp (Chương 2)} & \textbf{Mạch thực tế} \\
+        \midrule
+        Tạo xung vuông & Đa hài tự kích \texttt{LM741} & NE555 astable \\
+        Tích phân & \texttt{LM741}, $R_4$ -- $C_2 \parallel R_5$ & \texttt{MCP602}, $R_{\mathrm{in}}$ -- $C_f \parallel R_f$ \\
+        Nguồn cấp & Đối xứng $\pm 15\ V$ & Đơn $+5\ V$ \\
+        Mức tâm sóng tam giác & $0\ V$ & $V_{\mathrm{ref}} = 2.5\ V$ \\
+        Ghép hai tầng & Trực tiếp qua $R_4$ & Qua tụ chặn DC $C_{\mathrm{in}}$ \\
+        Tần số thiết kế & $455.1\ Hz$, $D = 50\%$ & $660\ Hz$, $D \approx 54\%$ \\
+        $V_{pp}$ sóng tam giác & $16.46\ V$ & $3.75\ V$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \section{Thiết kế khối NE555}
 
@@ -53,41 +73,108 @@ Tần số làm việc $660\ Hz$ lớn hơn nhiều lần tần số cắt này 
 Vì $f_{RfCf}\ll660\ Hz$, mạch hoạt động gần đúng như bộ tích phân, đồng thời $R_f$ hạn chế trôi DC. Độ dốc lý tưởng của sóng tam giác là
 \begin{equation}
     \frac{dv_{\mathrm{tri}}}{dt}
-    =\frac{v_{\mathrm{in}}}{R_{\mathrm{in}}C_f}.
+    =-\frac{v_{\mathrm{in}}}{R_{\mathrm{in}}C_f}.
 \end{equation}
-Với mạch lý tưởng cấp vào hai mức cận $5\ V$, kết quả biên độ đỉnh--đỉnh dự kiến là khoảng $3.75\ V$, tâm $2.5\ V$. Khi ngõ ra vuông lên cao, ngõ ra tam giác đi xuống do tầng tích phân đảo.
+Sau tụ ghép, xung vuông biên độ $V_H$ có trị trung bình bằng không nên mức cao còn $+V_H(1-D)$ và mức thấp còn $-V_H D$ so với $V_{\mathrm{ref}}$. Biên độ đỉnh -- đỉnh của sóng tam giác là
+\begin{equation}
+    V_{pp}=\frac{V_H\,D(1-D)\,T}{R_{\mathrm{in}}C_f}
+    =\frac{5 \times 0.248 \times 1.51\ ms}{0.5\ ms}\approx3.75\ V,
+    \label{eq:real_vpp}
+\end{equation}
+dao động quanh tâm $2.5\ V$ (khoảng $0.6\ V$ đến $4.4\ V$). Khi ngõ ra vuông lên cao, ngõ ra tam giác đi xuống do tầng tích phân đảo.
+
+\section{Mô phỏng LTspice}
+
+Trước khi thi công, mạch được mô phỏng trên LTspice với lệnh \texttt{.tran 0 200m 150m 5u} (Hình~\ref{fig:real_ltspice}). Ở trạng thái xác lập, mô phỏng cho tần số $658\ Hz$, hệ số lấp đầy $53.9\%$, sóng tam giác $3.76\ V_{pp}$ quanh tâm $2.51\ V$, khớp với tính toán.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/mo_phong_mach_thuc_te.jpg}
+    \caption{Mô phỏng LTspice mạch NE555 kết nối tầng tích phân \texttt{MCP602}: dạng sóng (trên) và sơ đồ (dưới).}
+    \label{fig:real_ltspice}
+\end{figure}
+
+\section{Thi công}
+
+Mạch được làm hai lần: lắp thử trên breadboard để kiểm tra nguyên lý và chỉnh biến trở, sau đó hàn lại lên board đục lỗ, đi dây bằng thiếc và dây nhảy (Hình~\ref{fig:real_build}). Hai biến trở trên board dùng để tinh chỉnh tần số và biên độ.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.30\textwidth}
+        \centering
+        \includegraphics[height=5.2cm]{image/real/photo_breadboard_tri.jpg}
+        \caption{Lắp thử trên breadboard.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.30\textwidth}
+        \centering
+        \includegraphics[height=5.2cm]{image/real/photo_pcb_top.jpg}
+        \caption{Board hàn, mặt trên.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.30\textwidth}
+        \centering
+        \includegraphics[height=5.2cm]{image/real/photo_pcb_bottom.jpg}
+        \caption{Board hàn, mặt hàn.}
+    \end{subfigure}
+    \caption{Mạch thực tế trên breadboard và trên board đục lỗ.}
+    \label{fig:real_build}
+\end{figure}
 
 \section{Đo thực tế bằng DSO138}
 
-Thiết lập đo: oscilloscope DSO138, $2\ V/div$, $0.5\ ms/div$, ghép DC và trigger AUTO. Các số liệu dưới đây được đọc xấp xỉ từ màn hình và có sai số khoảng $\pm0.1$ div.
+Thiết lập đo: oscilloscope DSO138, $2\ V/div$, $0.5\ ms/div$, ghép DC và trigger AUTO, que đo đặt tại ngõ ra board hàn (Hình~\ref{fig:real_measure}). Dạng sóng đo được ở Hình~\ref{fig:real_scope}, các số liệu được đọc xấp xỉ trên lưới màn hình với sai số khoảng $\pm0.1$ div ($\approx \pm 0.2\ V$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=6cm]{image/real/photo_pcb_measure.jpg}
+    \caption{Đo board hàn bằng oscilloscope DSO138.}
+    \label{fig:real_measure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/real/scope_pcb_sq.jpg}
+        \caption{Xung vuông ngõ ra NE555.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/real/scope_pcb_tri.jpg}
+        \caption{Sóng tam giác ngõ ra \texttt{MCP602}.}
+    \end{subfigure}
+    \caption{Dạng sóng đo trên board hàn bằng DSO138 ($2\ V/div$, $0.5\ ms/div$).}
+    \label{fig:real_scope}
+\end{figure}
 
 \begin{table}[H]
     \centering
-    \caption{Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế.}
+    \caption{Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế trên board hàn.}
     \label{tab:real_comparison}
     \small
-    \begin{tabular}{p{3.4cm} c c c}
+    \begin{tabular}{p{4.2cm} c c c}
         \toprule
-        \textbf{Thông số} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Thực tế} \\
+        \textbf{Thông số} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Đo thực tế} \\
         \midrule
-        Chu kỳ $T$ & $1.51\ ms$ & khoảng $1.5\ ms$ & khoảng $1.35$ -- $1.55\ ms$ \\
-        Tần số $f$ & $660\ Hz$ & khoảng $660\ Hz$ & khoảng $650$ -- $740\ Hz$ \\
-        Độ rộng xung & $54\%$ & khoảng $54\%$ & khoảng $55$ -- $58\%$ \\
-        Biên độ sóng vuông & $5\ V$ & $5\ V$ & khoảng $4\ V$ \\
-        $V_{pp}$ sóng tam giác & $3.75\ V$ & khoảng $3.65\ V$ & khoảng $3$ -- $3.6\ V$ \\
-        Tâm sóng tam giác & $2.5\ V$ & khoảng $2.5\ V$ & khoảng $2.5\ V$ \\
+        Tần số $f$ & $660\ Hz$ & $658\ Hz$ & $\approx 660\ Hz$ \\
+        Độ rộng xung $D$ & $54\%$ & $53.9\%$ & $\approx 56\%$ \\
+        Biên độ sóng vuông & $5\ V$ & $5.0\ V$ & $\approx 4.4\ V$ \\
+        $V_{pp}$ sóng tam giác & $3.75\ V$ & $3.76\ V$ & $\approx 3.4\ V$ \\
+        Tâm sóng tam giác & $2.5\ V$ & $2.51\ V$ & $\approx 2.3\ V$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\section{Phân tích sai lệch và kết luận}
+\section{Phân tích sai lệch}
 
-Ba nguồn dữ liệu khớp nhau về dạng sóng, tần số gần $660\ Hz$ và điện áp tâm tam giác $2.5\ V$. Nguyên nhân chính của sai lệch gồm:
+Ba nguồn dữ liệu khớp nhau về dạng sóng và tần số (khoảng $660\ Hz$). Bản lắp thử trên breadboard chạy nhanh hơn khoảng $14\%$ (khoảng $750\ Hz$), chủ yếu do dung sai tụ định thời, bản hàn cho tần số đúng thiết kế. Nguyên nhân chính của các sai lệch còn lại:
 \begin{enumerate}
-    \item NE555 bipolar thực tế có điện áp mức cao thấp hơn nguồn cấp do điện áp bão hòa; biên độ vuông khoảng $4\ V$ thay vì $5\ V$. Tương ứng, $V_{pp}$ tam giác thực tế thấp hơn mô hình lý tưởng.
-    \item Linh kiện thực có dung sai: tụ $100\ nF$ thường sai lệch $\pm10$ -- $20\%$, điện trở sai lệch khoảng $\pm5\%$, làm chu kỳ và biên độ thay đổi.
-    \item Thiếu hoặc tụ lọc nguồn không đủ gần chân IC làm đáy xung vuông và đỉnh tam giác dao động, đặc biệt khi hai IC dùng chung nguồn đơn.
-    \item DSO138 có độ phân giải thấp, màn hình nhỏ và que đo còn ảnh hưởng tải; kết quả đọc trên lưới có sai số thêm.
+    \item NE555 bipolar có điện áp mức cao thấp hơn nguồn cấp do sụt áp tầng ra, biên độ vuông đo được khoảng $4.4\ V$ thay vì $5\ V$. Theo \eqref{eq:real_vpp}, $V_{pp}$ tỉ lệ với $V_H$ nên sóng tam giác cũng nhỏ hơn tương ứng ($\approx 3.4\ V$ so với $3.75\ V$).
+    \item Linh kiện thực có dung sai: tụ gốm $100\ nF$ thường sai lệch $\pm10$ -- $20\%$, điện trở khoảng $\pm5\%$, làm chu kỳ, độ rộng xung và biên độ thay đổi, sai số cầu chia làm tâm sóng tam giác lệch khỏi $2.5\ V$.
+    \item Tụ lọc nguồn chưa đủ gần chân IC làm đáy xung vuông và đỉnh tam giác dao động nhẹ, do NE555 và op-amp dùng chung nguồn đơn.
+    \item DSO138 có độ phân giải thấp, màn hình nhỏ và que đo còn ảnh hưởng tải, kết quả đọc trên lưới có sai số thêm.
 \end{enumerate}
 
-\textbf{Đề xuất cải thiện:} dùng IC CMOS TLC555/LMC555 thay NE555 bipolar; thêm tụ nguồn $100\ \mu F$ cùng tụ $100\ nF$ sát chân nguồn; dùng tụ và điện trở dung sai $5\%$ trở xuống; đo trực tiếp $V_{\mathrm{ref}}$ và dùng que đo có hệ số bù phù hợp.
+\textbf{Đề xuất cải thiện:} dùng IC CMOS TLC555/LMC555 thay NE555 bipolar để mức ra sát nguồn, thêm tụ $100\ \mu F$ cùng tụ $100\ nF$ sát chân nguồn mỗi IC, dùng tụ film và điện trở dung sai $1\%$, đo trực tiếp $V_{\mathrm{ref}}$ và dùng que đo có hệ số bù phù hợp.

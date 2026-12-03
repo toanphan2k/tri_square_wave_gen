@@ -172,8 +172,8 @@
 \@writefile{toc}{\contentsline {section}{\numberline {4.2}Kết quả mô phỏng và phân tích hiệu ứng thực tế của \texttt  {LM741}}{31}{section.4.2}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Thông số chạy mô phỏng PSpice theo hai tệp Netlist chuẩn hiện tại (Listing~\ref {lst:indirect_cir} và Listing~\ref {lst:direct_cir}).}}{31}{table.caption.18}\protected@file@percent }
 \newlabel{tab:sim_baseline_params}{{4.1}{31}{Thông số chạy mô phỏng PSpice theo hai tệp Netlist chuẩn hiện tại (Listing~\ref {lst:indirect_cir} và Listing~\ref {lst:direct_cir})}{table.caption.18}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số tại (Bảng~\ref {tab:sim_baseline_params}).}}{31}{figure.caption.19}\protected@file@percent }
-\newlabel{fig:sim_indirect}{{4.1}{31}{Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số tại (Bảng~\ref {tab:sim_baseline_params})}{figure.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số Netlist hiện tại (Bảng~\ref {tab:sim_baseline_params}).}}{31}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:sim_indirect}{{4.1}{31}{Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số Netlist hiện tại (Bảng~\ref {tab:sim_baseline_params})}{figure.caption.19}{}}
 \citation{TI_LM741}
 \citation{SedraSmith2020}
 \@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Kết quả mô phỏng dạng sóng mạch trực tiếp với bộ thông số Netlist hiện tại (Bảng~\ref {tab:sim_baseline_params}).}}{32}{figure.caption.20}\protected@file@percent }
@@ -252,42 +252,50 @@
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{toc}{\contentsline {section}{\numberline {5.1}Mục tiêu và cấu trúc mạch thực tế}{51}{section.5.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ và dạng sóng thực tế của mạch 555 astable kết nối tầng tích phân MCP602.}}{51}{figure.caption.54}\protected@file@percent }
-\newlabel{fig:real555_mach_thuc_te}{{5.1}{51}{Sơ đồ và dạng sóng thực tế của mạch 555 astable kết nối tầng tích phân MCP602}{figure.caption.54}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ nguyên lý mạch thực tế: NE555 astable nối tầng tích phân đảo \texttt  {MCP602}, nguồn đơn $5\ V$.}}{51}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:real_schematic}{{5.1}{51}{Sơ đồ nguyên lý mạch thực tế: NE555 astable nối tầng tích phân đảo \texttt {MCP602}, nguồn đơn $5\ V$}{figure.caption.54}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh thiết kế gián tiếp ban đầu và mạch thực tế.}}{52}{table.caption.55}\protected@file@percent }
+\newlabel{tab:real_vs_design}{{5.1}{52}{So sánh thiết kế gián tiếp ban đầu và mạch thực tế}{table.caption.55}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5.2}Thiết kế khối NE555}{52}{section.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5.3}Thiết kế khối tích phân}{52}{section.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}Đo thực tế bằng DSO138}{52}{section.5.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế.}}{53}{table.caption.55}\protected@file@percent }
-\newlabel{tab:real_comparison}{{5.1}{53}{Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế}{table.caption.55}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.5}Phân tích sai lệch và kết luận}{53}{section.5.5}\protected@file@percent }
+\newlabel{eq:real_vpp}{{5.7}{53}{Thiết kế khối tích phân}{equation.5.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Mô phỏng LTspice}{53}{section.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Mô phỏng LTspice mạch NE555 kết nối tầng tích phân \texttt  {MCP602}: dạng sóng (trên) và sơ đồ (dưới).}}{53}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:real_ltspice}{{5.2}{53}{Mô phỏng LTspice mạch NE555 kết nối tầng tích phân \texttt {MCP602}: dạng sóng (trên) và sơ đồ (dưới)}{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Thi công}{53}{section.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Mạch thực tế trên breadboard và trên board đục lỗ.}}{54}{figure.caption.57}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline {5.3a}{\ignorespaces Lắp thử trên breadboard.}}{54}{figure.caption.57}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline {5.3b}{\ignorespaces Board hàn, mặt trên.}}{54}{figure.caption.57}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline {5.3c}{\ignorespaces Board hàn, mặt hàn.}}{54}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:real_build}{{5.3}{54}{Mạch thực tế trên breadboard và trên board đục lỗ}{figure.caption.57}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.6}Đo thực tế bằng DSO138}{54}{section.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Đo board hàn bằng oscilloscope DSO138.}}{54}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:real_measure}{{5.4}{54}{Đo board hàn bằng oscilloscope DSO138}{figure.caption.58}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Dạng sóng đo trên board hàn bằng DSO138 ($2\ V/div$, $0.5\ ms/div$).}}{55}{figure.caption.59}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline {5.5a}{\ignorespaces Xung vuông ngõ ra NE555.}}{55}{figure.caption.59}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline {5.5b}{\ignorespaces Sóng tam giác ngõ ra \texttt  {MCP602}.}}{55}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:real_scope}{{5.5}{55}{Dạng sóng đo trên board hàn bằng DSO138 ($2\ V/div$, $0.5\ ms/div$)}{figure.caption.59}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế trên board hàn.}}{55}{table.caption.60}\protected@file@percent }
+\newlabel{tab:real_comparison}{{5.2}{55}{Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế trên board hàn}{table.caption.60}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.7}Phân tích sai lệch}{55}{section.5.7}\protected@file@percent }
 \citation{SedraSmith2020}
 \citation{Franco2014}
 \citation{MohanPower2003}
 \citation{MohanPower2003}
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Ứng dụng thực tế và Kết luận}{54}{chapter.6}\protected@file@percent }
+\citation{Franco2014}
+\citation{SedraSmith2020}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Ứng dụng thực tế và Kết luận}{57}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Bộ điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}{54}{section.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Nguyên lý tạo xung PWM và phương trình tuyến tính}{54}{subsection.6.1.1}\protected@file@percent }
-\newlabel{eq:app_pwm_comp}{{6.1}{54}{Nguyên lý tạo xung PWM và phương trình tuyến tính}{equation.6.1}{}}
-\newlabel{eq:app_pwm_duty}{{6.2}{54}{Nguyên lý tạo xung PWM và phương trình tuyến tính}{equation.6.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}{57}{section.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Máy phát hàm phòng thí nghiệm}{57}{section.6.2}\protected@file@percent }
 \citation{Franco2014}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Nguyên lý so sánh sóng mang tam giác $v_{tri}(t)$ với tín hiệu điều khiển $V_{ctrl}$ tạo xung kích PWM.}}{55}{figure.caption.56}\protected@file@percent }
-\newlabel{fig:app_pwm_wave}{{6.1}{55}{Nguyên lý so sánh sóng mang tam giác $v_{tri}(t)$ với tín hiệu điều khiển $V_{ctrl}$ tạo xung kích PWM}{figure.caption.56}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Máy phát hàm phòng thí nghiệm (Function Generator)}{55}{section.6.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Sơ đồ khối kiến trúc máy phát hàm đa năng tạo đồng thời 3 dạng sóng chuẩn.}}{55}{figure.caption.57}\protected@file@percent }
-\newlabel{fig:app_func_gen}{{6.2}{55}{Sơ đồ khối kiến trúc máy phát hàm đa năng tạo đồng thời 3 dạng sóng chuẩn}{figure.caption.57}{}}
-\citation{SedraSmith2020}
-\citation{Franco2014}
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi Điện áp -- Tần số}{56}{section.6.3}\protected@file@percent }
-\newlabel{eq:app_linear_vco}{{6.3}{56}{Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi Điện áp -- Tần số}{equation.6.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Ứng dụng trong đo lường thông số linh kiện và kiểm tra mạch điện tử}{57}{section.6.4}\protected@file@percent }
-\newlabel{eq:app_bw_tr}{{6.4}{57}{Ứng dụng trong đo lường thông số linh kiện và kiểm tra mạch điện tử}{equation.6.4}{}}
-\newlabel{eq:app_cap_meter}{{6.5}{57}{Ứng dụng trong đo lường thông số linh kiện và kiểm tra mạch điện tử}{equation.6.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.5}Tổng hợp lựa chọn cấu trúc và linh kiện cho từng ứng dụng}{57}{section.6.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Tổng hợp các ứng dụng thực tế và cấu hình linh kiện khuyến nghị.}}{58}{table.caption.58}\protected@file@percent }
-\newlabel{tab:app_summary}{{6.1}{58}{Tổng hợp các ứng dụng thực tế và cấu hình linh kiện khuyến nghị}{table.caption.58}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.6}Kết luận chung và hướng phát triển}{58}{section.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi điện áp -- tần số}{58}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Đo lường và kiểm tra mạch điện tử}{58}{section.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Tổng hợp lựa chọn cấu trúc và linh kiện cho từng ứng dụng}{59}{section.6.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Tổng hợp các ứng dụng thực tế và cấu hình linh kiện khuyến nghị.}}{59}{table.caption.61}\protected@file@percent }
+\newlabel{tab:app_summary}{{6.1}{59}{Tổng hợp các ứng dụng thực tế và cấu hình linh kiện khuyến nghị}{table.caption.61}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Kết luận}{59}{section.6.6}\protected@file@percent }
 \bibstyle{ieeetr}
 \bibdata{ref/refs}
 \bibcite{SedraSmith2020}{1}
@@ -299,8 +307,8 @@
 \bibcite{CircuitsToday_SchmittTrigger}{7}
 \bibcite{PSpiceRef}{8}
 \bibcite{MohanPower2003}{9}
-\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{60}{section*.59}\protected@file@percent }
-\newlabel{LastPage}{{6.6}{60}{Kết luận chung và hướng phát triển}{page.60}{}}
-\gdef\lastpage@lastpage{60}
-\gdef\lastpage@lastpageHy{60}
-\gdef \@abspage@last{63}
+\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{61}{section*.62}\protected@file@percent }
+\newlabel{LastPage}{{6.6}{61}{Kết luận}{page.61}{}}
+\gdef\lastpage@lastpage{61}
+\gdef\lastpage@lastpageHy{61}
+\gdef \@abspage@last{64}

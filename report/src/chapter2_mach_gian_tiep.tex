@@ -37,7 +37,7 @@ Từ sơ đồ tham khảo, mạch được vẽ lại trên OrCAD Capture với
 
 \section{Chứng minh phương trình sóng vuông Tầng 1 (\texorpdfstring{$V_{out,sq}$}{Vout,sq})}
 
-Tầng 1 được phân tích theo phương pháp ở Mục~\ref{sec:method}: \texttt{IC1} làm việc ở chế độ bão hòa nên ngõ ra chỉ nhận hai mức $\pm V_{sat}$; phương trình nút tại chân không đảo cho ngưỡng lật, phương trình nút tại chân đảo cho phương trình vi phân nạp/xả tụ $C_1$, sau đó giải theo nghiệm \eqref{eq:first_order_sol} trên từng nửa chu kỳ.
+Tầng 1 được phân tích theo phương pháp ở Mục~\ref{sec:method}: \texttt{IC1} làm việc ở chế độ bão hòa nên ngõ ra chỉ nhận hai mức $\pm V_{sat}$, phương trình nút tại chân không đảo cho ngưỡng lật, phương trình nút tại chân đảo cho phương trình vi phân nạp/xả tụ $C_1$, sau đó giải theo nghiệm \eqref{eq:first_order_sol} trên từng nửa chu kỳ.
 
 Đặt $V_{sq}(t) \equiv V_{out,sq}(t)$ là điện áp ngõ ra của \texttt{IC1}, $V_1^+(t)$ là điện thế tại chân không đảo \texttt{IC1(+)}, và $V_1^-(t) = V_{C1}(t)$ là điện thế tại chân đảo \texttt{IC1(-)} (bằng điện áp trên tụ $C_1$).
 
@@ -182,7 +182,7 @@ Hệ số lấp đầy $D = \frac{T_1}{T_1 + T_2} = 50\%$. Quá trình nạp/x�
 
 \section{Chứng minh phương trình sóng tam giác Tầng 2 (\texorpdfstring{$V_{out,tri}$}{Vout,tri})}
 
-Đặt $V_{tri}(t) \equiv V_{out,tri}(t)$ là điện áp ngõ ra Tầng 2 (\texttt{IC2}). Tầng 2 có hồi tiếp âm nên \texttt{IC2} làm việc ở chế độ tuyến tính; áp dụng phương pháp điện thế nút (Mục~\ref{sec:method}) kết hợp nguyên lý ngắn mạch ảo, với ngõ vào là sóng vuông $\pm V_{sat}$ không đổi trên từng nửa chu kỳ. Chân không đảo \texttt{IC2(+)} nối đất qua $R_6$; với Op-Amp lý tưởng $I_2^+ = 0$, áp dụng \textbf{KVL} qua $R_6$ được $V_2^+ = 0 - I_2^+ R_6 = 0\ V$. Khi \texttt{IC2} chưa bão hòa, hồi tiếp âm qua nhánh $C_2 \parallel R_5$ thiết lập \textbf{đất ảo} tại chân đảo:
+Đặt $V_{tri}(t) \equiv V_{out,tri}(t)$ là điện áp ngõ ra Tầng 2 (\texttt{IC2}). Tầng 2 có hồi tiếp âm nên \texttt{IC2} làm việc ở chế độ tuyến tính, áp dụng phương pháp điện thế nút (Mục~\ref{sec:method}) kết hợp nguyên lý ngắn mạch ảo, với ngõ vào là sóng vuông $\pm V_{sat}$ không đổi trên từng nửa chu kỳ. Chân không đảo \texttt{IC2(+)} nối đất qua $R_6$, với Op-Amp lý tưởng $I_2^+ = 0$, áp dụng \textbf{KVL} qua $R_6$ được $V_2^+ = 0 - I_2^+ R_6 = 0\ V$. Khi \texttt{IC2} chưa bão hòa, hồi tiếp âm qua nhánh $C_2 \parallel R_5$ thiết lập \textbf{đất ảo} tại chân đảo:
 \begin{equation}
     V_2^- = V_2^+ = 0\ V, \qquad I_2^- = 0
 \end{equation}
@@ -303,7 +303,7 @@ Bảng~\ref{tab:ind_summary} tổng hợp các công thức đã chứng minh ch
     \end{tabular}
 \end{table}
 
-Ghi chú: ở mạch gián tiếp, ngưỡng lật $\pm\beta V_{sat}$ là ngưỡng của điện áp tụ $V_{C1}$, \textbf{không} phải đỉnh của sóng tam giác; biên độ sóng tam giác do Tầng 2 quyết định và tỉ lệ nghịch với $f$. Đây là khác biệt cơ bản so với mạch trực tiếp ở Chương~3.
+Ghi chú: ở mạch gián tiếp, ngưỡng lật $\pm\beta V_{sat}$ là ngưỡng của điện áp tụ $V_{C1}$, \textbf{không} phải đỉnh của sóng tam giác, biên độ sóng tam giác do Tầng 2 quyết định và tỉ lệ nghịch với $f$. Đây là khác biệt cơ bản so với mạch trực tiếp ở Chương~3.
 
 \section{Tính toán thiết kế thông số cụ thể}
 
@@ -332,7 +332,7 @@ Kiểm tra lại biên độ với $R_5$ hữu hạn theo \eqref{eq:ind_vtri_tan
 \begin{equation*}
     V_{tri,\max} = 10\,V_{sat}\tanh\left(\frac{2.197\ ms}{4 \times 10\ ms}\right) \approx 0.5488\,V_{sat}
 \end{equation*}
-Sai lệch biên độ so với xấp xỉ tích phân lý tưởng khoảng $0.1\%$; điều kiện không xén đỉnh lý tưởng \eqref{eq:ind_no_clip} ($1.0986 < 2$) được thỏa mãn. Bảng~\ref{tab:ind_calc} tổng hợp các giá trị tính toán theo Op-Amp lý tưởng và \texttt{LM741} thực tế.
+Sai lệch biên độ so với xấp xỉ tích phân lý tưởng khoảng $0.1\%$, điều kiện không xén đỉnh lý tưởng \eqref{eq:ind_no_clip} ($1.0986 < 2$) được thỏa mãn. Bảng~\ref{tab:ind_calc} tổng hợp các giá trị tính toán theo Op-Amp lý tưởng và \texttt{LM741} thực tế.
 
 \begin{table}[H]
     \centering
@@ -369,15 +369,15 @@ Bảng~\ref{tab:ind_param_effect} phân tích định lượng sự biến thiê
         \toprule
         \textbf{Phần tử tăng} & \textbf{Sóng vuông $V_{out,sq}$} & \textbf{Sóng tam giác $V_{out,tri}$} & \textbf{Giới hạn thiết kế} \\
         \midrule
-        Tăng $R_1$ hoặc $C_1$ & Biên độ $\pm V_{sat}$ không đổi; $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & $f$ giảm; thời gian tích phân $T/2$ dài ra làm \textbf{$V_{tri,\max}$ tăng tỉ lệ thuận} với $R_1 C_1$. & Tăng quá mức làm $V_{tri,\max} \ge V_{sat}$, sóng tam giác bị cắt đỉnh thành hình thang. \\
+        Tăng $R_1$ hoặc $C_1$ & Biên độ $\pm V_{sat}$ không đổi, $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & $f$ giảm, thời gian tích phân $T/2$ dài ra làm \textbf{$V_{tri,\max}$ tăng tỉ lệ thuận} với $R_1 C_1$. & Tăng quá mức làm $V_{tri,\max} \ge V_{sat}$, sóng tam giác bị cắt đỉnh thành hình thang. \\
         \midrule
-        Tăng $R_2$ & $\beta$ giảm, ngưỡng $\pm\beta V_{sat}$ hẹp lại; $T$ giảm, $f$ tăng; biên độ không đổi. & $f$ tăng; thời gian tích phân ngắn lại làm \textbf{$V_{tri,\max}$ giảm} theo $\ln(1 + 2R_3/R_2)$. & Không nên chọn $R_2 \gg R_3$ vì $\beta$ quá nhỏ dễ bị nhiễu kích lật sai. \\
+        Tăng $R_2$ & $\beta$ giảm, ngưỡng $\pm\beta V_{sat}$ hẹp lại, $T$ giảm, $f$ tăng, biên độ không đổi. & $f$ tăng, thời gian tích phân ngắn lại làm \textbf{$V_{tri,\max}$ giảm} theo $\ln(1 + 2R_3/R_2)$. & Không nên chọn $R_2 \gg R_3$ vì $\beta$ quá nhỏ dễ bị nhiễu kích lật sai. \\
         \midrule
-        Tăng $R_3$ & $\beta$ tăng, ngưỡng $\pm\beta V_{sat}$ rộng ra; $T$ tăng, $f$ giảm; biên độ không đổi. & $f$ giảm; \textbf{$V_{tri,\max}$ tăng} theo $\ln(1 + 2R_3/R_2)$. & Cần giữ điều kiện \eqref{eq:ind_no_clip} để tránh bão hòa \texttt{IC2}. \\
+        Tăng $R_3$ & $\beta$ tăng, ngưỡng $\pm\beta V_{sat}$ rộng ra, $T$ tăng, $f$ giảm, biên độ không đổi. & $f$ giảm, \textbf{$V_{tri,\max}$ tăng} theo $\ln(1 + 2R_3/R_2)$. & Cần giữ điều kiện \eqref{eq:ind_no_clip} để tránh bão hòa \texttt{IC2}. \\
         \midrule
-        Tăng $R_4$ hoặc $C_2$ & \textbf{Không ảnh hưởng} (Tầng 2 tách biệt vòng hở với Tầng 1). & $f$ giữ nguyên; độ dốc sườn giảm làm \textbf{$V_{tri,\max}$ giảm tỉ lệ nghịch} với $R_4 C_2$. & Dùng để chỉnh độc lập biên độ tam giác mà không làm lệch tần số $f$. \\
+        Tăng $R_4$ hoặc $C_2$ & \textbf{Không ảnh hưởng} (Tầng 2 tách biệt vòng hở với Tầng 1). & $f$ giữ nguyên, độ dốc sườn giảm làm \textbf{$V_{tri,\max}$ giảm tỉ lệ nghịch} với $R_4 C_2$. & Dùng để chỉnh độc lập biên độ tam giác mà không làm lệch tần số $f$. \\
         \midrule
-        Tăng $R_5$ & Không ảnh hưởng. & Hằng số $\tau_{DC} = R_5 C_2$ lớn giúp sườn tam giác càng thẳng. & Chọn theo $X_{C2}$ tại tần số làm việc và kiểm tra sai lệch DC; bỏ $R_5$ có thể gây trôi bão hòa. \\
+        Tăng $R_5$ & Không ảnh hưởng. & Hằng số $\tau_{DC} = R_5 C_2$ lớn giúp sườn tam giác càng thẳng. & Chọn theo $X_{C2}$ tại tần số làm việc và kiểm tra sai lệch DC, bỏ $R_5$ có thể gây trôi bão hòa. \\
         \midrule
         Thay đổi $R_6$ & Không ảnh hưởng. & Lý tưởng: không đổi. Thực tế: ảnh hưởng sai lệch DC do dòng phân cực. & Chọn xấp xỉ $R_6 = R_4 \parallel R_5$ để giảm sai lệch này. \\
         \bottomrule
@@ -391,7 +391,7 @@ Bảng~\ref{tab:ind_param_effect} phân tích định lượng sự biến thiê
     Trong phương trình \eqref{eq:ind_vc1_up}, thừa số $V_{sat}$ ở hai vế tự triệt tiêu nên \textbf{chu kỳ $T$ và tần số $f$ hoàn toàn độc lập với $\pm V_{CC}$}. Ngược lại, biên độ đỉnh của cả hai sóng ($V_{sq,\max} = V_{sat}$ và $V_{tri,\max} \propto V_{sat}$) biến thiên tỉ lệ thuận với điện áp nguồn.
 
     \item \textbf{Khi tách riêng Tầng 2 và cấp nguồn sóng vuông ngoài $V_{in}(t)$ vào đầu $R_4$:}
-    Theo \eqref{eq:integrator_vpp}, biên độ sóng tam giác tuân theo $V_{tri,\max} = \frac{V_{in}}{4 f_{in} R_4 C_2}$: tăng biên độ $V_{in}$ làm tăng độ dốc và tăng biên độ tam giác tỉ lệ thuận; tăng tần số $f_{in}$ làm giảm biên độ tam giác tỉ lệ nghịch; nếu $V_{in}(t)$ có thành phần lệch DC bằng $V_{DC}$, ngõ ra tam giác bị dịch mức trung bình một lượng $-\frac{R_5}{R_4}V_{DC}$.
+    Theo \eqref{eq:integrator_vpp}, biên độ sóng tam giác tuân theo $V_{tri,\max} = \frac{V_{in}}{4 f_{in} R_4 C_2}$: tăng biên độ $V_{in}$ làm tăng độ dốc và tăng biên độ tam giác tỉ lệ thuận, tăng tần số $f_{in}$ làm giảm biên độ tam giác tỉ lệ nghịch, nếu $V_{in}(t)$ có thành phần lệch DC bằng $V_{DC}$, ngõ ra tam giác bị dịch mức trung bình một lượng $-\frac{R_5}{R_4}V_{DC}$.
 
     \item \textbf{Khi đưa điện áp điều khiển một chiều $V_{in}$ vào chân dưới của $R_3$ ở Tầng 1 (thay vì nối đất, $|V_{in}| < V_{sat}$):}
     Áp dụng \textbf{KCL} tại nút \texttt{IC1(+)}:
@@ -403,5 +403,5 @@ Bảng~\ref{tab:ind_param_effect} phân tích định lượng sự biến thiê
         T_1 &= R_1 C_1 \ln\left(\frac{V_{sat} + \beta V_{sat} - (1-\beta)V_{in}}{V_{sat} - \beta V_{sat} - (1-\beta)V_{in}}\right) \\
         T_2 &= R_1 C_1 \ln\left(\frac{V_{sat} + \beta V_{sat} + (1-\beta)V_{in}}{V_{sat} - \beta V_{sat} + (1-\beta)V_{in}}\right)
     \end{align}
-    Khi đó $T_1 \ne T_2$, sóng vuông trở thành xung chữ nhật có $D \ne 50\%$; vì trị trung bình DC của $V_{sq}(t)$ khác $0\ V$, ngõ ra Tầng 2 bị dịch mức DC mạnh theo hệ số $-\frac{R_5}{R_4}\overline{V_{sq}}$ và dễ rơi vào bão hòa một phía. Đây chính là hạn chế của cấu trúc gián tiếp khi cần điều chế độ rộng xung hoặc điều chỉnh tần số dải rộng.
+    Khi đó $T_1 \ne T_2$, sóng vuông trở thành xung chữ nhật có $D \ne 50\%$, vì trị trung bình DC của $V_{sq}(t)$ khác $0\ V$, ngõ ra Tầng 2 bị dịch mức DC mạnh theo hệ số $-\frac{R_5}{R_4}\overline{V_{sq}}$ và dễ rơi vào bão hòa một phía. Đây chính là hạn chế của cấu trúc gián tiếp khi cần điều chế độ rộng xung hoặc điều chỉnh tần số dải rộng.
 \end{enumerate}

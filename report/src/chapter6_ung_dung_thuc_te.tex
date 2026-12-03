@@ -1,146 +1,45 @@
 \chapter{Ứng dụng thực tế và Kết luận}
 
-Mạch tạo sóng vuông -- tam giác dùng khuếch đại thuật toán không chỉ là một bài toán kinh điển trong phân tích mạch tương tự mà còn là khối hạt nhân (Core Building Block) bên trong hàng loạt vi mạch điều khiển công nghiệp, thiết bị điện tử công suất, thông tin và đo lường tự động \cite{SedraSmith2020, Franco2014, MohanPower2003}. Chương này phân tích chi tiết cơ chế vận hành và phương trình thiết kế của bốn nhóm ứng dụng thực tế tiêu biểu nhất, trước khi tổng kết toàn bộ nội dung bài tập lớn.
+Mạch tạo sóng vuông -- tam giác dùng khuếch đại thuật toán không chỉ là bài toán kinh điển trong phân tích mạch tương tự mà còn là khối nền bên trong nhiều vi mạch điều khiển, thiết bị điện tử công suất, thông tin và đo lường \cite{SedraSmith2020, Franco2014, MohanPower2003}. Chương này trình bày bốn nhóm ứng dụng tiêu biểu, sau đó tổng kết toàn bộ bài tập lớn.
 
-\section{Bộ điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}
+\section{Điều chế độ rộng xung (PWM) trong nguồn xung và điều khiển động cơ}
 
-Ứng dụng phổ biến nhất của sóng tam giác trong công nghiệp là làm \textbf{sóng mang chuẩn (Carrier Waveform)} cho các bộ điều chế độ rộng xung (Pulse-Width Modulation -- PWM) dùng trong nguồn xung DC--DC (Buck, Boost, Buck--Boost), bộ nghịch lưu DC--AC (Inverter), điều tốc động cơ và mạch khuếch đại âm thanh hiệu suất cao Class D \cite{MohanPower2003}.
+Ứng dụng phổ biến nhất của sóng tam giác là làm \textbf{sóng mang} cho bộ điều chế độ rộng xung. Sóng tam giác được so sánh với một điện áp điều khiển bằng bộ so sánh: khi điện áp điều khiển lớn hơn sóng tam giác thì ngõ ra ở mức cao, ngược lại ở mức thấp. Kết quả là chuỗi xung có tần số bằng tần số sóng tam giác và độ rộng xung tăng dần theo điện áp điều khiển.
 
-\subsection{Nguyên lý tạo xung PWM và phương trình tuyến tính}
-
-Từ ngõ ra sóng tam giác đối xứng $v_{tri}(t)$ có biên độ đỉnh $\pm V_{\Delta}$ và tần số đóng cắt $f_s = 1/T_s$ (do mạch trực tiếp ở Chương 3 tạo ra), tín hiệu được đưa vào chân đảo (\texttt{-}) của một bộ so sánh tốc độ cao (như \texttt{LM311} hoặc \texttt{LM393}), trong khi điện áp điều khiển $V_{ctrl}$ được đưa vào chân không đảo (\texttt{+}):
-\begin{equation}
-    v_{PWM}(t) =
-    \begin{cases}
-        V_{OH}\ (\mbox{mức cao -- dẫn khóa công suất}), & \mbox{khi}\ V_{ctrl} > v_{tri}(t) \\
-        V_{OL}\ (\mbox{mức thấp -- ngắt khóa công suất}), & \mbox{khi}\ V_{ctrl} < v_{tri}(t)
-    \end{cases}
-    \label{eq:app_pwm_comp}
-\end{equation}
-
-Do hai sườn của sóng tam giác biến thiên hoàn toàn tuyến tính giữa $-V_{\Delta}$ và $+V_{\Delta}$ (với $|V_{ctrl}| \le V_{\Delta}$), theo định lý Talet trên một chu kỳ $T_s$, thời gian xung ở mức cao $T_{on}$ tỉ lệ bậc nhất chính xác với $V_{ctrl}$:
-\begin{equation}
-    \frac{T_{on}}{T_s} = \frac{V_{ctrl} - (-V_{\Delta})}{V_{\Delta} - (-V_{\Delta})}
-    \implies D = \frac{T_{on}}{T_s} = \frac{1}{2}\left(1 + \frac{V_{ctrl}}{V_{\Delta}}\right)
-    \label{eq:app_pwm_duty}
-\end{equation}
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[scale=0.98, >=Stealth]
-        % Đồ thị trên: v_tri và V_ctrl
-        \draw[->, thick] (0, 3.65) -- (11.0, 3.65) node[right] {$t$};
-        \draw[->, thick] (0, 2.25) -- (0, 5.15) node[above] {$v_{tri}(t),\, V_{ctrl}$};
-        \draw[dashed, gray] (0, 4.75) node[left, black] {$+V_{\Delta}$} -- (10.4, 4.75);
-        \draw[dashed, gray] (0, 2.55) node[left, black] {$-V_{\Delta}$} -- (10.4, 2.55);
-
-        % Sóng tam giác: đỉnh tại 0, 5.0, 10.0; đáy tại 2.5, 7.5
-        \draw[very thick, red!80!black]
-            (0, 4.75) -- (2.5, 2.55) -- (5.0, 4.75) -- (7.5, 2.55) -- (10.0, 4.75);
-
-        % Đường V_ctrl tại y = 4.09 (giao điểm tại x = 0.75, 4.25, 5.75, 9.25)
-        \draw[very thick, teal!80!black] (0, 4.09) -- (10.4, 4.09) node[right, font=\small\bfseries] {$V_{ctrl}$};
-
-        % Đường gióng xuống trục PWM
-        \foreach \x in {0.75, 4.25, 5.75, 9.25} {
-            \draw[dotted, thick, gray] (\x, 0) -- (\x, 4.09);
-        }
-
-        % Đồ thị dưới: v_PWM(t)
-        \draw[->, thick] (0, 0) -- (11.0, 0) node[right] {$t$};
-        \draw[->, thick] (0, -0.3) -- (0, 1.55) node[above] {$v_{PWM}(t)$};
-        \node[left] at (0, 1.05) {$V_{OH}$};
-        \node[left] at (0, 0) {$0$};
-        \node[left] at (0, 3.65) {$0$};
-
-        \draw[very thick, blue!80!black]
-            (0, 0) -- (0.75, 0) -- (0.75, 1.05) -- (4.25, 1.05) -- (4.25, 0)
-            -- (5.75, 0) -- (5.75, 1.05) -- (9.25, 1.05) -- (9.25, 0) -- (10.2, 0);
-
-        \draw[<->, thick, black!75] (0.75, -0.35) -- node[below, font=\footnotesize] {$T_{on} = D\cdot T_s$} (4.25, -0.35);
-        \draw[<->, thick, black!75] (0, -0.85) -- node[below, font=\footnotesize] {$T_s$} (5.0, -0.85);
-    \end{tikzpicture}
-    \caption{Nguyên lý so sánh sóng mang tam giác $v_{tri}(t)$ với tín hiệu điều khiển $V_{ctrl}$ tạo xung kích PWM.}
-    \label{fig:app_pwm_wave}
-\end{figure}
-
-Nhờ độ tuyến tính cao của sườn sóng tam giác (như chứng minh trên Hình~\ref{fig:app_pwm_wave}), hệ số khuếch đại điều khiển của bộ biến đổi nguồn xung hạ áp (Buck Converter: $V_{out} = D\cdot V_{in}$) trở thành hằng số không phụ thuộc điểm làm việc, giúp thiết kế bộ bù hồi tiếp vòng kín ổn áp dễ dàng và không phát sinh méo hài. Cấu trúc này chính là nguyên lý cốt lõi bên trong các vi mạch nguồn xung thông dụng như \texttt{TL494}, \texttt{SG3525} và \texttt{UC3842}.
-
-\section{Máy phát hàm phòng thí nghiệm (Function Generator)}
-
-Trong các máy phát hàm tương tự kinh điển (như họ IC tích hợp \texttt{ICL8038}, \texttt{XR2206} hoặc máy phát tín hiệu để bàn), sóng sin \textbf{không được tạo bằng mạch dao động cầu Wien hay dịch pha RC} khi cần quét tần số liên tục trên dải rộng (từ $0.1\ Hz$ đến $1\ MHz$), bởi mạch cầu Wien đòi hỏi hai phần tử $R$ hoặc $C$ biến thiên đồng trục rất khó cân bằng biên độ. Thay vào đó, người ta sử dụng kiến trúc \textbf{Lõi tạo sóng vuông -- tam giác trực tiếp kết hợp bộ uốn dạng sóng (Sine Wave-shaper)} như Hình~\ref{fig:app_func_gen} \cite{Franco2014}.
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[
-        >=Stealth,
-        blk/.style={rectangle, draw=black!80, thick, rounded corners=3pt, fill=blue!5, minimum height=1.25cm, text width=3.1cm, align=center, font=\small}
-    ]
-        \node[blk] (core) at (0, 0) {Lõi dao động\\Schmitt + Tích phân\\(Chương 3)};
-        \node[blk, fill=orange!8, right=1.55cm of core] (shaper) {Mạch uốn sóng\\phi tuyến (Diode /\\BJT Wave-shaper)};
-        \node[blk, fill=green!7, right=1.45cm of shaper] (buf) {Tầng đệm công suất\\\& chỉnh biên độ\\($R_{out} = 50\;\Omega$)};
-
-        % Ngõ ra vuông & tam giác
-        \draw[->, thick] (core.north) -- ++(0, 0.7) -| node[pos=0.22, above, font=\footnotesize] {Sóng vuông $\pm V_{sat}$ (Ngõ ra TTL/SYNC)} ($(buf.north)+(-0.5,0)$);
-        \draw[->, thick] (core.east) -- node[above, font=\footnotesize] {$v_{tri}(t)$} (shaper.west);
-        \draw[->, thick] ($(core.east)+(0.7,0)$) -- ++(0, -1.0) -| node[pos=0.25, below, font=\footnotesize] {Sóng tam giác tuyến tính} ($(buf.south)+(-0.5,0)$);
-        \draw[->, thick] (shaper.east) -- node[above, font=\footnotesize] {$v_{\sin}(t)$} (buf.west);
-        \draw[->, thick] (buf.east) -- ++(0.95, 0) node[right, font=\small\bfseries] {$V_{out}$};
-    \end{tikzpicture}
-    \caption{Sơ đồ khối kiến trúc máy phát hàm đa năng tạo đồng thời 3 dạng sóng chuẩn.}
-    \label{fig:app_func_gen}
-\end{figure}
-
-Ưu điểm kỹ thuật nổi bật của kiến trúc này:
+Vì sườn sóng tam giác thẳng, độ rộng xung thay đổi tỉ lệ thuận với điện áp điều khiển. Nhờ vậy, vòng điều khiển của bộ nguồn xung có độ lợi không đổi trên toàn dải làm việc và dễ thiết kế bộ bù ổn định. Nguyên lý này có mặt trong:
 \begin{itemize}
-    \item Chỉ cần thay đổi một điện trở định thời $R_3$ (hoặc dòng nạp hằng số) và chọn thang tụ $C_1$, cả ba ngõ ra \textbf{Vuông -- Tam giác -- Sin} thay đổi tần số đồng bộ tuyệt đối mà biên độ đỉnh của sóng tam giác $\pm\frac{R_1}{R_2}V_{sat}$ không hề bị thay đổi.
-    \item Vì biên độ sóng tam giác đi vào khối sửa dạng sóng luôn cố định trên mọi dải tần, mạng phân đoạn tuyến tính dùng Diode -- điện trở (thường gồm $6 \div 8$ cặp ngưỡng gãy khúc) hoặc cặp vi sai BJT làm việc vùng bão hòa mềm luôn uốn tròn hai đỉnh tam giác thành hàm $\sin(\omega t)$ chuẩn xác với độ méo hài tổng $THD < 1\%$ \cite{SedraSmith2020}.
+    \item Bộ nguồn xung DC--DC (Buck, Boost, Buck--Boost) và bộ nghịch lưu DC--AC \cite{MohanPower2003}.
+    \item Mạch điều tốc động cơ DC và mạch chỉnh độ sáng LED.
+    \item Bộ khuếch đại âm thanh lớp D hiệu suất cao.
+    \item Các vi mạch điều khiển nguồn xung thông dụng như \texttt{TL494}, \texttt{SG3525}, \texttt{UC3842}.
 \end{itemize}
 
-\section{Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi Điện áp -- Tần số}
+\section{Máy phát hàm phòng thí nghiệm}
 
-Ở mục 3.5.2 (Chương 3), khi cấp trực tiếp $V_{in}$ vào chân không đảo của bộ tích phân, tần số biến thiên theo hàm bậc hai $f(V_{in}) = f_0[1 - (V_{in}/V_{sat})^2]$ và kèm sự thay đổi hệ số lấp đầy. Trong thực tế thông tin và đo lường, chỉ cần bổ sung một \textbf{khóa chuyển mạch điện tử dùng BJT hoặc MOSFET} điều khiển bởi chính xung vuông $V_{out,sq}$ để đảo chiều dòng tích phân của nguồn điện áp điều khiển dương $V_{ctrl} > 0$, mạch trực tiếp biến thành \textbf{bộ VCO tuyến tính đối xứng} \cite{Franco2014}:
+Trong các máy phát hàm tương tự (như vi mạch \texttt{ICL8038}, \texttt{XR2206} hoặc máy phát tín hiệu để bàn), lõi dao động chính là một mạch tạo sóng vuông -- tam giác kiểu trực tiếp. Sóng tam giác được đưa qua mạch uốn sóng dùng diode hoặc cặp vi sai BJT để bo tròn hai đỉnh thành sóng sin, sau đó qua tầng đệm ra \cite{Franco2014}. Như vậy chỉ một mạch dao động là đủ để cung cấp đồng thời ba dạng sóng vuông, tam giác và sin.
+
+Cấu trúc trực tiếp đặc biệt phù hợp vì biên độ sóng tam giác không đổi khi quét tần số. Chỉ cần đổi một điện trở định thời hoặc chuyển thang tụ, cả ba ngõ ra thay đổi tần số đồng bộ mà mạch uốn sóng vẫn nhận đúng biên độ thiết kế, nên sóng sin giữ được độ méo thấp trên toàn dải tần \cite{SedraSmith2020}.
+
+\section{Bộ dao động điều khiển bằng điện áp (VCO) và chuyển đổi điện áp -- tần số}
+
+Như đã khảo sát ở Chương~3, khi đưa điện áp điều khiển vào ngõ vào không đảo của khối tích phân, tần số và hệ số lấp đầy của mạch trực tiếp thay đổi theo điện áp đó. Bổ sung thêm một khóa điện tử (BJT, MOSFET hoặc khóa tương tự \texttt{CD4053}) do chính xung vuông điều khiển để đảo chiều dòng tích phân, mạch trở thành bộ VCO có tần số tỉ lệ thuận với điện áp điều khiển \cite{Franco2014}. Cấu trúc này được dùng trong:
 \begin{itemize}
-    \item Điện trở vào bộ tích phân nhận điện áp $+V_{ctrl}$ ở nửa chu kỳ thứ nhất và $-V_{ctrl}$ ở nửa chu kỳ thứ hai, giữ tốc độ dốc lên và dốc xuống luôn bằng nhau: $\left|\frac{dv_{tri}}{dt}\right| = \frac{V_{ctrl}}{R_3 C_1}$.
-    \item Thời gian quét qua vùng trễ $\Delta V_H = \frac{2R_1}{R_2}V_{sat}$ trong mỗi nửa chu kỳ là $T_1 = T_2 = \frac{2R_1 R_3 C_1 V_{sat}}{R_2 V_{ctrl}}$, suy ra tần số dao động tỉ lệ bậc nhất hoàn toàn với $V_{ctrl}$:
-    \begin{equation}
-        f_{VCO}(V_{ctrl}) = \frac{1}{T_1 + T_2} = \left(\frac{R_2}{4 R_1 R_3 C_1 V_{sat}}\right) V_{ctrl} = K_{VCO}\cdot V_{ctrl}
-        \label{eq:app_linear_vco}
-    \end{equation}
+    \item \textbf{Truyền thông và vòng khóa pha (PLL):} điều chế tần số (FM), khóa dịch tần số (FSK), khối dao động nội trong các IC PLL như \texttt{CD4046}, \texttt{LM565}.
+    \item \textbf{Bộ chuyển đổi điện áp -- tần số trong công nghiệp:} tín hiệu điện áp nhỏ từ cảm biến nhiệt độ, áp suất được đổi thành chuỗi xung có tần số tỉ lệ, truyền đi xa qua cáp xoắn hoặc qua bộ cách ly quang tới vi điều khiển hay PLC mà ít bị ảnh hưởng bởi sụt áp đường dây và nhiễu (như vi mạch \texttt{LM331}).
 \end{itemize}
 
-Cấu trúc này được ứng dụng rộng rãi trong:
-\begin{enumerate}
-    \item \textbf{Truyền thông và Vòng khóa pha (PLL):} Điều chế tần số tương tự (FM), khóa dịch tần số số (FSK), và làm khối tạo dao động nội trong IC PLL (như \texttt{CD4046}, \texttt{LM565}) để khôi phục xung nhịp và giải điều chế tín hiệu.
-    \item \textbf{Bộ biến đổi Điện áp sang Tần số (Voltage-to-Frequency Converter -- VFC) trong công nghiệp:} Chuyển đổi tín hiệu tương tự mV/V từ cảm biến nhiệt độ, áp suất thành chuỗi xung vuông tần số $f \propto V_{ctrl}$ truyền đi xa qua cáp xoắn hoặc qua linh kiện cách ly quang (Optocoupler) tới vi điều khiển/PLC mà hoàn toàn miễn nhiễm với sụt áp đường dây và nhiễu điện từ trường (như vi mạch chuyên dụng \texttt{LM331}).
-\end{enumerate}
+\section{Đo lường và kiểm tra mạch điện tử}
 
-\section{Ứng dụng trong đo lường thông số linh kiện và kiểm tra mạch điện tử}
-
-Cả hai ngõ ra sóng vuông và sóng tam giác đều cung cấp phương pháp đo nhanh và chính xác các đặc trưng động học của linh kiện và hệ thống điện tử:
-\begin{enumerate}
-    \item \textbf{Kiểm tra đáp ứng quá độ và băng thông bằng sóng vuông:}
-    Cấp sóng vuông có sườn lên dốc đứng vào một tầng khuếch đại và quan sát ngõ ra trên dao động ký (Oscilloscope) cho phép xác định ngay băng thông tần số cao $BW_{-3\ dB}$ từ thời gian tăng $t_r$ (từ $10\%$ đến $90\%$ biên độ xác lập):
-    \begin{equation}
-        BW_{-3\ dB} \approx \frac{0.35}{t_r}
-        \label{eq:app_bw_tr}
-    \end{equation}
-    Đồng thời, dạng đỉnh bằng hay nghiêng sụt (Tilt/Sag) của sóng vuông phản ánh tần số cắt dưới $f_L$, còn hiện tượng vọt lố -- dao động tắt dần (Ringing) cảnh báo dự trữ pha kém hoặc que đo dao động ký $10\times$ chưa được cân chỉnh tụ bù.
-
-    \item \textbf{Mạch đo điện dung tụ điện trực tiếp ($C$--to--$V$ Meter) bằng sóng tam giác:}
-    Do sóng tam giác có đạo hàm theo thời gian không đổi trên mỗi nửa chu kỳ $\frac{dv_{tri}}{dt} = \pm k = const$, khi đưa $v_{tri}(t)$ vào một tụ điện cần đo $C_x$ nối tới nút đất ảo của mạch khuếch đại chuyển đổi dòng -- áp (Transimpedance Amplifier có điện trở hồi tiếp $R_f$), dòng qua tụ $i_{Cx}(t) = C_x\frac{dv_{tri}}{dt} = \pm k C_x$ tạo ra sóng vuông ngõ ra có biên độ đỉnh tỉ lệ thuận trực tiếp với giá trị điện dung cần đo:
-    \begin{equation}
-        \left|V_{out,meas}\right| = R_f \cdot C_x \left|\frac{dv_{tri}}{dt}\right| \propto C_x
-        \label{eq:app_cap_meter}
-    \end{equation}
-
-    \item \textbf{Kiểm tra điểm xén biên độ (Clipping) và độ méo phi tuyến của mạch khuếch đại âm tần:}
-    So với sóng sin vốn có đỉnh cong tự nhiên khó phân biệt bằng mắt khi mới bắt đầu méo nhẹ, sóng tam giác có đỉnh nhọn và sườn thẳng tuyệt đối; bất kỳ hiện tượng bão hòa nguồn, méo xuyên tâm (Crossover Distortion ở tầng đẩy kéo Class B) hay phi tuyến độ lợi nào cũng làm biến dạng rõ rệt đỉnh nhọn hoặc độ thẳng của sườn tam giác ngay trên màn hình dao động ký.
-\end{enumerate}
+Hai ngõ ra vuông và tam giác còn là công cụ đo nhanh trong phòng thí nghiệm:
+\begin{itemize}
+    \item \textbf{Kiểm tra đáp ứng quá độ bằng sóng vuông:} đưa sóng vuông có sườn dốc vào một tầng khuếch đại và quan sát ngõ ra trên oscilloscope. Thời gian lên cho biết băng thông tần số cao, độ nghiêng đỉnh cho biết tần số cắt thấp, còn hiện tượng vọt lố và dao động tắt dần cảnh báo dự trữ pha kém hoặc que đo chưa được cân chỉnh.
+    \item \textbf{Đo điện dung:} do sóng tam giác có độ dốc không đổi, dòng qua tụ cần đo là hằng số trên mỗi nửa chu kỳ. Chuyển dòng này thành điện áp sẽ được sóng vuông có biên độ tỉ lệ thuận với điện dung.
+    \item \textbf{Phát hiện méo và xén biên độ:} sóng tam giác có đỉnh nhọn và sườn thẳng nên mọi hiện tượng bão hòa, méo xuyên tâm ở tầng đẩy kéo hay phi tuyến độ lợi đều làm biến dạng rõ rệt trên màn hình, dễ nhận ra hơn so với sóng sin.
+\end{itemize}
 
 \section{Tổng hợp lựa chọn cấu trúc và linh kiện cho từng ứng dụng}
 
-Bảng~\ref{tab:app_summary} hệ thống hóa yêu cầu kỹ thuật và gợi ý lựa chọn linh kiện thực tế khi triển khai mạch tạo sóng vuông -- tam giác vào từng bài toán cụ thể.
+Bảng~\ref{tab:app_summary} tóm tắt yêu cầu và gợi ý linh kiện khi đưa mạch tạo sóng vuông -- tam giác vào từng bài toán cụ thể.
 
 \begin{table}[H]
     \centering
@@ -151,25 +50,26 @@ Bảng~\ref{tab:app_summary} hệ thống hóa yêu cầu kỹ thuật và gợi
         \toprule
         \textbf{Lĩnh vực ứng dụng} & \textbf{Yêu cầu dạng sóng chính} & \textbf{Cấu trúc mạch phù hợp} & \textbf{Linh kiện thực tế gợi ý} \\
         \midrule
-        Điều chế PWM nguồn xung, Inverter, Class D & Sóng tam giác/răng cưa tuyến tính cao, $f_s = 20\ kHz \div 200\ kHz$. & Vòng kín trực tiếp + Bộ so sánh rời ngõ ra cực thu hở. & Op-Amp \texttt{TL082}/\texttt{LM318} + Comparator \texttt{LM311}, hoặc IC \texttt{TL494}, \texttt{SG3525}. \\
+        PWM nguồn xung, nghịch lưu, khuếch đại lớp D & Sóng tam giác hoặc răng cưa rất tuyến tính, tần số 20 -- 200 kHz. & Mạch trực tiếp kèm bộ so sánh rời. & \texttt{TL082}/\texttt{LM318} + \texttt{LM311}, hoặc IC \texttt{TL494}, \texttt{SG3525}. \\
         \midrule
-        Máy phát hàm phòng thí nghiệm & Đồng bộ 3 sóng Vuông -- Tam giác -- Sin, biên độ ổn định khi quét $f$ rộng. & Vòng kín trực tiếp + Mạng uốn sóng Diode/BJT + Đệm $50\;\Omega$. & \texttt{TL082} + \texttt{LM311} + BJT vi sai, hoặc IC tích hợp \texttt{ICL8038}, \texttt{XR2206}. \\
+        Máy phát hàm phòng thí nghiệm & Đồng bộ ba sóng vuông, tam giác, sin, biên độ ổn định khi quét tần số. & Mạch trực tiếp kèm mạch uốn sóng và tầng đệm 50 \textohm. & \texttt{TL082} + \texttt{LM311} + BJT vi sai, hoặc \texttt{ICL8038}, \texttt{XR2206}. \\
         \midrule
-        Mạch VCO, PLL và đo lường cách ly VFC & Độ tuyến tính $f(V_{ctrl})$ cao, ổn định nhiệt tốt. & Vòng kín trực tiếp có khóa đảo dòng tích phân BJT/MOSFET. & \texttt{OP07}/\texttt{TL072} + khóa tương tự \texttt{CD4053}, hoặc IC \texttt{LM331}, \texttt{CD4046}. \\
+        VCO, PLL, chuyển đổi điện áp -- tần số & Tần số tuyến tính theo điện áp điều khiển, ổn định nhiệt. & Mạch trực tiếp có khóa đảo chiều dòng tích phân. & \texttt{OP07}/\texttt{TL072} + \texttt{CD4053}, hoặc \texttt{LM331}, \texttt{CD4046}. \\
         \midrule
-        Phát xung chuẩn âm tần cố định, thử nghiệm cơ bản & Tần số cố định vùng vài trăm Hz, mạch đơn giản dễ lắp ráp. & Mạch gián tiếp 2 tầng hoặc mạch trực tiếp cơ bản. & Op-Amp đa dụng \texttt{LM741}, \texttt{LM358}, \texttt{RC4558}. \\
+        Phát xung âm tần cố định, thí nghiệm cơ bản & Tần số cố định vài trăm Hz, mạch đơn giản. & Mạch gián tiếp hai tầng, hoặc NE555 kèm tích phân như Chương~5. & \texttt{LM741}, \texttt{LM358}, \texttt{MCP602}, NE555. \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\section{Kết luận chung và hướng phát triển}
+\section{Kết luận}
 
-Qua toàn bộ quá trình nghiên cứu lý thuyết từ các định luật Kirchhoff (KCL, KVL), mô hình Op-Amp lý tưởng, mô phỏng kiểm chứng trên Cadence PSpice và phân tích ứng dụng thực tiễn, báo cáo bài tập lớn đã hoàn thành các mục tiêu đề ra:
+Báo cáo đã hoàn thành các mục tiêu đề ra:
 \begin{itemize}
-    \item Xây dựng và chứng minh đầy đủ hệ phương trình toán học miền thời gian, điều kiện dao động, chu kỳ, tần số và biên độ của cả hai cấu trúc mạch tạo sóng vuông -- tam giác \textbf{gián tiếp} ($f \approx 455.1\ Hz$) và \textbf{trực tiếp} ($f = 500.0\ Hz$).
-    \item Phân tích định lượng ảnh hưởng khi thay đổi từng thông số $R, C, \pm V_{CC}$ và điện áp điều khiển $V_{in}$, khẳng định ưu điểm vượt trội của mạch vòng kín trực tiếp về độ tuyến tính sườn tam giác, khả năng giữ nguyên biên độ khi điều chỉnh tần số và tính linh hoạt khi mở rộng sang PWM/VCO.
-    \item Thiết lập hoàn chỉnh các tệp mô phỏng Netlist trên Cadence OrCAD / PSpice A/D với vi mạch \texttt{LM741}, làm rõ các giới hạn vật lý thực tế gồm sụt áp bão hòa $\pm V_{sat} \approx \pm 13.87\ V$ (nguồn $\pm 15\ V$) và $\pm 10.94\ V$ (nguồn $\pm 12\ V$), tốc độ tăng áp hữu hạn Slew Rate ($SR \approx 0.5\ V/\mu s$) và thời gian xác lập một chiều.
-    \item Làm rõ cầu nối từ sơ đồ nguyên lý môn học tới các ứng dụng công nghiệp thiết thực gồm bộ điều chế PWM nguồn xung, máy phát hàm đa năng, bộ dao động điều khiển bằng điện áp VCO/VFC và phép đo đặc tuyến linh kiện.
+    \item \textbf{Lý thuyết:} chứng minh đầy đủ ngưỡng lật, chu kỳ, tần số và biên độ của hai cấu trúc mạch tạo sóng vuông -- tam giác dùng \texttt{LM741}: mạch gián tiếp (khoảng $455\ Hz$) và mạch trực tiếp ($500\ Hz$), đồng thời phân tích ảnh hưởng khi thay đổi từng linh kiện, nguồn cấp và điện áp điều khiển.
+    \item \textbf{Mô phỏng:} kết quả PSpice với mô hình \texttt{LM741} thực khớp với tính toán. Tần số mô phỏng thấp hơn lý thuyết khoảng $4$ -- $6\%$ do tốc độ tăng áp hữu hạn, biên độ thấp hơn do điện áp bão hòa thực nhỏ hơn nguồn cấp.
+    \item \textbf{So sánh:} mạch trực tiếp tốt hơn ở hầu hết tiêu chí: ít linh kiện hơn, biên độ tam giác không phụ thuộc tần số, tự ổn định DC và dễ mở rộng thành bộ điều chế PWM hoặc VCO. Mạch gián tiếp đơn giản về ý tưởng nhưng biên độ thay đổi theo tần số và cần điện trở rò để ổn định DC.
+    \item \textbf{Mạch thực tế:} do thiếu linh kiện, nhóm thi công theo hướng gián tiếp với NE555 và \texttt{MCP602} trên nguồn đơn $5\ V$. Board hàn hoạt động đúng với tần số khoảng $660\ Hz$ như thiết kế và sóng tam giác khoảng $3.4\ V_{pp}$, biên độ thấp hơn tính toán chủ yếu do mức ra của NE555 thật thấp hơn nguồn.
+    \item \textbf{Ứng dụng:} làm rõ vai trò của mạch trong bộ điều chế PWM, máy phát hàm, VCO và các phép đo kiểm mạch điện tử.
 \end{itemize}
 
-\textbf{Hướng phát triển mở rộng:} Từ nền tảng mạch vòng kín trực tiếp đã thiết kế, nhóm có thể tiếp tục hoàn thiện mạch phần cứng thực tế ở tần số cao ($50\ kHz \div 100\ kHz$) bằng cách thay thế \texttt{LM741} bởi Op-Amp JFET tốc độ cao \texttt{TL082} kết hợp bộ so sánh \texttt{LM311} có cầu ghim áp Diode Zener ổn định nhiệt ở ngõ ra, đồng thời tích hợp thêm tầng so sánh PWM điều khiển tải động cơ DC hoặc bộ lọc/uốn sóng tạo máy phát hàm hoàn chỉnh.
+Qua bài tập lớn, nhóm đã đi qua đủ quy trình từ phân tích lý thuyết, mô phỏng đến thi công và đo đạc, và hiểu rõ nguyên nhân khiến kết quả thực tế lệch khỏi mô hình lý tưởng.
