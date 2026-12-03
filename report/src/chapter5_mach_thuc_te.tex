@@ -1,0 +1,93 @@
+\chapter{Mạch thực tế và Đo kiểm}
+
+\section{Mục tiêu và cấu trúc mạch thực tế}
+
+Chương này trình bày mạch tạo sóng vuông -- tam giác thực tế chạy trên nguồn đơn $5\ V$, bao gồm mạch dao động NE555 ở chế độ astable tạo xung vuông và tầng tích phân đảo dùng op-amp \texttt{MCP602} tạo sóng tam giác. Kết quả thực tế được đối chiếu với lý thuyết và mô phỏng LTspice để đánh giá sai lệch và nguyên nhân.
+
+Mạch gồm hai khối nối tiếp:
+\begin{itemize}
+    \item Khối NE555 astable: $R_1=1.8\ k\Omega$, $R_2=10\ k\Omega$, $C_1=100\ nF$, nguồn $V_{CC}=5\ V$.
+    \item Khối tích phân đảo: $R_{\mathrm{in}}=50\ k\Omega$, $C_{\mathrm{in}}=100\ nF$, $R_f=1\ M\Omega$, $C_f=10\ nF$, tải $100\ k\Omega$. Mức tham chiếu $V_{\mathrm{ref}}=V_{CC}/2=2.5\ V$ được tạo bằng cầu chia hai điện trở $R_{b1}=R_{b2}=10\ k\Omega$ và tụ lọc $1\ \mu F$.
+\end{itemize}
+
+Sơ đồ mạch và kết quả quan sát bằng DSO138 được thể hiện ở Hình~\ref{fig:real555_mach_thuc_te}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/mo_phong_mach_thuc_te.jpg}
+    \caption{Sơ đồ và dạng sóng thực tế của mạch 555 astable kết nối tầng tích phân MCP602.}
+    \label{fig:real555_mach_thuc_te}
+\end{figure}
+
+\section{Thiết kế khối NE555}
+
+Thời gian mức cao và mức thấp của NE555 astable được tính bởi
+\begin{equation}
+    t_H=0.693(R_1+R_2)C_1,\qquad
+    t_L=0.693R_2C_1.
+\end{equation}
+Với $R_1=1.8\ k\Omega$, $R_2=10\ k\Omega$ và $C_1=100\ nF$:
+\begin{equation}
+    t_H\approx0.818\ ms,\qquad
+    t_L\approx0.693\ ms,\qquad
+    T\approx1.51\ ms,\qquad
+    f\approx660\ Hz.
+\end{equation}
+Độ rộng xung khoảng
+\begin{equation}
+    D=\frac{R_1+R_2}{R_1+2R_2}\approx54\%.
+\end{equation}
+
+\section{Thiết kế khối tích phân}
+
+Tụ ghép $C_{\mathrm{in}}=100\ nF$ và điện trở vào $R_{\mathrm{in}}=50\ k\Omega$ tạo tần số cắt
+\begin{equation}
+    f_c=\frac{1}{2\pi R_{\mathrm{in}}C_{\mathrm{in}}}\approx32\ Hz.
+\end{equation}
+Tần số làm việc $660\ Hz$ lớn hơn nhiều lần tần số cắt này nên thành phần DC của xung vuông được loại bỏ và tín hiệu dao động quanh $V_{\mathrm{ref}}$.
+
+Điện trở hồi tiếp $R_f=1\ M\Omega$ song song tụ $C_f=10\ nF$ tạo tần số cắt
+\begin{equation}
+    f_{RfCf}=\frac{1}{2\pi R_fC_f}\approx16\ Hz.
+\end{equation}
+Vì $f_{RfCf}\ll660\ Hz$, mạch hoạt động gần đúng như bộ tích phân, đồng thời $R_f$ hạn chế trôi DC. Độ dốc lý tưởng của sóng tam giác là
+\begin{equation}
+    \frac{dv_{\mathrm{tri}}}{dt}
+    =\frac{v_{\mathrm{in}}}{R_{\mathrm{in}}C_f}.
+\end{equation}
+Với mạch lý tưởng cấp vào hai mức cận $5\ V$, kết quả biên độ đỉnh--đỉnh dự kiến là khoảng $3.75\ V$, tâm $2.5\ V$. Khi ngõ ra vuông lên cao, ngõ ra tam giác đi xuống do tầng tích phân đảo.
+
+\section{Đo thực tế bằng DSO138}
+
+Thiết lập đo: oscilloscope DSO138, $2\ V/div$, $0.5\ ms/div$, ghép DC và trigger AUTO. Các số liệu dưới đây được đọc xấp xỉ từ màn hình và có sai số khoảng $\pm0.1$ div.
+
+\begin{table}[H]
+    \centering
+    \caption{Đối chiếu lý thuyết, mô phỏng LTspice và đo thực tế.}
+    \label{tab:real_comparison}
+    \small
+    \begin{tabular}{p{3.4cm} c c c}
+        \toprule
+        \textbf{Thông số} & \textbf{Lý thuyết} & \textbf{LTspice} & \textbf{Thực tế} \\
+        \midrule
+        Chu kỳ $T$ & $1.51\ ms$ & khoảng $1.5\ ms$ & khoảng $1.35$ -- $1.55\ ms$ \\
+        Tần số $f$ & $660\ Hz$ & khoảng $660\ Hz$ & khoảng $650$ -- $740\ Hz$ \\
+        Độ rộng xung & $54\%$ & khoảng $54\%$ & khoảng $55$ -- $58\%$ \\
+        Biên độ sóng vuông & $5\ V$ & $5\ V$ & khoảng $4\ V$ \\
+        $V_{pp}$ sóng tam giác & $3.75\ V$ & khoảng $3.65\ V$ & khoảng $3$ -- $3.6\ V$ \\
+        Tâm sóng tam giác & $2.5\ V$ & khoảng $2.5\ V$ & khoảng $2.5\ V$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Phân tích sai lệch và kết luận}
+
+Ba nguồn dữ liệu khớp nhau về dạng sóng, tần số gần $660\ Hz$ và điện áp tâm tam giác $2.5\ V$. Nguyên nhân chính của sai lệch gồm:
+\begin{enumerate}
+    \item NE555 bipolar thực tế có điện áp mức cao thấp hơn nguồn cấp do điện áp bão hòa; biên độ vuông khoảng $4\ V$ thay vì $5\ V$. Tương ứng, $V_{pp}$ tam giác thực tế thấp hơn mô hình lý tưởng.
+    \item Linh kiện thực có dung sai: tụ $100\ nF$ thường sai lệch $\pm10$ -- $20\%$, điện trở sai lệch khoảng $\pm5\%$, làm chu kỳ và biên độ thay đổi.
+    \item Thiếu hoặc tụ lọc nguồn không đủ gần chân IC làm đáy xung vuông và đỉnh tam giác dao động, đặc biệt khi hai IC dùng chung nguồn đơn.
+    \item DSO138 có độ phân giải thấp, màn hình nhỏ và que đo còn ảnh hưởng tải; kết quả đọc trên lưới có sai số thêm.
+\end{enumerate}
+
+\textbf{Đề xuất cải thiện:} dùng IC CMOS TLC555/LMC555 thay NE555 bipolar; thêm tụ nguồn $100\ \mu F$ cùng tụ $100\ nF$ sát chân nguồn; dùng tụ và điện trở dung sai $5\%$ trở xuống; đo trực tiếp $V_{\mathrm{ref}}$ và dùng que đo có hệ số bù phù hợp.

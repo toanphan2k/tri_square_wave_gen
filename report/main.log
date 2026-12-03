@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  3 DEC 2026 18:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  3 DEC 2026 18:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1106,7 +1106,7 @@ Package hyperref Info: Link coloring OFF on input line 108.
 \openout4 = `main.out'.
 
  (./src/titlepage.tex
-<image/logo/Logo_BK.png, id=208, 522.5121pt x 475.0548pt>
+<image/logo/Logo_BK.png, id=232, 522.5121pt x 475.0548pt>
 File: image/logo/Logo_BK.png Graphic file (type png)
 <use image/logo/Logo_BK.png>
 Package pdftex.def Info: image/logo/Logo_BK.png  used on input line 24.
@@ -1152,27 +1152,27 @@ File: ts1qtm.fd 2009/09/25 v1.2 font definition file for TS1/qtm
 
 
 {c:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}] [2] [3] [4]
-<image/opamp_integrator.png, id=346, 565.11125pt x 261.97874pt>
+<image/opamp_integrator.png, id=376, 565.11125pt x 261.97874pt>
 File: image/opamp_integrator.png Graphic file (type png)
 <use image/opamp_integrator.png>
 Package pdftex.def Info: image/opamp_integrator.png  used on input line 156.
 (pdftex.def)             Requested size: 409.71692pt x 189.94371pt.
  [5 <./image/opamp_integrator.png>]
-<image/practical_opamp_integrator.png, id=369, 551.05875pt x 281.55188pt>
+<image/practical_opamp_integrator.png, id=399, 551.05875pt x 281.55188pt>
 File: image/practical_opamp_integrator.png Graphic file (type png)
 <use image/practical_opamp_integrator.png>
 Package pdftex.def Info: image/practical_opamp_integrator.png  used on input li
 ne 198.
 (pdftex.def)             Requested size: 409.71692pt x 209.34612pt.
  [6 <./image/practical_opamp_integrator.png>]
-<image/indirect_square_triangle_gen_ref.jpg, id=391, 382.42876pt x 274.02374pt>
+<image/indirect_square_triangle_gen_ref.jpg, id=421, 382.42876pt x 274.02374pt>
 
 File: image/indirect_square_triangle_gen_ref.jpg Graphic file (type jpg)
 <use image/indirect_square_triangle_gen_ref.jpg>
 Package pdftex.def Info: image/indirect_square_triangle_gen_ref.jpg  used on in
 put line 234.
 (pdftex.def)             Requested size: 218.51521pt x 156.57564pt.
-<image/direct_square_triangle_gen_ref.jpg, id=394, 190.311pt x 101.4189pt>
+<image/direct_square_triangle_gen_ref.jpg, id=424, 190.311pt x 101.4189pt>
 File: image/direct_square_triangle_gen_ref.jpg Graphic file (type jpg)
 <use image/direct_square_triangle_gen_ref.jpg>
 Package pdftex.def Info: image/direct_square_triangle_gen_ref.jpg  used on inpu
@@ -1189,7 +1189,7 @@ File: image/indirect_square_triangle_gen_ref.jpg Graphic file (type jpg)
 Package pdftex.def Info: image/indirect_square_triangle_gen_ref.jpg  used on in
 put line 9.
 (pdftex.def)             Requested size: 409.71692pt x 293.59135pt.
-<image/indirect_square_triangle_gen.png, id=419, 927.465pt x 437.2335pt>
+<image/indirect_square_triangle_gen.png, id=449, 927.465pt x 437.2335pt>
 File: image/indirect_square_triangle_gen.png Graphic file (type png)
 <use image/indirect_square_triangle_gen.png>
 Package pdftex.def Info: image/indirect_square_triangle_gen.png  used on input 
@@ -1281,7 +1281,7 @@ File: image/direct_square_triangle_gen_ref.jpg Graphic file (type jpg)
 Package pdftex.def Info: image/direct_square_triangle_gen_ref.jpg  used on inpu
 t line 9.
 (pdftex.def)             Requested size: 409.71692pt x 218.37598pt.
-<image/direct_square_triangle_gen.png, id=568, 907.59074pt x 431.211pt>
+<image/direct_square_triangle_gen.png, id=598, 907.59074pt x 431.211pt>
 File: image/direct_square_triangle_gen.png Graphic file (type png)
 <use image/direct_square_triangle_gen.png>
 Package pdftex.def Info: image/direct_square_triangle_gen.png  used on input li
@@ -1345,27 +1345,27 @@ Underfull \hbox (badness 1377) in paragraph at lines 84--84
 []|\T5/qtm/b/n/10.95 M¤ch gi¡n ti¸p (Netlist hi»n
  []
 
-<image/sim_indirect_baseline_40ms_60ms.png, id=757, 1895.58188pt x 938.75719pt>
+<image/sim_indirect_baseline_40ms_60ms.png, id=788, 1895.58188pt x 938.75719pt>
 
 File: image/sim_indirect_baseline_40ms_60ms.png Graphic file (type png)
 <use image/sim_indirect_baseline_40ms_60ms.png>
 Package pdftex.def Info: image/sim_indirect_baseline_40ms_60ms.png  used on inp
 ut line 100.
 (pdftex.def)             Requested size: 409.71692pt x 202.90318pt.
-<image/sim_direct_baseline_0ms_25ms.png, id=760, 1796.96344pt x 944.7797pt>
+<image/sim_direct_baseline_0ms_25ms.png, id=791, 1796.96344pt x 944.7797pt>
 File: image/sim_direct_baseline_0ms_25ms.png Graphic file (type png)
 <use image/sim_direct_baseline_0ms_25ms.png>
 Package pdftex.def Info: image/sim_direct_baseline_0ms_25ms.png  used on input 
 line 107.
 (pdftex.def)             Requested size: 409.71692pt x 215.40623pt.
 [31 <./image/sim_indirect_baseline_40ms_60ms.png>]
-<image/sim_indirect_zoom_v_sat_drop.png, id=777, 1875.25594pt x 925.95938pt>
+<image/sim_indirect_zoom_v_sat_drop.png, id=807, 1875.25594pt x 925.95938pt>
 File: image/sim_indirect_zoom_v_sat_drop.png Graphic file (type png)
 <use image/sim_indirect_zoom_v_sat_drop.png>
 Package pdftex.def Info: image/sim_indirect_zoom_v_sat_drop.png  used on input 
 line 119.
 (pdftex.def)             Requested size: 409.71692pt x 202.2988pt.
-<image/sim_direct_zoom_v_sat_drop.png, id=778, 1378.39969pt x 934.24031pt>
+<image/sim_direct_zoom_v_sat_drop.png, id=808, 1378.39969pt x 934.24031pt>
 File: image/sim_direct_zoom_v_sat_drop.png Graphic file (type png)
 <use image/sim_direct_zoom_v_sat_drop.png>
 Package pdftex.def Info: image/sim_direct_zoom_v_sat_drop.png  used on input li
@@ -1381,7 +1381,7 @@ msy/m/n/12 ^^Y \OT1/cmr/m/n/12 43\OML/cmm/m/it/12 :\OT1/cmr/m/n/12 8 \OML/cmm/m
 /it/12 ^^Vs \OT1/cmr/m/n/12 ([])
  []
 
-<image/sim_indirect_dc_steady_state_0_50ms.png, id=791, 1867.72781pt x 930.4762
+<image/sim_indirect_dc_steady_state_0_50ms.png, id=821, 1867.72781pt x 930.4762
 6pt>
 File: image/sim_indirect_dc_steady_state_0_50ms.png Graphic file (type png)
 <use image/sim_indirect_dc_steady_state_0_50ms.png>
@@ -1390,88 +1390,88 @@ Package pdftex.def Info: image/sim_indirect_dc_steady_state_0_50ms.png  used on
 (pdftex.def)             Requested size: 409.71692pt x 204.10909pt.
 [33 <./image/sim_direct_zoom_v_sat_drop.png>] [34 <./image/sim_indirect_dc_stea
 dy_state_0_50ms.png>]
-<image/sim_ind_r1_down.png, id=814, 996.72375pt x 529.98pt>
+<image/sim_ind_r1_down.png, id=844, 996.72375pt x 529.98pt>
 File: image/sim_ind_r1_down.png Graphic file (type png)
 <use image/sim_ind_r1_down.png>
 Package pdftex.def Info: image/sim_ind_r1_down.png  used on input line 182.
 (pdftex.def)             Requested size: 455.24411pt x 242.06316pt.
-<image/sim_ind_r1_up.png, id=817, 981.6675pt x 527.571pt>
+<image/sim_ind_r1_up.png, id=847, 981.6675pt x 527.571pt>
 File: image/sim_ind_r1_up.png Graphic file (type png)
 <use image/sim_ind_r1_up.png>
 Package pdftex.def Info: image/sim_ind_r1_up.png  used on input line 189.
 (pdftex.def)             Requested size: 455.24411pt x 244.65787pt.
  [35 <./image/sim_ind_r1_down.png>]
-<image/sim_ind_c1_down.png, id=830, 982.872pt x 525.162pt>
+<image/sim_ind_c1_down.png, id=860, 982.872pt x 525.162pt>
 File: image/sim_ind_c1_down.png Graphic file (type png)
 <use image/sim_ind_c1_down.png>
 Package pdftex.def Info: image/sim_ind_c1_down.png  used on input line 196.
 (pdftex.def)             Requested size: 455.24411pt x 243.24422pt.
-<image/sim_ind_c1_up.png, id=833, 982.872pt x 531.1845pt>
+<image/sim_ind_c1_up.png, id=863, 982.872pt x 531.1845pt>
 File: image/sim_ind_c1_up.png Graphic file (type png)
 <use image/sim_ind_c1_up.png>
 Package pdftex.def Info: image/sim_ind_c1_up.png  used on input line 203.
 (pdftex.def)             Requested size: 455.24411pt x 246.0337pt.
  [36 <./image/sim_ind_r1_up.png> <./image/sim_ind_c1_down.png>]
-<image/sim_ind_r2_down.png, id=845, 973.83826pt x 531.1845pt>
+<image/sim_ind_r2_down.png, id=875, 973.83826pt x 531.1845pt>
 File: image/sim_ind_r2_down.png Graphic file (type png)
 <use image/sim_ind_r2_down.png>
 Package pdftex.def Info: image/sim_ind_r2_down.png  used on input line 232.
 (pdftex.def)             Requested size: 455.24411pt x 248.31938pt.
  [37 <./image/sim_ind_c1_up.png>]
-<image/sim_ind_r2_up.png, id=856, 979.2585pt x 527.571pt>
+<image/sim_ind_r2_up.png, id=886, 979.2585pt x 527.571pt>
 File: image/sim_ind_r2_up.png Graphic file (type png)
 <use image/sim_ind_r2_up.png>
 Package pdftex.def Info: image/sim_ind_r2_up.png  used on input line 239.
 (pdftex.def)             Requested size: 455.24411pt x 245.26163pt.
 
 [38 <./image/sim_ind_r2_down.png> <./image/sim_ind_r2_up.png>]
-<image/sim_ind_r3_down.png, id=868, 976.8495pt x 525.162pt>
+<image/sim_ind_r3_down.png, id=898, 976.8495pt x 525.162pt>
 File: image/sim_ind_r3_down.png Graphic file (type png)
 <use image/sim_ind_r3_down.png>
 Package pdftex.def Info: image/sim_ind_r3_down.png  used on input line 268.
 (pdftex.def)             Requested size: 455.24411pt x 244.7427pt.
-<image/sim_ind_r3_up.png, id=871, 976.8495pt x 534.19576pt>
+<image/sim_ind_r3_up.png, id=901, 976.8495pt x 534.19576pt>
 File: image/sim_ind_r3_up.png Graphic file (type png)
 <use image/sim_ind_r3_up.png>
 Package pdftex.def Info: image/sim_ind_r3_up.png  used on input line 275.
 (pdftex.def)             Requested size: 455.24411pt x 248.95274pt.
  [39 <./image/sim_ind_r3_down.png>]
-<image/sim_ind_r4_down.png, id=882, 982.872pt x 528.17325pt>
+<image/sim_ind_r4_down.png, id=912, 982.872pt x 528.17325pt>
 File: image/sim_ind_r4_down.png Graphic file (type png)
 <use image/sim_ind_r4_down.png>
 Package pdftex.def Info: image/sim_ind_r4_down.png  used on input line 306.
 (pdftex.def)             Requested size: 455.24411pt x 244.63896pt.
  [40 <./image/sim_ind_r3_up.png>]
-<image/sim_ind_r4_up.png, id=894, 982.872pt x 542.62724pt>
+<image/sim_ind_r4_up.png, id=924, 982.872pt x 542.62724pt>
 File: image/sim_ind_r4_up.png Graphic file (type png)
 <use image/sim_ind_r4_up.png>
 Package pdftex.def Info: image/sim_ind_r4_up.png  used on input line 313.
 (pdftex.def)             Requested size: 455.24411pt x 251.33376pt.
-<image/sim_ind_c2_down.png, id=897, 982.872pt x 534.19576pt>
+<image/sim_ind_c2_down.png, id=927, 982.872pt x 534.19576pt>
 File: image/sim_ind_c2_down.png Graphic file (type png)
 <use image/sim_ind_c2_down.png>
 Package pdftex.def Info: image/sim_ind_c2_down.png  used on input line 320.
 (pdftex.def)             Requested size: 455.24411pt x 247.42847pt.
  [41 <./image/sim_ind_r4_down.png> <./image/sim_ind_r4_up.png>]
-<image/sim_ind_c2_up.png, id=909, 984.67876pt x 537.207pt>
+<image/sim_ind_c2_up.png, id=940, 984.67876pt x 537.207pt>
 File: image/sim_ind_c2_up.png Graphic file (type png)
 <use image/sim_ind_c2_up.png>
 Package pdftex.def Info: image/sim_ind_c2_up.png  used on input line 327.
 (pdftex.def)             Requested size: 455.24411pt x 248.36418pt.
  [42 <./image/sim_ind_c2_down.png> <./image/sim_ind_c2_up.png>]
-<image/sim_ind_r5_down.png, id=922, 987.69pt x 537.207pt>
+<image/sim_ind_r5_down.png, id=953, 987.69pt x 537.207pt>
 File: image/sim_ind_r5_down.png Graphic file (type png)
 <use image/sim_ind_r5_down.png>
 Package pdftex.def Info: image/sim_ind_r5_down.png  used on input line 358.
 (pdftex.def)             Requested size: 455.24411pt x 247.60185pt.
-<image/sim_ind_r5_up_slow_dc.png, id=925, 993.7125pt x 533.5935pt>
+<image/sim_ind_r5_up_slow_dc.png, id=956, 993.7125pt x 533.5935pt>
 File: image/sim_ind_r5_up_slow_dc.png Graphic file (type png)
 <use image/sim_ind_r5_up_slow_dc.png>
 Package pdftex.def Info: image/sim_ind_r5_up_slow_dc.png  used on input line 36
 5.
 (pdftex.def)             Requested size: 455.24411pt x 244.45453pt.
  [43 <./image/sim_ind_r5_down.png>]
-<image/sim_ind_r5_up_straight_slope.png, id=937, 984.67876pt x 527.571pt>
+<image/sim_ind_r5_up_straight_slope.png, id=967, 984.67876pt x 527.571pt>
 File: image/sim_ind_r5_up_straight_slope.png Graphic file (type png)
 <use image/sim_ind_r5_up_straight_slope.png>
 Package pdftex.def Info: image/sim_ind_r5_up_straight_slope.png  used on input 
@@ -1479,41 +1479,41 @@ line 372.
 (pdftex.def)             Requested size: 455.24411pt x 243.90921pt.
  [44 <./image/sim_ind_r5_up_slow_dc.png> <./image/sim_ind_r5_up_straight_slope.
 png>]
-<image/sim_dir_r3_down.png, id=949, 1105.12875pt x 584.78474pt>
+<image/sim_dir_r3_down.png, id=979, 1105.12875pt x 584.78474pt>
 File: image/sim_dir_r3_down.png Graphic file (type png)
 <use image/sim_dir_r3_down.png>
 Package pdftex.def Info: image/sim_dir_r3_down.png  used on input line 407.
 (pdftex.def)             Requested size: 455.24411pt x 240.8876pt.
-<image/sim_dir_r3_up.png, id=952, 1103.322pt x 579.3645pt>
+<image/sim_dir_r3_up.png, id=982, 1103.322pt x 579.3645pt>
 File: image/sim_dir_r3_up.png Graphic file (type png)
 <use image/sim_dir_r3_up.png>
 Package pdftex.def Info: image/sim_dir_r3_up.png  used on input line 414.
 (pdftex.def)             Requested size: 455.24411pt x 239.05269pt.
  [45 <./image/sim_dir_r3_down.png>]
-<image/sim_dir_c1_down.png, id=964, 1100.31075pt x 573.342pt>
+<image/sim_dir_c1_down.png, id=993, 1100.31075pt x 573.342pt>
 File: image/sim_dir_c1_down.png Graphic file (type png)
 <use image/sim_dir_c1_down.png>
 Package pdftex.def Info: image/sim_dir_c1_down.png  used on input line 421.
 (pdftex.def)             Requested size: 455.24411pt x 237.21512pt.
-<image/sim_dir_c1_up.png, id=967, 1099.7085pt x 581.17125pt>
+<image/sim_dir_c1_up.png, id=996, 1099.7085pt x 581.17125pt>
 File: image/sim_dir_c1_up.png Graphic file (type png)
 <use image/sim_dir_c1_up.png>
 Package pdftex.def Info: image/sim_dir_c1_up.png  used on input line 428.
 (pdftex.def)             Requested size: 455.24411pt x 240.58742pt.
  [46 <./image/sim_dir_r3_up.png> <./image/sim_dir_c1_down.png>]
-<image/sim_dir_r1_5k.png, id=980, 1102.1175pt x 584.78474pt>
+<image/sim_dir_r1_5k.png, id=1009, 1102.1175pt x 584.78474pt>
 File: image/sim_dir_r1_5k.png Graphic file (type png)
 <use image/sim_dir_r1_5k.png>
 Package pdftex.def Info: image/sim_dir_r1_5k.png  used on input line 458.
 (pdftex.def)             Requested size: 455.24411pt x 241.55682pt.
 
 [47 <./image/sim_dir_c1_up.png>]
-<image/sim_dir_r1_15k.png, id=991, 1103.322pt x 581.7735pt>
+<image/sim_dir_r1_15k.png, id=1020, 1103.322pt x 581.7735pt>
 File: image/sim_dir_r1_15k.png Graphic file (type png)
 <use image/sim_dir_r1_15k.png>
 Package pdftex.def Info: image/sim_dir_r1_15k.png  used on input line 465.
 (pdftex.def)             Requested size: 455.24411pt x 240.04666pt.
-<image/sim_dir_r1_22k.png, id=994, 1106.33325pt x 581.17125pt>
+<image/sim_dir_r1_22k.png, id=1023, 1106.33325pt x 581.17125pt>
 File: image/sim_dir_r1_22k.png Graphic file (type png)
 <use image/sim_dir_r1_22k.png>
 Package pdftex.def Info: image/sim_dir_r1_22k.png  used on input line 472.
@@ -1550,12 +1550,22 @@ Underfull \hbox (badness 4531) in paragraph at lines 502--503
 n/10.95 v o
  []
 
-) (./src/chapter5_ung_dung_thuc_te.tex [49 <./image/sim_dir_r1_22k.png>]
-[50]
+) (./src/chapter5_mach_thuc_te.tex [49 <./image/sim_dir_r1_22k.png>] [50]
 Ch\uhorn \ohorn ng 5.
+<image/mo_phong_mach_thuc_te.jpg, id=1050, 1920.17375pt x 956.57375pt>
+File: image/mo_phong_mach_thuc_te.jpg Graphic file (type jpg)
+<use image/mo_phong_mach_thuc_te.jpg>
+Package pdftex.def Info: image/mo_phong_mach_thuc_te.jpg  used on input line 17
+.
+(pdftex.def)             Requested size: 455.24411pt x 226.77994pt.
 [51
 
-] [52] [53]
+ <./image/mo_phong_mach_thuc_te.jpg>] [52])
+(./src/chapter6_ung_dung_thuc_te.tex [53]
+Ch\uhorn \ohorn ng 6.
+[54
+
+] [55] [56]
 Underfull \hbox (badness 10000) in paragraph at lines 152--152
 []|\T5/qtm/b/n/10.95 Y¶u c¦u d¤ng sâng
  []
@@ -1681,7 +1691,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 160--161
 0.95 ,
  []
 
-[54] [55]) (./src/bibliography.tex [56] (./main.bbl
+[57] [58]) (./src/bibliography.tex [59] (./main.bbl
 Underfull \hbox (badness 5147) in paragraph at lines 23--26
 []\T5/qtm/m/n/12 Circuits To-day, ``In-te-gra-tor cir-cuit us-ing opamp.'' []$\
 T5/qcr/m/n/12 https : / / circuitstoday . com /
@@ -1693,7 +1703,7 @@ Underfull \hbox (badness 2521) in paragraph at lines 33--37
 \T5/qcr/m/n/12 https : / / circuitstoday . com /
  []
 
-)) [57
+)) [60
 
 
 ] 
@@ -1703,83 +1713,41 @@ enddocument/afterlastpage (AED): lastpage setting LastPage.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-16>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: 7445FD353EE13C4A4B6EAFDD5F635DFA;18800
-(rerunfilecheck)             After:  CA4BE45213423C6BF3ACAFF06F103D48;18800.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 811923E3150070BC3B6FEAD1B9C0636F;20052.
  ) 
 Here is how much of TeX's memory you used:
- 46930 strings out of 466912
- 1078869 string characters out of 5406114
- 2057056 words of memory out of 5000000
- 75560 multiletter control sequences out of 15000+600000
+ 46957 strings out of 466912
+ 1079459 string characters out of 5406114
+ 2056031 words of memory out of 5000000
+ 75571 multiletter control sequences out of 15000+600000
  672386 words of font info for 110 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,15n,104p,1192b,2067s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{table.caption.65} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.64} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.63} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.62} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.52} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.47} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{page.59} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{section*.66} has been referenced but does not exist
-, replaced by a fixed one
-
-<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texli
-ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/c
-m/cmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pf
-b><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><c:/texl
-ive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2026/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmsy6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/c
-msy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10
-.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qcrb.pfb><c:/texli
-ve/2026/texmf-dist/fonts/type1/public/tex-gyre/qcrr.pfb><c:/texlive/2026/texmf-
-dist/fonts/type1/public/tex-gyre/qcrri.pfb><c:/texlive/2026/texmf-dist/fonts/ty
-pe1/public/tex-gyre/qtmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex
--gyre/qtmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qtmri.pf
-b>
-Output written on main.pdf (60 pages, 2777073 bytes).
+<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/tex
+live/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
+pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><c:/te
+xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmsy6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm
+10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qcrb.pfb><c:/tex
+live/2026/texmf-dist/fonts/type1/public/tex-gyre/qcrr.pfb><c:/texlive/2026/texm
+f-dist/fonts/type1/public/tex-gyre/qcrri.pfb><c:/texlive/2026/texmf-dist/fonts/
+type1/public/tex-gyre/qtmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/t
+ex-gyre/qtmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qtmri.
+pfb>
+Output written on main.pdf (63 pages, 3105533 bytes).
 PDF statistics:
- 1270 PDF objects out of 1440 (max. 8388607)
- 1055 compressed objects within 11 object streams
- 352 named destinations out of 1000 (max. 500000)
- 583 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1326 PDF objects out of 1440 (max. 8388607)
+ 1106 compressed objects within 12 object streams
+ 365 named destinations out of 1000 (max. 500000)
+ 636 words of extra memory for PDF output out of 10000 (max. 10000000)
 
