@@ -1,0 +1,64 @@
+(ExpressProject "direct_circuit"
+  (ProjectVersion "19981106")
+  (SoftwareVersion "23.1-2024 S001-[11/29/26]")
+  (ProjectType "Analog or A/D Mixed Mode")
+  (Folder "Design Resources"
+    (Folder "Library")
+    (NoModify)
+    (File ".\direct_circuit.dsn"
+      (Type "Schematic Design"))
+    (BuildFileAddedOrDeleted "x")
+    (CompileFileAddedOrDeleted "x")
+    (DOCKED "TRUE")
+    (DOCKING_POSITION "59420")
+    (PSPICE_Regenerate_Netlist_Flag "FALSE"))
+  (Folder "Layout")
+  (Folder "Outputs"
+    (File ".\direct_circuit-pspicefiles\schematic1\schematic1.net"
+      (Type "Report")))
+  (Folder "PSpice Resources"
+    (Folder "Simulation Profiles"
+      (ActiveProfile ".\direct_circuit-pspicefiles\schematic1\tran.sim")
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\direct_circuit-pspicefiles\schematic1\tran.sim"
+        (DisplayName "SCHEMATIC1-tran")
+        (Type "PSpice Profile")))
+    (Folder "Model Libraries"
+      (Sort User))
+    (Folder "Stimulus Files"
+      (Sort User))
+    (Folder "Include Files"
+      (Sort User)))
+  (DefaultLibraryBrowseDirectory "library\PSpice")
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Design Resources"
+         "c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_generator\schematics\direct_circuit\direct_circuit.dsn")
+      (Path "Design Resources"
+         "c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_generator\schematics\direct_circuit\direct_circuit.dsn"
+         "SCHEMATIC1")
+      (Path "Outputs")
+      (Select "Design Resources"
+         "c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_generator\schematics\direct_circuit\direct_circuit.dsn"
+         "SCHEMATIC1" "PAGE1"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 375"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 884 24 416")
+        (Scroll "0 150")
+        (Zoom "100")
+        (Occurrence "/"))
+      (Path
+         "C:\USERS\THINKPAD\DOCUMENTS\EE5210_ANALYZE_AND_DESIGN_OF_ELECTRIC_CIRCUIT\SQUARE_TRIANGLE_WAVE_GENERATOR\SCHEMATICS\DIRECT_CIRCUIT\DIRECT_CIRCUIT.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "PAGE1")))
+  (Folder "Logs")
+  (MPSSessionName "ThinkPad")
+  (PartMRUSelector))

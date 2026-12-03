@@ -1,0 +1,199 @@
+
+**** 11/29/26 10:39:48 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-tran"  [ c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_gene
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "tran.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\cds_spb_home\cdssetup\OrCAD_PSpiceTIPSpice_Install\23.1.0\PSpice.ini file:
+.lib "nom_pspti.lib" 
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 25ms 0 5us 
+.OPTIONS ADVCONV
+.OPTIONS FILEMODELSEARCH
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source DIRECT_CIRCUIT
+R_R4         0 N00063  10k TC=0,0 
+C_C1         N00055 VOUT_TRIANGLE  0.1u IC=0.1V 
+X_U1         N00037 0 VCC VEE VOUT_SQUARE LM741
+V_V_VCC         VCC 0 12Vdc
+X_U2         N00063 N00055 VCC VEE VOUT_TRIANGLE LM741
+V_V_VEE         VEE 0 -12Vdc
+R_R1         VOUT_TRIANGLE N00037  10k TC=0,0 
+R_R2         N00037 VOUT_SQUARE  20k TC=0,0 
+R_R3         VOUT_SQUARE N00055  10k TC=0,0 
+
+**** RESUMING tran.cir ****
+.END
+
+**** 11/29/26 10:39:48 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-tran"  [ c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_gene
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.DX         X_U2.DX         
+          IS    1.000000E-15    1.000000E-15 
+
+
+**** 11/29/26 10:39:48 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-tran"  [ c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_gene
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.QX         X_U2.QX         
+               NPN             NPN             
+       LEVEL    1               1            
+          IS  100.000000E-18  100.000000E-18 
+          BF  625             625            
+          NF    1               1            
+          BR    1               1            
+          NR    1               1            
+         ISS    0               0            
+          RE    0               0            
+          RC    0               0            
+         CJE    0               0            
+         VJE     .75             .75         
+         CJC    0               0            
+         VJC     .75             .75         
+         MJC     .33             .33         
+        XCJC    1               1            
+         CJS    0               0            
+         VJS     .75             .75         
+          KF    0               0            
+          AF    1               1            
+          CN    2.42            2.42         
+           D     .87             .87         
+
+
+**** 11/29/26 10:39:48 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-tran"  [ c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_gene
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   12.0000  (  VEE)  -12.0000  (N00037)-999.0E-06 (N00055) 421.9E-06     
+
+(N00063)-578.6E-06 (X_U1.3)-499.5E-06 (X_U1.4)    -.6967 (X_U1.5)   11.9740     
+
+(X_U1.6)   11.9740 (X_U1.7) 1.013E-06 (X_U1.8)   10.3700 (X_U1.9)     .2027     
+
+(X_U2.3)-78.32E-06 (X_U2.4)    -.6963 (X_U2.5)   11.9740 (X_U2.6)   11.9740     
+
+(X_U2.7) 421.4E-06 (X_U2.8)   10.3700 (X_U2.9)    -.1049 (X_U1.10)  -10.3700    
+
+(X_U1.15)     .2027                   (X_U1.16)-15.80E-09                       
+
+(X_U1.17)    0.0000                   (X_U1.20)     .3773                       
+
+(X_U1.21)     .0173                   (X_U1.22)     .1973                       
+
+(X_U1.23)     .2027                   (X_U1.24)     .2043                       
+
+(X_U1.25)     .2004                   (X_U1.26)     .8473                       
+
+(X_U1.27)    -.4527                   (X_U1.49)    0.0000                       
+
+(X_U1.98)    0.0000                   (X_U2.10)  -10.3700                       
+
+(X_U2.15)    -.1049                   (X_U2.16)-2.477E-09                       
+
+(X_U2.17)    0.0000                   (X_U2.20)     .0804                       
+
+(X_U2.21)    -.2796                   (X_U2.22)    -.0996                       
+
+(X_U2.23)    -.1049                   (X_U2.24)    -.1026                       
+
+(X_U2.25)    -.1065                   (X_U2.26)     .5504                       
+
+(X_U2.27)    -.7496                   (X_U2.49)    0.0000                       
+
+(X_U2.98)    0.0000                   (VOUT_SQUARE)     .1973                   
+
+(VOUT_TRIANGLE)    -.0996             
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V_VCC     -3.255E-03
+    V_V_VEE      3.255E-03
+    X_U1.V2      1.017E-11
+    X_U1.V3      1.057E-11
+    X_U1.V6     -6.280E-05
+    X_U1.V7     -9.240E-05
+    X_U1.V5     -1.864E-13
+    X_U1.V4     -1.756E-13
+    X_U2.V2      1.048E-11
+    X_U2.V3      1.027E-11
+    X_U2.V6     -9.231E-05
+    X_U2.V7     -6.286E-05
+    X_U2.V5     -1.757E-13
+    X_U2.V4     -1.863E-13
+
+    TOTAL POWER DISSIPATION   7.83E-02  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 11/29/26 10:39:48 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-tran"  [ c:\users\thinkpad\documents\ee5210_analyze_and_design_of_electric_circuit\square_triangle_wave_gene
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =        3.13
+

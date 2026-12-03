@@ -1,0 +1,96 @@
+Mach Tao Song Vuong - Tam Giac GIAN TIEP (Indirect Square/Triangle Wave Generator)
+* Tham chieu so do: ref.png (Tang 1: Dao dong da hai uA741 -> Tang 2: Mach tich phan RC uA741)
+* Tuong thich truc tiep voi Cadence OrCAD X 25.1 / PSpice A/D tren may chu nay
+
+* ===========================================================================
+* NGUON CAP DOI XUNG +/-15V
+* ===========================================================================
+VCC VCC 0 DC 15V
+VEE VEE 0 DC -15V
+
+* ===========================================================================
+* TANG 1: MACH DAO DONG DA HAI TU KICH (ASTABLE MULTIVIBRATOR) -> VOUT_SQUARE
+* - IC1 (uA741): thu tu chan subckt uA741 la (+IN  -IN  V+  V-  OUT)
+* - Nhanh hoi tiep duong (cau phan ap): R2, R3 -> beta = R3/(R2+R3) = 0.5
+* - Nhanh hoi tiep am (nap/xa RC): R1, C1 -> T = 2*R1*C1*ln(1 + 2*R3/R2) = 2.197 ms (f ~ 455 Hz)
+* ===========================================================================
+X_IC1 N_POS1 N_INV1 VCC VEE VOUT_SQUARE uA741
+
+R1 VOUT_SQUARE N_INV1 10k
+C1 N_INV1      0      0.1u
+R2 VOUT_SQUARE N_POS1 10k
+R3 N_POS1      0      10k
+
+* Xung dong kich khoi dong cuc ngan (10 us) tai t = 1 us de pha diem can bang sieu ben
+* Sau t = 13 us, I_START = 0 A (ho mach hoan toan, khong anh huong den mach)
+I_START 0 N_POS1 PULSE(0 50u 1u 1u 1u 10u 1)
+
+* ===========================================================================
+* TANG 2: MACH TICH PHAN RC THUC TE (PRACTICAL RC INTEGRATOR) -> VOUT_TRIANGLE
+* - Nhan song vuong VOUT_SQUARE qua R4 vao ngo vao dao N_INV2
+* - Tu tich phan C2 mac hoi tiep am giua N_INV2 va VOUT_TRIANGLE
+* - Tro R5 = 10*R4 mac song song C2 de on dinh DC, chong troi bao hoa cho IC2
+* - Tro R6 = R4 || R5 bu dong phan cuc ngo vao cho IC2
+* ===========================================================================
+X_IC2 N_POS2 N_INV2 VCC VEE VOUT_TRIANGLE uA741
+
+R4 VOUT_SQUARE N_INV2        10k
+C2 N_INV2      VOUT_TRIANGLE 0.1u
+R5 N_INV2      VOUT_TRIANGLE 100k
+R6 N_POS2      0             9.1k
+
+* ===========================================================================
+* SUBCIRCUIT CHUAN uA741 TRICH XUAT TU CADENCE PSPICE LIBRARY (opamp.lib)
+* (Nhung truc tiep de chay doc lap khong phu thuoc cau hinh duong dan Library)
+* ===========================================================================
+* connections:   non-inverting input (+)
+*                | inverting input (-)
+*                | | positive power supply (+Vcc)
+*                | | | negative power supply (-Vcc)
+*                | | | | output
+*                | | | | |
+.SUBCKT uA741    1 2 3 4 5
+c1   11 12 8.661E-12
+c2    6  7 30.00E-12
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2),(3,0),(4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 10.61E6 -1E3 1E3 10E6 -10E6
+ga    6  0 11 12 188.5E-6
+gcm   0  6 10 99 5.961E-9
+iee  10  4 dc 15.16E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 5.305E3
+rc2   3 12 5.305E3
+re1  13 10 1.836E3
+re2  14 10 1.836E3
+ree  10 99 13.19E6
+ro1   8  5 50
+ro2   7 99 100
+rp    3  4 18.16E3
+vb    9  0 dc 0
+vc    3 53 dc 1
+ve   54  4 dc 1
+vlim  7  8 dc 0
+vlp  91  0 dc 40
+vln   0 92 dc 40
+.model dx D(Is=800.0E-18 Rs=1)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model qx NPN(Is=800.0E-18 Bf=93.75)
+.ENDS uA741
+
+* ===========================================================================
+* THIET LAP MO PHONG TRANSIENT VA LUU DU LIEU PROBE
+* (Quan sat trang thai xac lap doi xung ro nhat trong khoang 40ms -> 60ms)
+* ===========================================================================
+.OPTIONS ADVCONV
+.TRAN 5u 60m 0 5u
+.PROBE64 V(*) I(*)
+
+.END

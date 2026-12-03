@@ -1,0 +1,328 @@
+\chapter{Phân tích và Thiết kế Mạch tạo sóng vuông -- tam giác Trực tiếp}
+
+\section{Sơ đồ nguyên lý và chu trình dao động vòng kín}
+
+Để khắc phục triệt để nhược điểm biên độ sóng tam giác phụ thuộc vào tần số của phương pháp gián tiếp, cấu trúc \textbf{mạch tạo sóng vuông -- tam giác trực tiếp} khép kín vòng hồi tiếp toàn cục giữa một \textbf{mạch so sánh trễ Schmitt Trigger không đảo} và một \textbf{mạch tích phân đảo RC lý tưởng} \cite{SedraSmith2020, Franco2014}. Cấu trúc mạch được xây dựng dựa trên sơ đồ tham khảo của CircuitsToday (Hình~\ref{fig:block_classification_direct} ở Chương~1 và Hình~\ref{fig:direct_ref}) \cite{CircuitsToday_SchmittTrigger}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/direct_square_triangle_gen_ref.jpg}
+    \caption{Sơ đồ tham khảo mạch tạo sóng tam giác trực tiếp dùng Schmitt Trigger và mạch tích phân \cite{CircuitsToday_SchmittTrigger}.}
+    \label{fig:direct_ref}
+\end{figure}
+
+Từ sơ đồ tham khảo, mạch được vẽ lại trên OrCAD Capture như Hình~\ref{fig:direct_schematic}. Các điện trở của khối Schmitt Trigger được đánh số lại ($R_2 \to R_1$ nối từ ngõ ra tam giác, $R_1 \to R_2$ nối từ ngõ ra sóng vuông); điện trở $R_4$ mắc song song với tụ $C$ trong sơ đồ tham khảo được lược bỏ trong thiết kế này. Ký hiệu $R_4$ trên sơ đồ vẽ lại được dùng cho điện trở nối từ chân không đảo \texttt{IC2(+)} xuống đất.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/direct_square_triangle_gen.png}
+    \caption{Sơ đồ nguyên lý mạch tạo sóng vuông -- tam giác trực tiếp dùng hai Op-Amp \texttt{LM741} ($\pm V_{CC} = \pm 12\ V$).}
+    \label{fig:direct_schematic}
+\end{figure}
+
+Cấu tạo chi tiết của mạch trực tiếp theo tệp thiết kế \texttt{direct\_square\_triangle.cir} gồm nguồn đối xứng $\pm 12\ V$ và hai khối chức năng ghép vòng kín, chỉ sử dụng \textbf{duy nhất một tụ điện định thời $C_1$}:
+\begin{itemize}
+    \item \textbf{Khối 1 (\texttt{IC1} -- \texttt{LM741}: Mạch Schmitt Trigger không đảo tạo sóng vuông $V_{out,sq}$):}
+    \begin{itemize}
+        \item Chân đảo \texttt{IC1(-)} nối trực tiếp xuống đất ($0\ V$).
+        \item Điện trở $R_1$ nối từ ngõ ra sóng tam giác $V_{out,tri}$ về chân không đảo \texttt{IC1(+)}.
+        \item Điện trở $R_2$ nối hồi tiếp dương từ ngõ ra sóng vuông $V_{out,sq}$ về chân không đảo \texttt{IC1(+)}, với điều kiện bắt buộc $R_2 > R_1$.
+    \end{itemize}
+    \item \textbf{Khối 2 (\texttt{IC2} -- \texttt{LM741}: Mạch tích phân đảo RC trực tiếp tạo sóng tam giác $V_{out,tri}$):}
+    \begin{itemize}
+        \item Điện trở $R_3$ nối từ ngõ ra $V_{out,sq}$ vào chân đảo \texttt{IC2(-)}.
+        \item Tụ điện $C_1$ mắc hồi tiếp âm trực tiếp từ ngõ ra $V_{out,tri}$ về chân đảo \texttt{IC2(-)}. Trong mô hình lý tưởng đang xét, vòng kín tự đảo chiều nạp/xả mỗi khi $V_{out,tri}$ chạm ngưỡng Schmitt Trigger, không cần điện trở song song với $C_1$.
+        \item Điện trở $R_4$ nối từ chân không đảo \texttt{IC2(+)} xuống đất để giảm ảnh hưởng của dòng phân cực ngõ vào.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Nguyên lý tự duy trì dao động:} Khi $V_{out,sq} = +V_{sat}$, dòng điện không đổi $+V_{sat}/R_3$ nạp vào tụ $C_1$ làm $V_{out,tri}$ giảm tuyến tính theo đường thẳng. Ngay khi $V_{out,tri}$ giảm chạm ngưỡng dưới $V_{LT} < 0$, thế nút \texttt{IC1(+)} vừa âm hơn \texttt{IC1(-)} ($0\ V$) khiến \texttt{IC1} lật tức thời sang $V_{out,sq} = -V_{sat}$. Lúc này dòng qua $R_3$ đảo chiều thành $-V_{sat}/R_3$, kéo $V_{out,tri}$ tăng tuyến tính đều đặn cho tới khi chạm ngưỡng trên $V_{UT} > 0$, kích \texttt{IC1} lật trở lại $+V_{sat}$ và lặp lại chu trình tuần hoàn.
+
+\section{Chứng minh ngưỡng lật Schmitt Trigger và điều kiện dao động}
+
+Mạch trực tiếp được phân tích theo phương pháp ở Mục~\ref{sec:method}: \texttt{IC1} (hồi tiếp dương) làm việc ở chế độ bão hòa, \texttt{IC2} (hồi tiếp âm) làm việc ở chế độ tuyến tính. Phương trình nút tại chân không đảo \texttt{IC1(+)} cho ngưỡng lật, phương trình nút tại chân đảo \texttt{IC2(-)} cho quy luật biến thiên tuyến tính của sóng tam giác; ghép hai kết quả trên từng nửa chu kỳ cho chu kỳ $T$ và tần số $f$.
+
+Đặt $V_{sq}(t) \equiv V_{out,sq}(t)$ và $V_{tri}(t) \equiv V_{out,tri}(t)$. Xét Khối 1 (\texttt{IC1}) theo lý thuyết Op-Amp lý tưởng:
+\begin{equation}
+    I_1^+ = 0, \qquad I_1^- = 0, \qquad V_1^- = 0\ V
+\end{equation}
+Áp dụng \textbf{KCL} tại nút không đảo $V_1^+$:
+\begin{equation}
+    i_{R1}(t) + i_{R2}(t) + I_1^+ = 0
+\end{equation}
+Áp dụng \textbf{KVL} và định luật Ohm theo điện thế nút:
+\begin{equation}
+    \frac{V_1^+(t) - V_{tri}(t)}{R_1} + \frac{V_1^+(t) - V_{sq}(t)}{R_2} + 0 = 0
+    \implies V_1^+(t) = \frac{R_2 V_{tri}(t) + R_1 V_{sq}(t)}{R_1 + R_2}
+    \label{eq:dir_v1plus}
+\end{equation}
+Điểm chuyển trạng thái của \texttt{IC1} xảy ra ngay khi $V_1^+(t) = V_1^- = 0\ V$. Từ \eqref{eq:dir_v1plus} suy ra điều kiện lật ngưỡng:
+\begin{equation}
+    R_2 V_{tri}(t) + R_1 V_{sq}(t) = 0 \iff V_{tri}(t) = -\frac{R_1}{R_2}V_{sq}(t)
+    \label{eq:dir_switch_cond}
+\end{equation}
+Xét tương ứng với hai mức bão hòa của $V_{sq}$:
+\begin{itemize}
+    \item Khi $V_{sq} = +V_{sat}$, $V_{tri}(t)$ đang giảm và sẽ kích \texttt{IC1} lật xuống $-V_{sat}$ tại \textbf{ngưỡng lật dưới}:
+    \begin{equation}
+        V_{LT} = -\frac{R_1}{R_2}V_{sat}
+        \label{eq:dir_vlt}
+    \end{equation}
+    \item Khi $V_{sq} = -V_{sat}$, $V_{tri}(t)$ đang tăng và sẽ kích \texttt{IC1} lật lên $+V_{sat}$ tại \textbf{ngưỡng lật trên}:
+    \begin{equation}
+        V_{UT} = -\frac{R_1}{R_2}(-V_{sat}) = +\frac{R_1}{R_2}V_{sat}
+        \label{eq:dir_vut}
+    \end{equation}
+\end{itemize}
+Độ rộng vùng trễ (Hysteresis Width) chính bằng biên độ đỉnh -- đỉnh của sóng tam giác:
+\begin{equation}
+    \Delta V_H = V_{UT} - V_{LT} = \frac{2R_1}{R_2}V_{sat} = V_{tri,pp}
+    \label{eq:dir_vh}
+\end{equation}
+
+\textbf{Điều kiện bắt buộc để mạch dao động:} Điện áp ngưỡng $\left|V_{UT}\right|$ phải nhỏ hơn biên độ bão hòa cực đại $V_{sat}$ mà ngõ ra bộ tích phân \texttt{IC2} có thể đạt tới; nếu không, \texttt{IC2} sẽ bị bão hòa nguồn trước khi kịp kích lật \texttt{IC1} và mạch bị khóa cứng ở một trạng thái DC:
+\begin{equation}
+    \frac{R_1}{R_2}V_{sat} < V_{sat} \iff R_2 > R_1
+    \label{eq:dir_osc_cond}
+\end{equation}
+Đặc tuyến truyền đạt vòng trễ của khối Schmitt Trigger không đảo được minh họa trên Hình~\ref{fig:direct_hysteresis}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+        \draw[->, thick] (-3.8, 0) -- (3.8, 0) node[right] {$V_{tri}$};
+        \draw[->, thick] (0, -2.5) -- (0, 2.5) node[above] {$V_{sq}$};
+
+        % Hộp trễ Hysteresis
+        \draw[very thick, blue!80!black] (-3.2, 1.8) -- (1.6, 1.8);
+        \draw[very thick, blue!80!black] (-1.6, -1.8) -- (3.2, -1.8);
+        \draw[very thick, blue!80!black, ->] (1.6, -1.8) -- (1.6, 1.8);
+        \draw[very thick, blue!80!black, ->] (-1.6, 1.8) -- (-1.6, -1.8);
+        \draw[very thick, blue!80!black, ->] (0.2, 1.8) -- (-0.4, 1.8);
+        \draw[very thick, blue!80!black, ->] (-0.2, -1.8) -- (0.4, -1.8);
+
+        % Nhãn giá trị
+        \node[above right] at (0, 1.8) {$+V_{sat}$};
+        \node[below left] at (0, -1.8) {$-V_{sat}$};
+        \node[below right, font=\small] at (1.55, 0) {$V_{UT} = +\dfrac{R_1}{R_2}V_{sat}$};
+        \node[above left, font=\small] at (-1.55, 0) {$V_{LT} = -\dfrac{R_1}{R_2}V_{sat}$};
+    \end{tikzpicture}
+    \caption{Đặc tuyến truyền đạt vòng trễ (Hysteresis) của khối Schmitt Trigger không đảo (\texttt{IC1}).}
+    \label{fig:direct_hysteresis}
+\end{figure}
+
+\section{Chứng minh phương trình \texorpdfstring{$V_{out,sq}(t)$, $V_{out,tri}(t)$, chu kỳ $T$ và tần số $f$}{Vout,sq(t), Vout,tri(t), chu kỳ T và tần số f}}
+
+Xét Khối tích phân \texttt{IC2}: do có hồi tiếp âm qua $C_1$ và dòng vào $I_2^+ = I_2^- = 0$, áp dụng \textbf{KVL} qua $R_4$ và nguyên lý \textbf{ngắn mạch ảo} ta có đất ảo tại nút đảo \texttt{IC2(-)}:
+\begin{equation}
+    V_2^+ = 0 - I_2^+ R_4 = 0\ V \implies V_2^- = V_2^+ = 0\ V
+\end{equation}
+Áp dụng \textbf{KCL} và \textbf{KVL} tại nút đảo $V_2^-$:
+\begin{equation}
+    i_{R3}(t) = i_{C1}(t) + I_2^- \implies \frac{V_{sq}(t) - 0}{R_3} = -C_1\frac{dV_{tri}(t)}{dt}
+    \implies \frac{dV_{tri}(t)}{dt} = -\frac{V_{sq}(t)}{R_3 C_1}
+    \label{eq:dir_integ_ode}
+\end{equation}
+
+Giải phương trình vòng kín trên hai nửa chu kỳ liên tiếp:
+\begin{enumerate}
+    \item \textbf{Nửa chu kỳ thứ nhất ($0 \le t < T_1$, $V_{sq}(t) = +V_{sat}$):}
+    Tại $t = 0$, $V_{tri}$ vừa chạm ngưỡng trên $V_{UT} = +\frac{R_1}{R_2}V_{sat}$ làm \texttt{IC1} lật lên $+V_{sat}$. Tích phân \eqref{eq:dir_integ_ode} từ $0$ đến $t$:
+    \begin{equation}
+        V_{tri}(t) = +\frac{R_1}{R_2}V_{sat} - \frac{V_{sat}}{R_3 C_1}t \qquad (0 \le t < T_1)
+    \end{equation}
+    Nửa chu kỳ 1 kết thúc tại $t = T_1$ khi $V_{tri}(T_1)$ giảm chạm đúng ngưỡng dưới $V_{LT} = -\frac{R_1}{R_2}V_{sat}$:
+    \begin{equation}
+        -\frac{R_1}{R_2}V_{sat} = +\frac{R_1}{R_2}V_{sat} - \frac{V_{sat}}{R_3 C_1}T_1
+        \implies T_1 = \frac{2 R_1 R_3 C_1}{R_2}
+        \label{eq:dir_t1}
+    \end{equation}
+
+    \item \textbf{Nửa chu kỳ thứ hai ($T_1 \le t < T_1 + T_2$, $V_{sq}(t) = -V_{sat}$):}
+    Tại $t = T_1$, \texttt{IC1} lật sang $-V_{sat}$. Tích phân \eqref{eq:dir_integ_ode} từ $T_1$ đến $t$ với $V_{tri}(T_1) = -\frac{R_1}{R_2}V_{sat}$:
+    \begin{equation}
+        V_{tri}(t) = -\frac{R_1}{R_2}V_{sat} + \frac{V_{sat}}{R_3 C_1}(t - T_1) \qquad (T_1 \le t < T_1 + T_2)
+    \end{equation}
+    Tại $t = T_1 + T_2$, $V_{tri}$ tăng chạm lại ngưỡng trên $V_{UT} = +\frac{R_1}{R_2}V_{sat}$, suy ra:
+    \begin{equation}
+        +\frac{R_1}{R_2}V_{sat} = -\frac{R_1}{R_2}V_{sat} + \frac{V_{sat}}{R_3 C_1}T_2
+        \implies T_2 = \frac{2 R_1 R_3 C_1}{R_2} = T_1
+        \label{eq:dir_t2}
+    \end{equation}
+\end{enumerate}
+
+Từ \eqref{eq:dir_t1} và \eqref{eq:dir_t2}, chu kỳ $T$, tần số $f$ và hệ số lấp đầy $D$ của mạch trực tiếp là:
+\begin{equation}
+    T = T_1 + T_2 = \frac{4 R_1 R_3 C_1}{R_2}, \qquad
+    f = \frac{1}{T} = \frac{R_2}{4 R_1 R_3 C_1}, \qquad
+    D = \frac{T_1}{T} = 50\%
+    \label{eq:dir_freq}
+\end{equation}
+Phương trình tường minh theo thời gian của hai ngõ ra ($k \in \mathbb{Z}$) là:
+\begin{equation}
+    V_{out,sq}(t) =
+    \begin{cases}
+        +V_{sat}, & kT \le t < kT + \dfrac{T}{2} \\[6pt]
+        -V_{sat}, & kT + \dfrac{T}{2} \le t < (k+1)T
+    \end{cases}
+    \label{eq:dir_vsq_wave}
+\end{equation}
+\begin{equation}
+    V_{out,tri}(t) =
+    \begin{cases}
+        +\dfrac{R_1}{R_2}V_{sat} - \dfrac{V_{sat}}{R_3 C_1}(t - kT), & kT \le t < kT + \dfrac{T}{2} \\[10pt]
+        -\dfrac{R_1}{R_2}V_{sat} + \dfrac{V_{sat}}{R_3 C_1}\left(t - kT - \dfrac{T}{2}\right), & kT + \dfrac{T}{2} \le t < (k+1)T
+    \end{cases}
+    \label{eq:dir_vtri_wave}
+\end{equation}
+Từ \eqref{eq:dir_vsq_wave} và \eqref{eq:dir_vtri_wave}, biên độ của hai dạng sóng ngõ ra là:
+\begin{equation}
+    V_{sq,\max} = V_{sat}, \qquad V_{sq,pp} = 2V_{sat}
+    \label{eq:dir_vsq_amp}
+\end{equation}
+\begin{equation}
+    V_{tri,\max} = V_{UT} = \frac{R_1}{R_2}V_{sat}, \qquad V_{tri,pp} = \Delta V_H = \frac{2R_1}{R_2}V_{sat}
+    \label{eq:dir_vtri_amp}
+\end{equation}
+\textbf{Nhận xét quan trọng:} Biên độ đỉnh của sóng tam giác $V_{tri,\max} = \frac{R_1}{R_2}V_{sat}$ \textbf{hoàn toàn độc lập với $R_3, C_1$ và tần số $f$}. Nhờ đó, ta có thể thiết kế độc lập hai bước: dùng tỉ số $R_1/R_2$ để ấn định biên độ sóng tam giác, sau đó dùng biến trở $R_3$ (hoặc chuyển mạch tụ $C_1$) để quét tần số trên nhiều thập kỷ mà biên độ sóng tam giác vẫn giữ cố định.
+
+\section{Tổng hợp các thông số đặc trưng của mạch trực tiếp}
+
+Bảng~\ref{tab:dir_summary} tổng hợp các công thức đã chứng minh cho mạch trực tiếp (Op-Amp lý tưởng).
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp công thức đặc trưng của mạch tạo sóng vuông -- tam giác trực tiếp.}
+    \label{tab:dir_summary}
+    \small
+    \begin{tabular}{p{4.2cm} p{8.2cm} >{\centering\arraybackslash}p{1.6cm}}
+        \toprule
+        \textbf{Thông số} & \textbf{Công thức} & \textbf{Phương trình} \\
+        \midrule
+        Ngưỡng lật (trên $V_{out,tri}$) & $V_{UT} = +\dfrac{R_1}{R_2}V_{sat}$, \quad $V_{LT} = -\dfrac{R_1}{R_2}V_{sat}$ \quad (điều kiện $R_2 > R_1$) & \eqref{eq:dir_vlt}, \eqref{eq:dir_vut} \\
+        \midrule
+        Chu kỳ và tần số & $T = \dfrac{4R_1 R_3 C_1}{R_2}$, \quad $f = \dfrac{R_2}{4R_1 R_3 C_1}$ & \eqref{eq:dir_freq} \\
+        \midrule
+        Phương trình sóng vuông & $V_{out,sq}(t) = \pm V_{sat}$ trên từng nửa chu kỳ & \eqref{eq:dir_vsq_wave} \\
+        \midrule
+        Phương trình sóng tam giác & $V_{out,tri}(t) = \pm\dfrac{R_1}{R_2}V_{sat} \mp \dfrac{V_{sat}}{R_3 C_1}t'$ trên từng nửa chu kỳ ($t'$ tính từ đầu mỗi nửa chu kỳ) & \eqref{eq:dir_vtri_wave} \\
+        \midrule
+        Biên độ sóng vuông & $V_{sq,\max} = V_{sat}$, \quad $V_{sq,pp} = 2V_{sat}$ & \eqref{eq:dir_vsq_amp} \\
+        \midrule
+        Biên độ sóng tam giác & $V_{tri,\max} = \dfrac{R_1}{R_2}V_{sat}$, \quad $V_{tri,pp} = \dfrac{2R_1}{R_2}V_{sat}$ (độc lập với $f$) & \eqref{eq:dir_vtri_amp} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Tính toán thiết kế thông số cụ thể}
+
+Chọn bộ linh kiện chuẩn cho mạch trực tiếp khớp với tệp netlist (\path{direct_square_triangle.cir}) nhằm đạt tần số danh định $f = 500\ Hz$ và biên độ sóng tam giác bằng một nửa mức bão hòa:
+\begin{itemize}
+    \item Nguồn cấp đối xứng: $+V_{CC} = +12\ V$, $-V_{CC} = -12\ V$.
+    \item Khối Schmitt Trigger: $R_1 = 10\ k\Omega$, $R_2 = 20\ k\Omega$ (thỏa mãn $R_2 > R_1$, tỉ số $R_1/R_2 = 0.5$).
+    \item Khối Tích phân RC: $R_3 = 10\ k\Omega$, $C_1 = 0.1\ \mu F$.
+\end{itemize}
+
+Thay số vào công thức \eqref{eq:dir_vut} và \eqref{eq:dir_freq}:
+\begin{equation*}
+    T = \frac{4 \times 10\ k\Omega \times 10\ k\Omega \times 0.1\ \mu F}{20\ k\Omega} = 2.00\ ms
+    \implies f = \frac{1}{2.00\ ms} = 500.0\ Hz
+\end{equation*}
+\begin{equation*}
+    V_{tri,\max} = \frac{10\ k\Omega}{20\ k\Omega}V_{sat} = 0.50\,V_{sat} = 6.00\ V \quad (V_{sat} = 12\ V)
+\end{equation*}
+
+\textbf{Lựa chọn $R_4$ sau khi xác định $R_3$ và $C_1$:} Tại DC, tụ $C_1$ hở mạch; nếu coi ngõ ra Schmitt Trigger có trở kháng nhỏ, điện trở nhìn từ chân đảo \texttt{IC2(-)} xấp xỉ $R_3$. Chọn $R_4 \approx R_3 = 10\ k\Omega$ để giảm sai lệch do dòng phân cực hai ngõ vào. Đây là phép bù xấp xỉ, không loại bỏ điện áp lệch không hoặc sai khác giữa hai dòng phân cực. Trong mô hình lý tưởng, dòng ngõ vào bằng không nên $R_4$ không xuất hiện trong công thức tần số và biên độ.
+
+Sơ đồ này không có điện trở song song với $C_1$: vòng hồi tiếp toàn cục cho phép dao động trong mô hình lý tưởng. Với Op-Amp thực tế vẫn cần kiểm tra ảnh hưởng của độ lệch, dòng phân cực và giới hạn ngõ ra; nếu bổ sung điện trở song song tụ, các công thức lý tưởng trên không còn chính xác nguyên vẹn.
+
+Kết quả đối chiếu chi tiết giữa mô hình lý tưởng và vi mạch \texttt{LM741} thực tế được trình bày ở Bảng~\ref{tab:dir_calc}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả tính toán thông số mạch tạo sóng trực tiếp ($\pm V_{CC} = \pm 12\ V$).}
+    \label{tab:dir_calc}
+    \small
+    \begin{tabular}{p{5.1cm} >{\centering\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{4.8cm}}
+        \toprule
+        \textbf{Thông số ngõ ra} & \textbf{Op-Amp lý tưởng ($V_{sat} = 12\ V$)} & \textbf{\texttt{LM741} thực tế ($V_{sat} \approx 10.94\ V$)} \\
+        \midrule
+        Tỉ số ngưỡng $R_1 / R_2$ & $0.50$ & $0.50$ \\
+        Ngưỡng lật $V_{UT} / V_{LT}$ & $\pm 6.00\ V$ & $\pm 5.47\ V$ \\
+        Chu kỳ dao động $T$ & $2.000\ ms$ & $2.000\ ms$ (chưa kể SR) \\
+        Tần số dao động $f$ & $500.0\ Hz$ & $500.0\ Hz$ (mô phỏng $\approx 469.7\ Hz$) \\
+        Hệ số lấp đầy $D$ & $50\%$ & $50\%$ \\
+        Biên độ đỉnh sóng vuông $V_{out,sq}$ & $\pm 12.00\ V$ ($24.00\ V_{pp}$) & $\pm 10.94\ V$ ($21.88\ V_{pp}$) \\
+        Biên độ đỉnh sóng tam giác $V_{out,tri}$ & $\pm 6.00\ V$ ($12.00\ V_{pp}$) & $\pm 5.47\ V$ (mô phỏng $\approx \pm 5.63\ V$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Khảo sát ảnh hưởng khi thay đổi \texorpdfstring{$R, C, \pm V_{CC}$ và điện áp điều khiển $V_{in}$}{R, C, +/-VCC và điện áp điều khiển Vin}}
+
+\subsection{Ảnh hưởng khi thay đổi các điện trở và tụ điện}
+
+Bảng~\ref{tab:dir_param_effect} tổng hợp quy luật đáp ứng của mạch trực tiếp khi tăng từng thông số linh kiện thụ động.
+
+\begin{table}[H]
+    \centering
+    \caption{Ảnh hưởng khi tăng giá trị các phần tử $R, C$ trong mạch trực tiếp.}
+    \label{tab:dir_param_effect}
+    \small
+    \begin{tabular}{p{2.3cm} p{4.1cm} p{4.3cm} p{3.3cm}}
+        \toprule
+        \textbf{Phần tử tăng} & \textbf{Sóng vuông $V_{out,sq}$} & \textbf{Sóng tam giác $V_{out,tri}$} & \textbf{Giải thích và giới hạn} \\
+        \midrule
+        Tăng $R_3$ hoặc $C_1$ & Biên độ $\pm V_{sat}$ không đổi; $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & $f$ giảm tỉ lệ nghịch; \textbf{biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giữ nguyên không đổi}. & Độ dốc giảm bao nhiêu lần thì thời gian quét tới ngưỡng tự kéo dài bấy nhiêu lần. \\
+        \midrule
+        Tăng $R_1$ (giữ $R_1 < R_2$) & Biên độ $\pm V_{sat}$ không đổi; $T$ tăng tuyến tính, $f$ giảm tỉ lệ nghịch. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ tăng} tỉ lệ thuận; $f$ giảm do quãng đường áp dài hơn. & Nếu tăng $R_1 \ge R_2$, ngưỡng $\ge V_{sat}$ làm \texttt{IC2} bão hòa, \textbf{mạch ngừng dao động}. \\
+        \midrule
+        Tăng $R_2$ & Biên độ $\pm V_{sat}$ không đổi; $T$ giảm, $f$ tăng tỉ lệ thuận với $R_2$. & \textbf{Biên độ đỉnh $\pm\frac{R_1}{R_2}V_{sat}$ giảm} tỉ lệ nghịch; $f$ tăng do vùng trễ thu hẹp. & Chọn tỉ số $R_1/R_2$ cố định trước, chỉnh tần số bằng $R_3$ và $C_1$. \\
+        \midrule
+        Thay đổi $R_4$ & Không ảnh hưởng trong mô hình lý tưởng. & Lý tưởng: không đổi. Thực tế: ảnh hưởng sai lệch do dòng phân cực ở \texttt{IC2}. & Chọn $R_4 \approx R_3$ để giảm sai lệch này. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Ảnh hưởng của nguồn nuôi \texorpdfstring{$\pm V_{CC}$}{+/-VCC} và điện áp điều khiển đầu vào \texorpdfstring{$V_{in}$}{Vin}}
+
+\begin{enumerate}
+    \item \textbf{Khi thay đổi nguồn cấp đối xứng $\pm V_{CC}$:}
+    Tương tự mạch gián tiếp, $V_{sat}$ triệt tiêu khỏi công thức \eqref{eq:dir_freq} nên tần số $f = \frac{R_2}{4 R_1 R_3 C_1}$ không đổi; biên độ đỉnh của cả hai sóng ($V_{sq,\max} = V_{sat}$ và $V_{tri,\max} = \frac{R_1}{R_2}V_{sat}$) tỉ lệ thuận với $V_{CC}$.
+
+    \item \textbf{Trường hợp 1 của $V_{in}$ -- Đưa điện áp điều khiển DC $V_{in}$ vào chân đảo \texttt{IC1(-)} của Schmitt Trigger (thay vì nối đất):}
+    Điểm lật trạng thái lúc này xảy ra khi $V_1^+ = V_1^- = V_{in}$. Từ phương trình nút \eqref{eq:dir_v1plus}:
+    \begin{equation}
+        \frac{R_2 V_{tri} + R_1 V_{sq}}{R_1 + R_2} = V_{in}
+        \implies V_{tri} = \left(1 + \frac{R_1}{R_2}\right)V_{in} - \frac{R_1}{R_2}V_{sq}
+    \end{equation}
+    Hai ngưỡng lật mới là $V_{UT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} + \frac{R_1}{R_2}V_{sat}$ và $V_{LT} = \left(1 + \frac{R_1}{R_2}\right)V_{in} - \frac{R_1}{R_2}V_{sat}$. Vì bề rộng vùng trễ $V_{UT} - V_{LT} = \frac{2R_1}{R_2}V_{sat}$ và dòng nạp tụ $\pm\frac{V_{sat}}{R_3}$ đều không đổi, nên \textbf{tần số $f$, hệ số lấp đầy $D = 50\%$ và biên độ đỉnh -- đỉnh $V_{tri,pp}$ đều giữ nguyên}; toàn bộ sóng tam giác chỉ tịnh tiến mức DC lên/xuống một lượng $+\left(1 + \frac{R_1}{R_2}\right)V_{in}$ (với điều kiện $|V_{UT}|, |V_{LT}| < V_{sat}$).
+
+    \item \textbf{Trường hợp 2 của $V_{in}$ -- Đưa điện áp điều khiển DC $V_{in}$ vào chân không đảo \texttt{IC2(+)} của Mạch tích phân ($|V_{in}| < V_{sat}$):}
+    Áp dụng ngắn mạch ảo tại \texttt{IC2} ta có $V_2^- = V_2^+ = V_{in}$. Phương trình KCL + KVL tại nút \texttt{IC2(-)} trở thành:
+    \begin{equation}
+        \frac{V_{sq}(t) - V_{in}}{R_3} = C_1\frac{d\left(V_{in} - V_{tri}(t)\right)}{dt}
+        \implies \frac{dV_{tri}(t)}{dt} = -\frac{V_{sq}(t) - V_{in}}{R_3 C_1}
+        \label{eq:dir_vco_ode}
+    \end{equation}
+    Quãng đường điện áp giữa hai ngưỡng vẫn là $\Delta V_H = \frac{2R_1}{R_2}V_{sat}$, nhưng tốc độ dốc xuống và dốc lên thay đổi ngược chiều nhau, cho hai khoảng thời gian:
+    \begin{equation}
+        T_1 = \frac{2 R_1 R_3 C_1}{R_2}\cdot\frac{V_{sat}}{V_{sat} - V_{in}}, \qquad
+        T_2 = \frac{2 R_1 R_3 C_1}{R_2}\cdot\frac{V_{sat}}{V_{sat} + V_{in}}
+        \label{eq:dir_vco_t1t2}
+    \end{equation}
+    Từ \eqref{eq:dir_vco_t1t2} rút ra ba tính chất ứng dụng rất giá trị của mạch trực tiếp \cite{Franco2014}:
+    \begin{itemize}
+        \item Biên độ đỉnh sóng vuông ($\pm V_{sat}$) và sóng tam giác ($\pm\frac{R_1}{R_2}V_{sat}$) hoàn toàn không đổi.
+        \item Hệ số lấp đầy của xung vuông biến thiên \textbf{tuyến tính bậc nhất} theo $V_{in}$ (ứng dụng điều chế PWM), đồng thời sóng tam giác chuyển thành \textbf{sóng răng cưa}:
+        \begin{equation}
+            D(V_{in}) = \frac{T_1}{T_1 + T_2} = \frac{1}{2}\left(1 + \frac{V_{in}}{V_{sat}}\right)
+            \label{eq:dir_pwm}
+        \end{equation}
+        \item Tần số dao động phụ thuộc vào $V_{in}$ theo hàm bậc hai (ứng dụng mạch VCO, với $f_0 = \frac{R_2}{4R_1 R_3 C_1}$):
+        \begin{equation}
+            f(V_{in}) = \frac{1}{T_1 + T_2} = f_0\left[1 - \left(\frac{V_{in}}{V_{sat}}\right)^2\right]
+            \label{eq:dir_vco_freq}
+        \end{equation}
+    \end{itemize}
+\end{enumerate}

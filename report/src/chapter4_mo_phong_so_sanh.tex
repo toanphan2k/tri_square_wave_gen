@@ -1,0 +1,505 @@
+\chapter{Mô phỏng PSpice và Đánh giá So sánh}
+
+\section{Thiết lập mô phỏng trên Cadence OrCAD / PSpice A/D}
+
+Để kiểm chứng các công thức giải tích đã chứng minh ở Chương 2 và Chương 3, cả hai cấu trúc mạch được xây dựng dưới dạng sơ đồ OrCAD Capture và tệp mô phỏng Netlist chuẩn của \textbf{Cadence PSpice A/D} \cite{PSpiceRef} sử dụng mô hình đại số thực tế của vi mạch \texttt{LM741} trích xuất từ thư viện \texttt{lm741.lib} (PSpice for TI).
+
+Một điểm kỹ thuật quan trọng khi mô phỏng miền thời gian (\texttt{.TRAN}) cho các mạch tự dao động đối xứng lý tưởng trên SPICE là hiện tượng \textbf{điểm cân bằng siêu bền (Metastable DC Operating Point)}: tại $t = 0$, trình giải xác định điểm tĩnh DC với mọi tụ điện hở mạch, cho nghiệm cân bằng $V(N\_POS1) = V(N\_INV1) = V(VOUT\_SQUARE) = 0\ V$; do mô phỏng số không có tạp âm nhiệt tự nhiên như mạch phần cứng thật, mạch có thể đứng yên tại $0\ V$. Để khởi động dao động tức thời mà không làm sai lệch đáp ứng xác lập, một xung dòng kích cực ngắn \texttt{I\_START} có biên độ $50\ \mu A$, độ rộng $10\ \mu s$ tại $t = 1\ \mu s$ được bơm vào nút không đảo \texttt{N\_POS1}; sau $t = 13\ \mu s$, nguồn dòng hoàn toàn bằng $0\ A$ (tương đương hở mạch tuyệt đối).
+
+\subsection{Netlist PSpice của mạch tạo sóng gián tiếp}
+
+\begin{lstlisting}[caption={Tệp mô phỏng PSpice \texttt{indirect\_square\_triangle.cir} cho mạch gián tiếp.}, label={lst:indirect_cir}]
+Mach Tao Song Vuong - Tam Giac GIAN TIEP (Indirect Generator)
+* Nguon cap doi xung +/-15V
+VCC VCC 0 DC 15V
+VEE VEE 0 DC -15V
+
+* TANG 1: Dao dong da hai tu kich (IC1 - LM741) -> VOUT_SQUARE
+* Thu tu chan subckt LM741: (+IN  -IN  V+  V-  OUT)
+X_IC1 N_POS1 N_INV1 VCC VEE VOUT_SQUARE LM741
+R1 VOUT_SQUARE N_INV1 10k
+C1 N_INV1      0      0.1u
+R2 VOUT_SQUARE N_POS1 10k
+R3 N_POS1      0      10k
+
+* Xung dong kich khoi dong cuc ngan (10 us) pha diem can bang sieu ben
+I_START 0 N_POS1 PULSE(0 50u 1u 1u 1u 10u 1)
+
+* TANG 2: Mach tich phan RC thuc te (IC2 - LM741) -> VOUT_TRIANGLE
+X_IC2 N_POS2 N_INV2 VCC VEE VOUT_TRIANGLE LM741
+R4 VOUT_SQUARE N_INV2        10k
+C2 N_INV2      VOUT_TRIANGLE 0.1u
+R5 N_INV2      VOUT_TRIANGLE 100k
+R6 N_POS2      0             9.1k
+
+* Nhung subcircuit chuan LM741 tu lm741.lib va chay Transient 60ms
+* (.SUBCKT LM741 1 2 3 4 5 ... .ENDS LM741)
+.OPTIONS ADVCONV
+.TRAN 5u 60m 0 5u
+.PROBE64 V(*) I(*)
+.END
+\end{lstlisting}
+
+\subsection{Netlist PSpice của mạch tạo sóng trực tiếp}
+
+\begin{lstlisting}[caption={Tệp mô phỏng PSpice \texttt{direct\_square\_triangle.cir} cho mạch trực tiếp.}, label={lst:direct_cir}]
+Mach Tao Song Vuong - Tam Giac TRUC TIEP (Direct Generator)
+* Nguon cap doi xung +/-12V
+VCC VCC 0 DC 12V
+VEE VEE 0 DC -12V
+
+* KHOI 1: Schmitt Trigger khong dao (IC1 - LM741) -> VOUT_SQUARE
+X_IC1 N_POS1 0 VCC VEE VOUT_SQUARE LM741
+R1 VOUT_TRIANGLE N_POS1 10k
+R2 VOUT_SQUARE   N_POS1 20k
+
+* Xung dong kich khoi dong cuc ngan (10 us) tai t = 1 us
+I_START 0 N_POS1 PULSE(0 50u 1u 1u 1u 10u 1)
+
+* KHOI 2: Mach tich phan dao RC vong kin (IC2 - LM741) -> VOUT_TRIANGLE
+X_IC2 N_POS2 N_INV2 VCC VEE VOUT_TRIANGLE LM741
+R3 VOUT_SQUARE N_INV2        10k
+C1 N_INV2      VOUT_TRIANGLE 0.1u
+R4 N_POS2      0             10k
+
+* Nhung subcircuit chuan LM741 tu lm741.lib va chay Transient 25ms
+* (.SUBCKT LM741 1 2 3 4 5 ... .ENDS LM741)
+.OPTIONS ADVCONV
+.TRAN 5u 25m 0 5u
+.PROBE64 V(*) I(*)
+.END
+\end{lstlisting}
+
+\section{Kết quả mô phỏng và phân tích hiệu ứng thực tế của \texorpdfstring{\texttt{LM741}}{LM741}}
+
+Các kết quả mô phỏng mạch chuẩn dưới đây được thực hiện trực tiếp với \textbf{đúng bộ giá trị linh kiện và thiết lập \texttt{.TRAN} trong hai tệp Netlist hiện tại} tại Listing~\ref{lst:indirect_cir} và Listing~\ref{lst:direct_cir}. Bảng~\ref{tab:sim_baseline_params} tổng hợp toàn bộ thông số chạy mô phỏng hiện tại cùng các dòng để ghi nhận kết quả đo từ PSpice Probe trước khi trình bày đồ thị dạng sóng ở Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}.
+
+\begin{table}[H]
+    \centering
+    \caption{Thông số chạy mô phỏng PSpice theo hai tệp Netlist chuẩn hiện tại (Listing~\ref{lst:indirect_cir} và Listing~\ref{lst:direct_cir}).}
+    \label{tab:sim_baseline_params}
+    \small
+    \begin{tabular}{p{4.2cm} p{5.0cm} p{4.8cm}}
+        \toprule
+        \textbf{Hạng mục} & \textbf{Mạch gián tiếp (Netlist hiện tại)} & \textbf{Mạch trực tiếp (Netlist hiện tại)} \\
+        \midrule
+        Vi mạch \& Nguồn cấp & $2\times\texttt{LM741}$, $\pm V_{CC} = \pm 15\ V$ & $2\times\texttt{LM741}$, $\pm V_{CC} = \pm 12\ V$ \\
+        Giá trị linh kiện $R, C$ & $R_1 = R_2 = R_3 = R_4 = 10\ k\Omega$, $R_5 = 100\ k\Omega$, $R_6 = 9.1\ k\Omega$, $C_1 = C_2 = 0.1\ \mu F$ & $R_1 = R_3 = R_4 = 10\ k\Omega$, $R_2 = 20\ k\Omega$, $C_1 = 0.1\ \mu F$ \\
+        \midrule
+        & Lý thuyết / Mô phỏng & Lý thuyết / Mô phỏng \\
+        Tần số $f$ & $455.1\ Hz$ / $436.5\ Hz$ & $500.0\ Hz$ / $469.7\ Hz$ \\
+        Đỉnh $V_{out,sq}$  & $\pm 15.00\ V$ / $\pm 13.87\ V$ & $\pm 12.00\ V$ / $\pm 10.94\ V$ \\
+        Đỉnh $V_{out,tri}$ & $\pm 8.23\ V$ / $\pm 7.64\ V$ & $\pm 6.00\ V$ / $\pm 5.63\ V$ \\
+        Sụt áp $\Delta V_{sat} = V_{CC} - V_{sat}$ & $1.0 \div 2.0\ V$ / $1.13\ V$ & $1.0 \div 2.0\ V$ / $1.06\ V$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/sim_indirect_baseline_40ms_60ms.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp với bộ thông số tại (Bảng~\ref{tab:sim_baseline_params}).}
+    \label{fig:sim_indirect}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/sim_direct_baseline_0ms_25ms.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp với bộ thông số Netlist hiện tại (Bảng~\ref{tab:sim_baseline_params}).}
+    \label{fig:sim_direct}
+\end{figure}
+
+Khi đối chiếu kết quả giải tích lý tưởng với mô hình \texttt{LM741} thực tế trên PSpice A/D, có ba hiệu ứng vật lý đặc trưng cần lưu ý \cite{TI_LM741, SedraSmith2020}:
+\begin{enumerate}
+    \item \textbf{Sụt áp bão hòa ngõ ra ($\pm V_{sat} < \pm V_{CC}$):}
+    Điện áp ngõ ra \texttt{V(VOUT\_SQUARE)} của \texttt{LM741} thấp hơn nguồn cấp khoảng $1.13\ V$ ở mạch gián tiếp (đạt xấp xỉ $\pm 13.87\ V$ với nguồn $\pm 15\ V$) và khoảng $1.06\ V$ ở mạch trực tiếp (đạt xấp xỉ $\pm 10.94\ V$ với nguồn $\pm 12\ V$), do sụt áp rơi trên các mối nối Base--Emitter và điện trở hạn dòng của tầng công suất đẩy kéo Class AB bên trong IC. Vì tần số dao động độc lập với $V_{sat}$, hiệu ứng này không làm lệch tần số nhưng làm biên độ sóng tam giác giảm tỉ lệ tương ứng ($\approx \pm 7.64\ V$ ở mạch gián tiếp và $\approx \pm 5.63\ V$ ở mạch trực tiếp). Độ chênh lệch giữa điện áp nguồn $\pm V_{CC}$ và mức đỉnh thực tế $\pm V_{sat}$ được thể hiện khi phóng to đồ thị so sánh tại Hình~\ref{fig:sim_vsat_drop_ind} và Hình~\ref{fig:sim_vsat_drop_dir}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\linewidth]{image/sim_indirect_zoom_v_sat_drop.png}
+        \caption{Ảnh chụp phóng to PSpice Probe minh họa sụt áp bão hòa ngõ ra ở mạch gián tiếp.}
+        \label{fig:sim_vsat_drop_ind}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\linewidth]{image/sim_direct_zoom_v_sat_drop.png}
+        \caption{Ảnh chụp phóng to PSpice Probe minh họa sụt áp bão hòa ngõ ra ở mạch trực tiếp.}
+        \label{fig:sim_vsat_drop_dir}
+    \end{figure}
+
+    \item \textbf{Tốc độ tăng áp hữu hạn (Slew Rate $SR \approx 0.5\ V/\mu s$):}
+    Do tụ bù tần số nội $C_c = 30\ pF$ bên trong \texttt{LM741} chỉ được nạp bởi dòng nguồn đuôi giới hạn, mỗi sườn chuyển trạng thái giữa $-V_{sat}$ và $+V_{sat}$ cần khoảng thời gian trễ sườn:
+    \begin{equation}
+        \Delta t_{edge} \approx \frac{2 V_{sat}}{SR} = \frac{27.74\ V}{0.5\ V/\mu s} \approx 55.5\ \mu s \quad (\mbox{gián tiếp}), \qquad
+        \frac{21.88\ V}{0.5\ V/\mu s} \approx 43.8\ \mu s \quad (\mbox{trực tiếp})
+    \end{equation}
+    Trong một chu kỳ có hai lần chuyển mạch ($2\Delta t_{edge} \approx 0.111\ ms$ ở mạch gián tiếp và $\approx 0.088\ ms$ ở mạch trực tiếp, chiếm khoảng $4\% \div 5\%$ chu kỳ $\approx 2\ ms$), khiến chu kỳ thực tế dài hơn lý thuyết đôi chút: tần số mô phỏng của mạch gián tiếp đạt $436.5\ Hz$ (so với $455.1\ Hz$ lý tưởng) và mạch trực tiếp đạt $469.7\ Hz$ (so với $500.0\ Hz$ lý tưởng).
+
+    \item \textbf{Quá trình quá độ xác lập DC và thời gian ổn định ở mạch gián tiếp:}
+    Như đã chứng minh tại \eqref{eq:ind_dc_settling} và \eqref{eq:ind_settling_time} (Chương~2), trong nửa chu kỳ khởi động đầu tiên của mạch gián tiếp, tụ $C_2$ bắt đầu nạp từ $0\ V$ thay vì từ $+V_{tri,\max}$, tạo ra một thành phần lệch một chiều ban đầu khiến đỉnh dương và đỉnh âm trôi dần theo hàm mũ $e^{-t/\tau_{DC}}$ với $\tau_{DC} = R_5 C_2$. Thời gian để đỉnh sóng tam giác đạt trạng thái ổn định là $t_s \approx (4 \div 5)\tau_{DC} = (4 \div 5)R_5 C_2$ (sai lệch còn $1.8\%$ tại $4\tau_{DC}$ và $< 0.7\%$ tại $5\tau_{DC}$). Với mạch chuẩn ($R_5 = 100\ k\Omega$, $C_2 = 0.1\ \mu F \implies \tau_{DC} = 10\ ms$), sóng tam giác ổn định đối xứng quanh $0\ V$ sau khoảng \textbf{$40\ ms \div 50\ ms$} (khoảng $18 \div 23$ chu kỳ). Ngược lại, ở mạch trực tiếp, vòng hồi tiếp Schmitt Trigger khống chế trực tiếp hai đỉnh tại $\pm 5.63\ V$ ngay từ chu kỳ đầu tiên nên sóng xác lập tức thời không cần thời gian chờ thoát DC.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/sim_indirect_dc_steady_state_0_50ms.png}
+    \caption{Quá trình quá độ xác lập DC tại mạch gián tiếp.}
+    \label{fig:sim_indirect_dc_steady_state}
+\end{figure}
+\section{Khảo sát mô phỏng thay đổi các phần tử \texorpdfstring{$R, C$}{R, C} trên PSpice}
+
+Để kiểm chứng trực quan các quy luật ảnh hưởng khi tăng, giảm từng phần tử điện trở và tụ điện đã phân tích lý thuyết tại Bảng~\ref{tab:ind_param_effect} (Chương~2) và Bảng~\ref{tab:dir_param_effect} (Chương~3), mục này thiết lập sẵn các bảng bộ thông số linh kiện tương ứng cho từng kịch bản khảo sát. Ở mỗi bảng, phần tử thay đổi so với mạch chuẩn được \textbf{in đậm}, kèm giá trị kỳ vọng theo lý thuyết ($f_{LT}$, $V_{tri,LT}$) cùng kết quả đo trực tiếp từ PSpice Probe ($f_{sim}$, $V_{tri,sim}$); ngay dưới mỗi bảng là hình tương ứng cho ảnh chụp dạng sóng \texttt{V(VOUT\_SQUARE)} và \texttt{V(VOUT\_TRIANGLE)} (dạng sóng mạch chuẩn mặc định được đặt tại Hình~\ref{fig:sim_indirect} và Hình~\ref{fig:sim_direct}).
+
+\subsection{Các trường hợp tăng, giảm \texorpdfstring{$R, C$}{R, C} của mạch gián tiếp (\texorpdfstring{$\pm V_{CC} = \pm 15\ V$}{+/-VCC = +/-15V})}
+
+Ở mạch gián tiếp, trừ trường hợp cắt đỉnh bão hòa tại Tầng~2, biên độ sóng vuông ngõ ra Tầng~1 luôn giữ ổn định tại $\pm V_{sat}$ ($\approx \pm 13.87\ V$ với \texttt{LM741}). Theo \eqref{eq:ind_settling_time}, thời gian để đỉnh tam giác ổn định ($t_s \approx 4\tau_{DC} \div 5\tau_{DC}$) phụ thuộc trực tiếp vào tích $R_5 C_2$.
+
+% --- Bảng 1 Gián tiếp: R1, C1 ---
+\subsubsection*{1. Trường hợp thay đổi $R_1$ và $C_1$ (nhánh định thời Tầng 1)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_1$ và $C_1$ trong mạch gián tiếp ($\pm V_{CC} = \pm 15\ V$).}
+    \label{tab:sim_ind_r1c1}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l cccccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{8}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$C_2$\\($\mu F$)} & \makecell{$R_5$\\($k\Omega$)} & \makecell{$R_6$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 455.1 & 8.23 & 436.5 & 7.64 \\
+        Giảm $R_1$ & \textbf{5} & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 910.2 & 4.12 & 825.9 & 3.91 \\
+        Tăng $R_1$ & \textbf{15} & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 303.4 & 12.33 & 297.4 & 11.33 \\
+        Giảm $C_1$ & 10 & \textbf{0.047} & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 968.3 & 3.87 & 877.7 & 3.67 \\
+        Tăng $C_1$ & 10 & \textbf{0.22} & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 206.9 & Xén ($\pm 15$) & 204.0 & 14.14 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r1_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $R_1 = 5\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r1c1}.}
+    \label{fig:sim_ind_r1_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r1_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_1 = 15\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r1c1}.}
+    \label{fig:sim_ind_r1_up}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_c1_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $C_1 = 0.047\ \mu F$ theo Bảng~\ref{tab:sim_ind_r1c1}.}
+    \label{fig:sim_ind_c1_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_c1_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $C_1 = 0.22\ \mu F$ (bão hòa xén đỉnh) theo Bảng~\ref{tab:sim_ind_r1c1}.}
+    \label{fig:sim_ind_c1_up}
+\end{figure}
+
+% --- Bảng 2 Gián tiếp: R2 ---
+\subsubsection*{2. Trường hợp thay đổi $R_2$ (cầu hồi tiếp dương Tầng 1)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_2$ trong mạch gián tiếp ($\pm V_{CC} = \pm 15\ V$).}
+    \label{tab:sim_ind_r2}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l cccccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{8}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$C_2$\\($\mu F$)} & \makecell{$R_5$\\($k\Omega$)} & \makecell{$R_6$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 455.1 & 8.23 & 436.5 & 7.64 \\
+        Giảm $R_2$ & 10 & 0.1 & \textbf{5} & 10 & 10 & 0.1 & 100 & 9.1 & 310.7 & 12.04 & 304.7 & 11.03 \\
+        Tăng $R_2$ & 10 & 0.1 & \textbf{20} & 10 & 10 & 0.1 & 100 & 9.1 & 721.3 & 5.20 & 664.2 & 4.92 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r2_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $R_2 = 5\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r2}.}
+    \label{fig:sim_ind_r2_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r2_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_2 = 20\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r2}.}
+    \label{fig:sim_ind_r2_up}
+\end{figure}
+
+% --- Bảng 3 Gián tiếp: R3 ---
+\subsubsection*{3. Trường hợp thay đổi $R_3$ (cầu hồi tiếp dương Tầng 1)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_3$ trong mạch gián tiếp ($\pm V_{CC} = \pm 15\ V$).}
+    \label{tab:sim_ind_r3}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l cccccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{8}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$C_2$\\($\mu F$)} & \makecell{$R_5$\\($k\Omega$)} & \makecell{$R_6$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 455.1 & 8.23 & 436.5 & 7.64 \\
+        Giảm $R_3$ & 10 & 0.1 & 10 & \textbf{5} & 10 & 0.1 & 100 & 9.1 & 721.3 & 5.20 & 664.3 & 4.91 \\
+        Tăng $R_3$ & 10 & 0.1 & 10 & \textbf{20} & 10 & 0.1 & 100 & 9.1 & 310.7 & 12.04 & 304.5 & 11.07 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r3_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $R_3 = 5\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r3}.}
+    \label{fig:sim_ind_r3_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r3_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_3 = 20\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r3}.}
+    \label{fig:sim_ind_r3_up}
+\end{figure}
+
+% --- Bảng 4 Gián tiếp: R4, C2 ---
+\subsubsection*{4. Trường hợp thay đổi $R_4$ và $C_2$ (khối tích phân Tầng 2)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_4$ và $C_2$ trong mạch gián tiếp ($\pm V_{CC} = \pm 15\ V$).}
+    \label{tab:sim_ind_r4c2}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l cccccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{8}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$C_2$\\($\mu F$)} & \makecell{$R_5$\\($k\Omega$)} & \makecell{$R_6$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 455.1 & 8.23 & 436.5 & 7.64 \\
+        Giảm $R_4$ & 10 & 0.1 & 10 & 10 & \textbf{6.8} & 0.1 & 100 & 9.1 & 455.1 & 12.10 & 436.6 & 11.20 \\
+        Tăng $R_4$ & 10 & 0.1 & 10 & 10 & \textbf{20} & 0.1 & 100 & 9.1 & 455.1 & 4.12 & 436.3 & 3.84 \\
+        Giảm $C_2$ & 10 & 0.1 & 10 & 10 & 10 & \textbf{0.068} & 100 & 9.1 & 455.1 & 12.09 & 436.5 & 11.21 \\
+        Tăng $C_2$ & 10 & 0.1 & 10 & 10 & 10 & \textbf{0.22} & 100 & 9.1 & 455.1 & 3.74 & 436.4 & 3.48 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r4_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $R_4 = 6.8\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r4c2}.}
+    \label{fig:sim_ind_r4_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r4_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_4 = 20\ k\Omega$ theo Bảng~\ref{tab:sim_ind_r4c2}.}
+    \label{fig:sim_ind_r4_up}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_c2_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $C_2 = 0.068\ \mu F$ theo Bảng~\ref{tab:sim_ind_r4c2}.}
+    \label{fig:sim_ind_c2_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_c2_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $C_2 = 0.22\ \mu F$ theo Bảng~\ref{tab:sim_ind_r4c2}.}
+    \label{fig:sim_ind_c2_up}
+\end{figure}
+
+Nhận xét với Hình~\ref{fig:sim_ind_c2_up}: khi tăng $C_2 = 0.22\ \mu F$ ($R_5 = 100\ k\Omega$), hằng số thời gian xả DC là $\tau_{DC} = R_5 C_2 = 22\ ms$, nên sóng tam giác chỉ ổn định đối xứng quanh $0\ V$ từ khoảng $t_s \approx 88\ ms \div 110\ ms$ ($4\tau_{DC} \div 5\tau_{DC}$). Với chu kỳ dao động $T \approx 2.29\ ms$ ($f = 436.4\ Hz$), tại mốc $t = 4\tau_{DC} = 88\ ms$ (chu kỳ thứ $38$) độ lệch DC còn $e^{-4} \approx 1.8\%$, và đến $t = 5\tau_{DC} = 110\ ms$ (chu kỳ thứ $48$) độ lệch DC giảm xuống chỉ còn $e^{-5} \approx 0.67\%$ (hai đỉnh ổn định tại $\pm 3.48\ V$).
+
+% --- Bảng 5 Gián tiếp: R5 ---
+\subsubsection*{5. Trường hợp thay đổi $R_5$ (điện trở hồi tiếp DC Tầng 2)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_5$ trong mạch gián tiếp ($\pm V_{CC} = \pm 15\ V$).}
+    \label{tab:sim_ind_r5}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l cccccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{8}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$C_2$\\($\mu F$)} & \makecell{$R_5$\\($k\Omega$)} & \makecell{$R_6$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 0.1 & 10 & 10 & 10 & 0.1 & 100 & 9.1 & 455.1 & 8.23 & 436.5 & 7.64 \\
+        Giảm $R_5$ & 10 & 0.1 & 10 & 10 & 10 & 0.1 & \textbf{5} & 9.1 & 455.1 & 6.00 (cong) & 436.3 & 5.55 \\
+        Tăng $R_5$ & 10 & 0.1 & 10 & 10 & 10 & 0.1 & \textbf{500} & 9.1 & 455.1 & 8.24 & 436.4 & 7.66 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r5_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi giảm $R_5 = 5\ k\Omega$ (méo cong hàm mũ) theo Bảng~\ref{tab:sim_ind_r5}.}
+    \label{fig:sim_ind_r5_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r5_up_slow_dc.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_5 = 500\ k\Omega$ (xác lập DC chậm) theo Bảng~\ref{tab:sim_ind_r5}.}
+    \label{fig:sim_ind_r5_up_slow_dc}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_ind_r5_up_straight_slope.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch gián tiếp khi tăng $R_5 = 500\ k\Omega$ (dốc thẳng) theo Bảng~\ref{tab:sim_ind_r5}.}
+    \label{fig:sim_ind_r5_up_straight_slope}
+\end{figure}
+
+\subsection{Các trường hợp tăng, giảm \texorpdfstring{$R, C$}{R, C} của mạch trực tiếp (\texorpdfstring{$\pm V_{CC} = \pm 12\ V$}{+/-VCC = +/-12V})}
+
+Ở mạch trực tiếp, khi điều kiện dao động $R_2 > R_1$ được duy trì, biên độ sóng vuông luôn giữ ổn định tại $\pm V_{sat}$ ($\approx \pm 10.94\ V$ với \texttt{LM741} cấp nguồn $\pm 12\ V$) và dạng sóng xác lập ngay trong cửa sổ $2\ ms \div 25\ ms$.
+
+% --- Bảng 7 Trực tiếp: R3, C1 ---
+\subsubsection*{1. Trường hợp thay đổi $R_3$ và $C_1$ (khối tích phân định thời Khối 2)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_3$ và $C_1$ trong mạch trực tiếp ($\pm V_{CC} = \pm 12\ V$).}
+    \label{tab:sim_dir_r3c1}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{l ccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{5}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 20 & 10 & 0.1 & 10 & 500.0 & 6.00 & 469.7 & 5.63 \\
+        Giảm $R_3$ & 10 & 20 & \textbf{5} & 0.1 & 10 & 1000.0 & 6.00 & 881.4 & 5.81 \\
+        Tăng $R_3$ & 10 & 20 & \textbf{20} & 0.1 & 10 & 250.0 & 6.00 & 242.9 & 5.54 \\
+        Giảm $C_1$ & 10 & 20 & 10 & \textbf{0.047} & 10 & 1063.8 & 6.00 & 930.4 & 5.86 \\
+        Tăng $C_1$ & 10 & 20 & 10 & \textbf{0.22} & 10 & 227.3 & 6.00 & 221.5 & 5.52 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_r3_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi giảm $R_3 = 5\ k\Omega$ theo Bảng~\ref{tab:sim_dir_r3c1}.}
+    \label{fig:sim_dir_r3_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_r3_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi tăng $R_3 = 20\ k\Omega$ theo Bảng~\ref{tab:sim_dir_r3c1}.}
+    \label{fig:sim_dir_r3_up}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_c1_down.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi giảm $C_1 = 0.047\ \mu F$ theo Bảng~\ref{tab:sim_dir_r3c1}.}
+    \label{fig:sim_dir_c1_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_c1_up.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi tăng $C_1 = 0.22\ \mu F$ theo Bảng~\ref{tab:sim_dir_r3c1}.}
+    \label{fig:sim_dir_c1_up}
+\end{figure}
+
+% --- Bảng 8 Trực tiếp: R1 ---
+\subsubsection*{2. Trường hợp thay đổi $R_1$ (nhánh hồi tiếp sóng tam giác về Schmitt Trigger)}
+
+\begin{table}[H]
+    \centering
+    \caption{Bộ thông số khảo sát tăng, giảm $R_1$ trong mạch trực tiếp ($\pm V_{CC} = \pm 12\ V$).}
+    \label{tab:sim_dir_r1}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{l ccccc cc cc}
+        \toprule
+        \multirow{2}{*}{\textbf{Trường hợp}} & \multicolumn{5}{c}{\textbf{Giá trị linh kiện}} & \multicolumn{2}{c}{\textbf{Lý thuyết}} & \multicolumn{2}{c}{\textbf{Đo PSpice}} \\
+        \cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+        & \makecell{$R_1$\\($k\Omega$)} & \makecell{$R_2$\\($k\Omega$)} & \makecell{$R_3$\\($k\Omega$)} & \makecell{$C_1$\\($\mu F$)} & \makecell{$R_4$\\($k\Omega$)} & \makecell{$f_{LT}$\\(Hz)} & \makecell{$V_{tri,LT}$\\(V)} & \makecell{$f_{sim}$\\(Hz)} & \makecell{$V_{tri,sim}$\\(V)} \\
+        \midrule
+        Mặc định & 10 & 20 & 10 & 0.1 & 10 & 500.0 & 6.00 & 469.7 & 5.63 \\
+        Giảm $R_1$ & \textbf{5} & 20 & 10 & 0.1 & 10 & 1000.0 & 3.00 & 880.8 & 2.91 \\
+        Tăng $R_1$ ($< R_2$) & \textbf{15} & 20 & 10 & 0.1 & 10 & 333.3 & 9.00 & 320.2 & 8.34 \\
+        Tăng $R_1$ ($\ge R_2$) & \textbf{22} & 20 & 10 & 0.1 & 10 & 0 (Ngừng) & Bão hòa DC & 0.0 & 10.97 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_r1_5k.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi giảm $R_1 = 5\ k\Omega$ theo Bảng~\ref{tab:sim_dir_r1}.}
+    \label{fig:sim_dir_r1_down}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_r1_15k.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi tăng $R_1 = 15\ k\Omega$ (vẫn thỏa $R_1 < R_2$) theo Bảng~\ref{tab:sim_dir_r1}.}
+    \label{fig:sim_dir_r1_up}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/sim_dir_r1_22k.png}
+    \caption{Kết quả mô phỏng dạng sóng mạch trực tiếp khi tăng $R_1 = 22\ k\Omega \ge R_2$ (kiểm chứng điều kiện ngừng dao động) theo Bảng~\ref{tab:sim_dir_r1}.}
+    \label{fig:sim_dir_r1_stop}
+\end{figure}
+
+\section{So sánh toàn diện hai phương pháp Gián tiếp và Trực tiếp}
+
+Bảng~\ref{tab:comparison_full} tổng hợp đối chiếu kỹ thuật giữa hai cấu trúc mạch tạo sóng vuông -- tam giác đã khảo sát.
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh tổng hợp mạch tạo sóng vuông -- tam giác gián tiếp và trực tiếp.}
+    \label{tab:comparison_full}
+    \small
+    \begin{tabular}{p{3.4cm} p{5.3cm} p{5.5cm}}
+        \toprule
+        \textbf{Tiêu chí so sánh} & \textbf{Mạch Gián tiếp (Vòng hở 2 tầng)} & \textbf{Mạch Trực tiếp (Vòng kín toàn cục)} \\
+        \midrule
+        Cấu trúc ghép nối & Đa hài tự kích (\texttt{IC1}) nối tiếp vòng hở với Tích phân RC thực tế (\texttt{IC2}). & Schmitt Trigger (\texttt{IC1}) khép vòng hồi tiếp kín với Tích phân đảo RC (\texttt{IC2}). \\
+        \midrule
+        Số lượng linh kiện thụ động & 6 điện trở ($R_1 \div R_6$) và \textbf{2 tụ điện} ($C_1, C_2$). & 4 điện trở ($R_1 \div R_4$) và \textbf{1 tụ điện duy nhất} ($C_1$). \\
+        \midrule
+        Công thức tần số $f$ & $f = \dfrac{1}{2 R_1 C_1 \ln\left(1 + \dfrac{2R_3}{R_2}\right)}$ & $f = \dfrac{R_2}{4 R_1 R_3 C_1}$ \\
+        \midrule
+        Biên độ đỉnh sóng tam giác & $V_{tri,\max} = \dfrac{V_{sat}}{2}\dfrac{R_1 C_1}{R_4 C_2}\ln\left(1 + \dfrac{2R_3}{R_2}\right)$ \textbf{(phụ thuộc ngược vào tần số $f$)}. & $V_{tri,\max} = \dfrac{R_1}{R_2}V_{sat}$ \textbf{(hoàn toàn độc lập với tần số $f$)}. \\
+        \midrule
+        Khả năng điều chỉnh tần số dải rộng & Kém linh hoạt: giảm $f$ gây bão hòa xén đỉnh tam giác; tăng $f$ làm biên độ tam giác suy hao nhỏ dần. & Rất tốt: thay đổi $R_3$ hoặc $C_1$ quét tần số rộng mà biên độ sóng tam giác không đổi. \\
+        \midrule
+        Ổn định DC và độ tuyến tính sườn & Bắt buộc dùng trở rò $R_5 \parallel C_2$, gây độ cong hàm mũ nhẹ và mất $\sim 4\tau_{DC}$ để xác lập DC. & Tự ổn định DC ngay từ chu kỳ đầu không cần trở rò; nạp dòng hằng cho độ tuyến tính rất cao. \\
+        \midrule
+        Mở rộng điều khiển $V_{in}$ (PWM / VCO) & Hạn chế (thay đổi hệ số lấp đầy ở Tầng 1 làm trôi mức DC nặng ở Tầng 2). & Rất thuận lợi khi cấp $V_{in}$ vào \texttt{IC2(+)} để tạo sóng răng cưa, điều chế PWM và VCO. \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,0 +1,46 @@
+\begin{thebibliography}{1}
+
+\bibitem{SedraSmith2020}
+A.~S. Sedra, K.~C. Smith, T.~C. Carusone, and V.~Gaudet, {\em Microelectronic
+  Circuits}.
+\newblock Oxford University Press, 8th~ed., 2020.
+
+\bibitem{Franco2014}
+S.~Franco, {\em Design with Operational Amplifiers and Analog Integrated
+  Circuits}.
+\newblock McGraw-Hill Education, 4th~ed., 2014.
+
+\bibitem{TI_LM741}
+Texas Instruments, {\em LM741 Operational Amplifier Datasheet (SNOSC25D)},
+  2015.
+\newblock \url{https://www.ti.com/lit/ds/symlink/lm741.pdf}.
+
+\bibitem{Boylestad2012}
+R.~L. Boylestad and L.~Nashelsky, {\em Electronic Devices and Circuit Theory}.
+\newblock Pearson, 11th~ed., 2012.
+
+\bibitem{CircuitsToday_IntegratorCircuit}
+{Circuits Today}, ``Integrator circuit using opamp.''
+  \url{https://circuitstoday.com/integrator-circuit-using-opamp}, 2009.
+\newblock Accessed: December 2, 2026.
+
+\bibitem{EEEGUIDE_TriangularWave}
+{EEEGUIDE}, ``Triangular wave generator using op amp.''
+  \url{https://www.eeeguide.com/triangular-wave-generator-using-op-amp/}.
+\newblock Accessed: December 1, 2026.
+
+\bibitem{CircuitsToday_SchmittTrigger}
+Jojo, ``Triangular waveform using schmitt trigger.''
+  \url{https://circuitstoday.com/triangular-waveform-using-schmitt-trigger},
+  Sept. 2009.
+\newblock Published September 22, 2009. Accessed December 1, 2026.
+
+\bibitem{PSpiceRef}
+Cadence Design Systems, {\em PSpice A/D Reference Guide}, 2024.
+
+\bibitem{MohanPower2003}
+N.~Mohan, T.~M. Undeland, and W.~P. Robbins, {\em Power Electronics:
+  Converters, Applications, and Design}.
+\newblock John Wiley \& Sons, 3rd~ed., 2003.
+
+\end{thebibliography}

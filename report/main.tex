@@ -1,0 +1,152 @@
+\documentclass[12pt, a4paper]{report}
+
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    lmargin=3cm,
+    tmargin=2cm,
+    rmargin=2cm,
+    bmargin=2cm
+}
+
+% Tiếng Việt và phông chữ Times chuẩn T5
+\usepackage[utf8]{vietnam}
+\usepackage{tgtermes}
+\usepackage[scale=0.88]{tgcursor}
+\emergencystretch=2em
+
+% Toán học và ký hiệu
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Hình ảnh, bảng biểu và sơ đồ mạch
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[list=true,listformat=simple]{subcaption}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shapes.geometric}
+\usepackage[american]{circuitikz}
+
+% Định dạng văn bản, tiêu đề chương và đầu/chân trang
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\setlength{\headheight}{15pt}
+
+% Thu gọn khoảng trống phía trên tiêu đề Chương phù hợp báo cáo môn học
+% (Nếu muốn các chương nối tiếp không qua trang mới, bỏ ghi chú dòng \titleclass bên dưới)
+% \titleclass{\chapter}{straight}
+\titleformat{\chapter}[display]
+    {\normalfont\Large\bfseries}{\chaptername\ \thechapter}{4pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-15pt}{16pt}
+
+% Định dạng mã nguồn PSpice Netlist
+\usepackage{xcolor}
+\usepackage{listings}
+\definecolor{mygreen}{rgb}{0,0.5,0}
+\definecolor{mygray}{rgb}{0.45,0.45,0.45}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\definecolor{codebg}{rgb}{0.98,0.98,0.98}
+
+\lstdefinelanguage{PSpice}{
+    morekeywords={VCC,VEE,DC,PULSE,SUBCKT,ENDS,OPTIONS,TRAN,PROBE64,END,model},
+    sensitive=false,
+    morecomment=[l]{*}
+}
+
+\lstset{
+    language=PSpice,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{mygreen}\itshape,
+    frame=single,
+    keepspaces=true,
+    keywordstyle=\color{blue}\bfseries,
+    numbers=left,
+    numbersep=8pt,
+    numberstyle=\tiny\color{mygray},
+    rulecolor=\color{black!40},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    stringstyle=\color{mymauve},
+    tabsize=4
+}
+
+\usepackage{url}
+\usepackage[unicode, hidelinks]{hyperref}
+
+% Cấu hình Header & Footer đồng bộ cho báo cáo bài tập lớn
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[L]{\small MẠCH TẠO SÓNG VUÔNG TAM GIÁC}
+    \fancyfoot[R]{\small Trang {\thepage}/\pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.3pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small \nouppercase{\leftmark}}
+\fancyfoot[L]{\small MẠCH TẠO SÓNG VUÔNG TAM GIÁC}
+\fancyfoot[R]{\small Trang {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% ==================== TRANG BÌA ====================
+\pagenumbering{gobble}
+\input{src/titlepage}
+
+% ==================== MỤC LỤC ======================
+\pagenumbering{roman}
+\fancyfoot[R]{\small Trang \thepage}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[L]{\small MẠCH TẠO SÓNG VUÔNG TAM GIÁC}
+    \fancyfoot[R]{\small Trang \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.3pt}
+}
+\tableofcontents
+
+% ==================== NỘI DUNG BÁO CÁO =============
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\fancyfoot[R]{\small Trang {\thepage}/\pageref{LastPage}}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[L]{\small MẠCH TẠO SÓNG VUÔNG TAM GIÁC}
+    \fancyfoot[R]{\small Trang {\thepage}/\pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.3pt}
+}
+\normalsize
+\renewcommand{\arraystretch}{1.35}
+\raggedbottom
+\setlength{\parskip}{6pt}
+
+\input{src/chapter1_tong_quan}
+\input{src/chapter2_mach_gian_tiep}
+\input{src/chapter3_mach_truc_tiep}
+\input{src/chapter4_mo_phong_so_sanh}
+\input{src/chapter5_ung_dung_thuc_te}
+
+% ==================== TÀI LIỆU THAM KHẢO ===========
+\input{src/bibliography}
+
+\end{document}

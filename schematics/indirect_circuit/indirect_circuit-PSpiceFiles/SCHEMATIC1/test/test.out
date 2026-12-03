@@ -1,0 +1,210 @@
+
+**** 11/29/26 10:45:46 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-test"  [ C:\Users\ThinkPad\Documents\EE5210_Analyze_And_Design_Of_Electric_Circuit\square_triangle_wave_gene
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "test.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\cds_spb_home\cdssetup\OrCAD_PSpiceTIPSpice_Install\23.1.0\PSpice.ini file:
+.lib "nom_pspti.lib" 
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 10ms 0 
+.OPTIONS ADVCONV
+.OPTIONS FILEMODELSEARCH
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source INDIRECT_CIRCUIT
+V_V_VCC         VCC 0 15Vdc
+C_C1         0 N00049  0.1u IC=0.1V 
+V_V_VEE         VEE 0 -15Vdc
+R_R2         N00041 VOUT_SQUARE  10k TC=0,0 
+R_R3         0 N00041  10k TC=0,0 
+R_R4         VOUT_SQUARE N00073  10k TC=0,0 
+X_IC1         N00041 N00049 VCC VEE VOUT_SQUARE LM741
+R_R5         N00073 VOUT_TRIANGLE  100k TC=0,0 
+X_IC2         N00085 N00073 VCC VEE VOUT_TRIANGLE LM741
+C_C2         N00073 VOUT_TRIANGLE  0.1u  
+R_R6         0 N00085  9.1k TC=0,0 
+R_R1         N00049 VOUT_SQUARE  10k TC=0,0 
+
+**** RESUMING test.cir ****
+.END
+
+**** 11/29/26 10:45:46 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-test"  [ C:\Users\ThinkPad\Documents\EE5210_Analyze_And_Design_Of_Electric_Circuit\square_triangle_wave_gene
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_IC1.DX        X_IC2.DX        
+          IS    1.000000E-15    1.000000E-15 
+
+
+**** 11/29/26 10:45:46 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-test"  [ C:\Users\ThinkPad\Documents\EE5210_Analyze_And_Design_Of_Electric_Circuit\square_triangle_wave_gene
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_IC1.QX        X_IC2.QX        
+               NPN             NPN             
+       LEVEL    1               1            
+          IS  100.000000E-18  100.000000E-18 
+          BF  625             625            
+          NF    1               1            
+          BR    1               1            
+          NR    1               1            
+         ISS    0               0            
+          RE    0               0            
+          RC    0               0            
+         CJE    0               0            
+         VJE     .75             .75         
+         CJC    0               0            
+         VJC     .75             .75         
+         MJC     .33             .33         
+        XCJC    1               1            
+         CJS    0               0            
+         VJS     .75             .75         
+          KF    0               0            
+          AF    1               1            
+          CN    2.42            2.42         
+           D     .87             .87         
+
+
+**** 11/29/26 10:45:46 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-test"  [ C:\Users\ThinkPad\Documents\EE5210_Analyze_And_Design_Of_Electric_Circuit\square_triangle_wave_gene
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   15.0000  (  VEE)  -15.0000  (N00041)    -.1010 (N00049)    -.1000     
+
+(N00073) 463.0E-06 (N00085)-526.8E-06 (X_IC1.3)    -.1005                       
+
+(X_IC1.4)    -.7967                   (X_IC1.5)   14.9740                       
+
+(X_IC1.6)   14.9740                   (X_IC1.7)    -.1000                       
+
+(X_IC1.8)   13.3700                   (X_IC1.9)    -.2087                       
+
+(X_IC2.3)-31.91E-06                   (X_IC2.4)    -.6962                       
+
+(X_IC2.5)   14.9740                   (X_IC2.6)   14.9740                       
+
+(X_IC2.7) 473.2E-06                   (X_IC2.8)   13.3700                       
+
+(X_IC2.9)    2.0331                   (X_IC1.10)  -13.3700                      
+
+(X_IC1.15)    -.2087                  (X_IC1.16)-3.178E-06                      
+
+(X_IC1.17)    0.0000                  (X_IC1.20)    -.0214                      
+
+(X_IC1.21)    -.3814                  (X_IC1.22)    -.2014                      
+
+(X_IC1.23)    -.2087                  (X_IC1.24)    -.2062                      
+
+(X_IC1.25)    -.2102                  (X_IC1.26)     .4486                      
+
+(X_IC1.27)    -.8514                  (X_IC1.49)    0.0000                      
+
+(X_IC1.98)    0.0000                  (X_IC2.10)  -13.3700                      
+
+(X_IC2.15)    2.0331                  (X_IC2.16)-1.009E-09                      
+
+(X_IC2.17)    0.0000                  (X_IC2.20)    2.2094                      
+
+(X_IC2.21)    1.8494                  (X_IC2.22)    2.0294                      
+
+(X_IC2.23)    2.0331                  (X_IC2.24)    2.0348                      
+
+(X_IC2.25)    2.0310                  (X_IC2.26)    2.6794                      
+
+(X_IC2.27)    1.3794                  (X_IC2.49)    0.0000                      
+
+(X_IC2.98)    0.0000                  (VOUT_SQUARE)    -.2014                   
+
+(VOUT_TRIANGLE)    2.0294             
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V_VCC     -3.395E-03
+    V_V_VEE      3.416E-03
+    X_IC1.V2     1.358E-11
+    X_IC1.V3     1.316E-11
+    X_IC1.V6    -9.891E-05
+    X_IC1.V7    -5.854E-05
+    X_IC1.V5    -1.737E-13
+    X_IC1.V4    -1.883E-13
+    X_IC2.V2     1.134E-11
+    X_IC2.V3     1.540E-11
+    X_IC2.V6    -6.675E-05
+    X_IC2.V7    -8.704E-05
+    X_IC2.V5    -1.847E-13
+    X_IC2.V4    -1.773E-13
+
+    TOTAL POWER DISSIPATION   1.02E-01  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 11/29/26 10:45:46 **** PSpice 23.1.0 (30 January 2024) *** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-test"  [ C:\Users\ThinkPad\Documents\EE5210_Analyze_And_Design_Of_Electric_Circuit\square_triangle_wave_gene
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =        2.20
+

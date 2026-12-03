@@ -1,0 +1,252 @@
+\chapter{Tổng quan và Cơ sở lý thuyết}
+
+\section{Đặt vấn đề và mục tiêu bài tập lớn}
+
+Trong kỹ thuật mạch điện tử tương tự và điện tử công suất, các mạch phát tín hiệu không sin (Non-sinusoidal Waveform Generators) -- đặc biệt là mạch phát đồng thời \textbf{sóng vuông (Square Wave)} và \textbf{sóng tam giác (Triangle Wave)} -- đóng vai trò là khối chức năng nền tảng trong rất nhiều hệ thống thực tế \cite{SedraSmith2020, Franco2014}:
+\begin{itemize}
+    \item \textbf{Hệ thống điều chế độ rộng xung (PWM):} Sóng tam giác có độ tuyến tính cao được dùng làm sóng mang (Carrier) so sánh với tín hiệu điều khiển để tạo xung kích đóng cắt cho các bộ biến đổi nguồn xung DC--DC, bộ nghịch lưu (Inverter) và mạch điều khiển động cơ.
+    \item \textbf{Thiết bị đo lường và máy phát hàm (Function Generator):} Cung cấp đồng thời xung vuông chuẩn định thời, sóng tam giác quét tuyến tính và làm tín hiệu đầu vào cho các mạch sửa dạng sóng (Wave-shaping) tạo sóng sin trên dải tần rộng.
+    \item \textbf{Mạch dao động điều khiển bằng điện áp (VCO) và tạo thời gian quét:} Ứng dụng trong vòng khóa pha (PLL), biến đổi tương tự -- số (ADC tích phân hai sườn) và các hệ thống thông tin, điều khiển tự động.
+\end{itemize}
+
+Bài tập lớn này tập trung nghiên cứu, chứng minh toán học chi tiết từ các định luật mạch cơ bản và kiểm chứng mô phỏng trên phần mềm Cadence OrCAD / PSpice A/D cho hai cấu trúc mạch tạo sóng vuông -- tam giác điển hình sử dụng khuếch đại thuật toán (Op-Amp) \texttt{LM741} \cite{TI_LM741}:
+\begin{enumerate}
+    \item \textbf{Mạch tạo sóng vuông -- tam giác gián tiếp (vòng hở 2 tầng nối tiếp):} Ghép nối tiếp tầng dao động đa hài tự kích tạo sóng vuông với tầng tích phân RC thực tế tạo sóng tam giác.
+    \item \textbf{Mạch tạo sóng vuông -- tam giác trực tiếp (vòng kín hồi tiếp toàn cục):} Khép kín vòng hồi tiếp giữa khối so sánh trễ Schmitt Trigger không đảo và khối tích phân đảo RC.
+\end{enumerate}
+
+Báo cáo được thực hiện theo hai phương pháp bổ trợ nhau: \textbf{phân tích giải tích} dựa trên mô hình Op-Amp lý tưởng và phương pháp điện thế nút (trình bày ở Mục~\ref{sec:method}), và \textbf{mô phỏng kiểm chứng} trên Cadence PSpice A/D. Nội dung được bố cục như sau: Chương~1 trình bày cơ sở lý thuyết và phương pháp phân tích; Chương~2 và Chương~3 lần lượt chứng minh, thiết kế và khảo sát mạch gián tiếp và mạch trực tiếp; Chương~4 mô phỏng và so sánh hai mạch; Chương~5 trình bày các ứng dụng thực tế và kết luận.
+
+\section{Khái niệm và đặc trưng toán học của sóng vuông và sóng tam giác}
+
+\subsection{Sóng vuông (Square Wave)}
+
+Sóng vuông là tín hiệu tuần hoàn có chu kỳ $T$ (tần số $f = 1/T$), trong đó điện áp chuyển mạch tức thời giữa hai mức biên độ không đổi đối xứng $+V_m$ và $-V_m$:
+\begin{equation}
+    v_{sq}(t) =
+    \begin{cases}
+        +V_m, & 0 \le t < T_1 \\
+        -V_m, & T_1 \le t < T_1 + T_2 = T
+    \end{cases}
+    \label{eq:sq_def}
+\end{equation}
+Các thông số đặc trưng cơ bản của sóng vuông bao gồm:
+\begin{itemize}
+    \item Biên độ đỉnh: $V_{sq,peak} = V_m$; biên độ đỉnh -- đỉnh: $V_{sq,pp} = 2V_m$.
+    \item Hệ số lấp đầy (Duty Cycle):
+    \begin{equation}
+        D = \frac{T_1}{T} \times 100\% = \frac{T_1}{T_1 + T_2} \times 100\%
+        \label{eq:duty_def}
+    \end{equation}
+    Khi $T_1 = T_2 = T/2$, tín hiệu là \textbf{sóng vuông đối xứng} có $D = 50\%$ và giá trị trung bình một chiều bằng $0\ V$.
+\end{itemize}
+
+\subsection{Sóng tam giác (Triangle Wave) và quan hệ tích phân}
+
+Sóng tam giác là tín hiệu tuần hoàn cùng chu kỳ $T$, trong đó điện áp biến thiên \textbf{tuyến tính từng đoạn theo thời gian} giữa đỉnh âm $-V_{\Delta}$ và đỉnh dương $+V_{\Delta}$:
+\begin{equation}
+    v_{tri}(t) =
+    \begin{cases}
+        +V_{\Delta} - \dfrac{2V_{\Delta}}{T_1}\, t, & 0 \le t < T_1 \\[10pt]
+        -V_{\Delta} + \dfrac{2V_{\Delta}}{T_2}\, (t - T_1), & T_1 \le t < T
+    \end{cases}
+    \label{eq:tri_def}
+\end{equation}
+Khi $T_1 = T_2 = T/2$, hai sườn lên và xuống có độ dốc bằng nhau về độ lớn, tạo thành \textbf{sóng tam giác cân đối xứng}. Khi $T_1 \ne T_2$, dạng sóng trở thành tam giác lệch hoặc \textbf{sóng răng cưa (Sawtooth Wave)}.
+
+Về mặt giải tích, đạo hàm bậc nhất theo thời gian của hàm bậc nhất là hằng số; ngược lại, \textbf{nguyên hàm (tích phân theo thời gian) của sóng vuông đối xứng chính là sóng tam giác đối xứng} (kèm dấu đảo nếu qua bộ tích phân đảo). Mối quan hệ đồng bộ về thời gian giữa hai dạng sóng được minh họa trên Hình~\ref{fig:waveform_relation}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+        % Trục sóng vuông
+        \draw[->, thick] (0, 3.4) -- (11.0, 3.4) node[right] {$t$};
+        \draw[->, thick] (0, 2.0) -- (0, 4.8) node[above] {$v_{sq}(t)$};
+        \draw[dashed, gray] (0, 4.35) node[left, black] {$+V_m$} -- (10.4, 4.35);
+        \draw[dashed, gray] (0, 2.45) node[left, black] {$-V_m$} -- (10.4, 2.45);
+        \draw[very thick, blue!80!black]
+            (0, 3.4) -- (0, 4.35) -- (2.5, 4.35) -- (2.5, 2.45) -- (5.0, 2.45)
+            -- (5.0, 4.35) -- (7.5, 4.35) -- (7.5, 2.45) -- (10.0, 2.45) -- (10.0, 3.4);
+
+        % Đường gióng chu kỳ
+        \draw[dotted, thick, gray] (2.5, -1.0) -- (2.5, 4.35);
+        \draw[dotted, thick, gray] (5.0, -1.0) -- (5.0, 4.35);
+        \draw[dotted, thick, gray] (7.5, -1.0) -- (7.5, 4.35);
+        \draw[dotted, thick, gray] (10.0, -1.0) -- (10.0, 4.35);
+
+        % Trục sóng tam giác (tích phân đảo)
+        \draw[->, thick] (0, 0) -- (11.0, 0) node[right] {$t$};
+        \draw[->, thick] (0, -1.35) -- (0, 1.45) node[above] {$v_{tri}(t)$};
+        \draw[dashed, gray] (0, 0.95) node[left, black] {$+V_{\Delta}$} -- (10.4, 0.95);
+        \draw[dashed, gray] (0, -0.95) node[left, black] {$-V_{\Delta}$} -- (10.4, -0.95);
+        \draw[very thick, red!80!black]
+            (0, 0.95) -- (2.5, -0.95) -- (5.0, 0.95) -- (7.5, -0.95) -- (10.0, 0.95);
+
+        % Nhãn thời gian
+        \node[below] at (2.5, -1.0) {$T/2$};
+        \node[below] at (5.0, -1.0) {$T$};
+        \node[below] at (7.5, -1.0) {$3T/2$};
+        \node[below] at (10.0, -1.0) {$2T$};
+        \node[left] at (0, 3.4) {$0$};
+        \node[left] at (0, 0) {$0$};
+    \end{tikzpicture}
+    \caption{Quan hệ thời gian giữa sóng vuông $v_{sq}(t)$ và sóng tam giác $v_{tri}(t)$ qua khâu tích phân đảo.}
+    \label{fig:waveform_relation}
+\end{figure}
+
+\section{Lý thuyết Khuếch đại thuật toán (Op-Amp) lý tưởng}
+
+Một bộ khuếch đại thuật toán (Op-Amp) được nuôi bởi nguồn đối xứng $\pm V_{CC}$ trong mô hình lý tưởng có các đặc tính sau \cite{SedraSmith2020, Boylestad2012}:
+\begin{itemize}
+    \item Độ lợi điện áp vi sai vòng hở vô cùng lớn: $A_{OL} \to \infty$.
+    \item Tổng trở ngõ vào vi sai vô cùng lớn: $R_{in} \to \infty$, suy ra dòng điện đi vào hai chân tín hiệu luôn bằng không:
+    \begin{equation}
+        I^+ = 0, \qquad I^- = 0
+        \label{eq:opamp_current}
+    \end{equation}
+    \item Tổng trở ngõ ra bằng không: $R_{out} = 0$ (điện áp ngõ ra độc lập với dòng tải trong giới hạn cho phép).
+    \item Băng thông $BW \to \infty$, tốc độ tăng áp (Slew Rate) $SR \to \infty$, điện áp lệch không ngõ vào $V_{OS} = 0\ V$ và dòng phân cực ngõ vào $I_B = 0\ A$.
+\end{itemize}
+
+Trong các mạch tạo sóng vuông -- tam giác, Op-Amp hoạt động ở \textbf{hai chế độ đối lập}:
+\begin{enumerate}
+    \item \textbf{Chế độ khuếch đại tuyến tính (có hồi tiếp âm ổn định -- Khối tích phân RC):}
+    Khi ngõ ra chưa chạm ngưỡng bão hòa, do $V_{out} = A_{OL}(V^+ - V^-)$ hữu hạn với $A_{OL} \to \infty$, hiệu điện thế giữa hai ngõ vào tiến về không (\textbf{nguyên lý ngắn mạch ảo -- Virtual Short}):
+    \begin{equation}
+        V^+ = V^-
+        \label{eq:virtual_short}
+    \end{equation}
+    Nếu chân không đảo nối đất ($V^+ = 0\ V$) thì chân đảo cũng có thế bằng không ($V^- = 0\ V$), gọi là \textbf{đất ảo (Virtual Ground)}.
+    \item \textbf{Chế độ phi tuyến / so sánh bão hòa (vòng hở hoặc có hồi tiếp dương -- Khối đa hài, Schmitt Trigger):}
+    Hồi tiếp dương đẩy ngõ ra lập tức bão hòa ở một trong hai mức điện áp cực đại $\pm V_{sat}$ tùy theo dấu của hiệu điện thế vi sai $(V^+ - V^-)$:
+    \begin{equation}
+        V_{out} =
+        \begin{cases}
+            +V_{sat}, & \mbox{khi}\ V^+ > V^- \\
+            -V_{sat}, & \mbox{khi}\ V^+ < V^-
+        \end{cases}
+        \label{eq:opamp_sat}
+    \end{equation}
+    Với Op-Amp lý tưởng thuần túy thì $V_{sat} = V_{CC}$; đối với vi mạch thực tế \texttt{LM741} cấp nguồn $\pm 15\ V$, do sụt áp trên tầng đệm đẩy kéo BJT ở ngõ ra nên $V_{sat} \approx \pm 13.87\ V$ (và $V_{sat} \approx \pm 10.94\ V$ khi cấp nguồn $\pm 12\ V$) trong mô hình SPICE của PSpice for TI \cite{TI_LM741}.
+\end{enumerate}
+
+\section{Phương pháp phân tích mạch sử dụng trong báo cáo}
+\label{sec:method}
+
+Toàn bộ các chứng minh trong báo cáo (mạch tích phân ở mục tiếp theo, mạch gián tiếp ở Chương~2 và mạch trực tiếp ở Chương~3) được thực hiện thống nhất theo \textbf{phương pháp điện thế nút (Nodal Analysis)} kết hợp \textbf{mô hình Op-Amp lý tưởng} và \textbf{phương pháp giải tích từng đoạn (Piecewise Analysis)} trong miền thời gian \cite{SedraSmith2020, Boylestad2012}:
+\begin{enumerate}
+    \item \textbf{Mô hình hóa Op-Amp:} Thay mỗi Op-Amp bằng mô hình lý tưởng ở trên: dòng vào hai chân bằng không \eqref{eq:opamp_current}; xác định chế độ làm việc của từng Op-Amp -- tuyến tính (hồi tiếp âm, áp dụng ngắn mạch ảo \eqref{eq:virtual_short}) hoặc bão hòa (hồi tiếp dương, ngõ ra $\pm V_{sat}$ theo \eqref{eq:opamp_sat}).
+    \item \textbf{Viết phương trình nút:} Chọn đất ($0\ V$) làm gốc điện thế, biểu diễn điện áp trên mỗi nhánh bằng hiệu điện thế hai nút (định luật Kirchhoff về điện áp -- KVL), dòng qua điện trở theo định luật Ohm $i_R = u_R/R$ và dòng qua tụ theo $i_C = C\,du_C/dt$; sau đó cân bằng dòng tại các nút chân Op-Amp (định luật Kirchhoff về dòng điện -- KCL).
+    \item \textbf{Giải phương trình theo từng khoảng thời gian:} Vì ngõ ra tầng so sánh chỉ nhận hai mức $\pm V_{sat}$, mỗi nửa chu kỳ được xét như một mạch tuyến tính với nguồn không đổi. Phương trình thu được là phương trình vi phân tuyến tính bậc nhất, có nghiệm tổng quát:
+    \begin{equation}
+        x(t) = x(\infty) + \left[x(0^+) - x(\infty)\right]e^{-t/\tau}
+        \label{eq:first_order_sol}
+    \end{equation}
+    hoặc suy biến thành hàm tuyến tính theo thời gian khi tụ được nạp bằng dòng không đổi (mạch tích phân lý tưởng).
+    \item \textbf{Ghép nối các khoảng thời gian:} Sử dụng tính liên tục điện áp trên tụ $u_C(0^-) = u_C(0^+)$, điều kiện lật trạng thái $V^+ = V^-$ của tầng so sánh và điều kiện tuần hoàn ở trạng thái xác lập để xác định các ngưỡng, thời gian $T_1, T_2$, chu kỳ $T$, tần số $f$ và biên độ các dạng sóng.
+    \item \textbf{Kiểm chứng:} Các kết quả giải tích được đối chiếu với mô phỏng miền thời gian trên Cadence PSpice A/D dùng mô hình \texttt{LM741} thực tế (Chương~4).
+\end{enumerate}
+
+\section{Chứng minh mạch tích phân đảo RC dùng Op-Amp}
+
+Xét mạch tích phân đảo RC cơ bản gồm điện trở $R$ nối từ nguồn $V_{in}(t)$ tới chân đảo (\texttt{-}), tụ điện $C$ nối hồi tiếp âm từ ngõ ra $V_{out}(t)$ về chân đảo (\texttt{-}), và chân không đảo (\texttt{+}) nối đất ($0\ V$). Trên Hình~\ref{fig:opamp_integrator}, $R$ và $C$ tương ứng với $R_1$ và $C_f$. Mạch được phân tích theo phương pháp điện thế nút đã trình bày ở Mục~\ref{sec:method}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/opamp_integrator.png}
+    \caption{Sơ đồ mạch tích phân đảo dùng Op-Amp, có tải $R_L$ ở ngõ ra \cite{CircuitsToday_IntegratorCircuit}.}
+    \label{fig:opamp_integrator}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Áp dụng mô hình Op-Amp lý tưởng:} Do mạch có hồi tiếp âm qua tụ $C$ và $V^+ = 0\ V$, theo \eqref{eq:opamp_current} và \eqref{eq:virtual_short} ta có:
+    \begin{equation}
+        I^- = 0, \qquad V^- = V^+ = 0\ V
+    \end{equation}
+    \item \textbf{Áp dụng định luật Kirchhoff về điện áp (KVL) và định luật Ohm trên các nhánh:}
+    \begin{itemize}
+        \item Nhánh điện trở vào $R$ (chiều dòng $i_R$ từ $V_{in}$ vào nút $V^-$):
+        \begin{equation}
+            u_R(t) = V_{in}(t) - V^- = V_{in}(t) \implies i_R(t) = \frac{V_{in}(t)}{R}
+        \end{equation}
+        \item Nhánh tụ hồi tiếp $C$ (chọn chiều dòng $i_C$ từ nút $V^-$ ra $V_{out}$, điện áp tụ $u_C = V^- - V_{out}$):
+        \begin{equation}
+            u_C(t) = V^- - V_{out}(t) = -V_{out}(t) \implies i_C(t) = C\frac{du_C(t)}{dt} = -C\frac{dV_{out}(t)}{dt}
+        \end{equation}
+    \end{itemize}
+    \item \textbf{Áp dụng định luật Kirchhoff về dòng điện (KCL) tại nút đảo $V^-$:}
+    \begin{equation}
+        i_R(t) = i_C(t) + I^- \implies \frac{V_{in}(t)}{R} = -C\frac{dV_{out}(t)}{dt}
+    \end{equation}
+    Rút ra phương trình vi phân và lấy tích phân hai vế từ thời điểm $t_0$ đến $t$:
+    \begin{equation}
+        \frac{dV_{out}(t)}{dt} = -\frac{1}{RC}V_{in}(t) \implies V_{out}(t) = V_{out}(t_0) - \frac{1}{RC}\int_{t_0}^{t} V_{in}(\tau)\,d\tau
+        \label{eq:ideal_integrator}
+    \end{equation}
+\end{enumerate}
+
+Với mạch tích phân lý tưởng, khi $V_{in}(t)$ là sóng vuông đối xứng biên độ $\pm V_{in}$, chu kỳ $T = 1/f$: trong nửa chu kỳ dương ($+V_{in}$), tốc độ biến thiên $\frac{dV_{out}}{dt} = -\frac{V_{in}}{RC} < 0$ không đổi nên $V_{out}(t)$ giảm tuyến tính; trong nửa chu kỳ âm ($-V_{in}$), $\frac{dV_{out}}{dt} = +\frac{V_{in}}{RC} > 0$ nên $V_{out}(t)$ tăng tuyến tính. Biên độ đỉnh -- đỉnh thu được sau thời gian $\Delta t = T/2$ là:
+\begin{equation}
+    V_{out,pp} = \frac{V_{in}}{RC}\cdot \frac{T}{2} = \frac{V_{in}}{2 f R C}
+    \label{eq:integrator_vpp}
+\end{equation}
+
+\textbf{Mạch tích phân thực tế có điện trở hồi tiếp:} Khi không có đường hồi tiếp một chiều, điện áp lệch không và dòng phân cực ngõ vào có thể làm ngõ ra trôi tới bão hòa \cite{Franco2014}. Để hạn chế hiện tượng này, mạch trên Hình~\ref{fig:practical_opamp_integrator} mắc thêm $R_f$ song song với tụ $C$ \cite{CircuitsToday_IntegratorCircuit}. Trong hình, $R=R_1$ và $C=C_f$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/practical_opamp_integrator.png}
+    \caption{Mạch tích phân đảo có điện trở hồi tiếp $R_f$ và tải $R_L$ \cite{CircuitsToday_IntegratorCircuit}.}
+    \label{fig:practical_opamp_integrator}
+\end{figure}
+
+Giả sử Op-Amp lý tưởng và chưa bão hòa, $V^- = 0$. Áp dụng KCL tại nút đảo cho cả hai nhánh hồi tiếp:
+\begin{equation}
+    \frac{V_{in}(t)}{R}
+    = -\frac{V_{out}(t)}{R_f} - C\frac{dV_{out}(t)}{dt}
+    \quad\Longleftrightarrow\quad
+    R_f C\frac{dV_{out}(t)}{dt} + V_{out}(t)
+    = -\frac{R_f}{R}V_{in}(t)
+    \label{eq:practical_integrator_ode}
+\end{equation}
+Với điều kiện đầu $V_{out}(t_0)$, nghiệm của phương trình là:
+\begin{equation}
+    V_{out}(t) = V_{out}(t_0)e^{-\frac{t-t_0}{R_f C}}
+    - \frac{1}{RC}\int_{t_0}^{t} e^{-\frac{t-\tau}{R_f C}}V_{in}(\tau)\,d\tau
+    \label{eq:practical_integrator_solution}
+\end{equation}
+Điện trở $R_f$ tạo đường hồi tiếp một chiều, giới hạn độ lợi DC từ đầu vào tín hiệu bằng $-R_f/R$ và giảm xu hướng trôi bão hòa; điện áp lệch vẫn có thể gây sai lệch ở ngõ ra. Khi $2\pi f R_f C \gg 1$, trở kháng tụ nhỏ hơn nhiều so với $R_f$ tại tần số làm việc, mạch xấp xỉ bộ tích phân lý tưởng. Vì $R_f$ hữu hạn, các sườn khi tích phân sóng vuông thực tế là những đoạn hàm mũ, gần thẳng trong điều kiện này; công thức \eqref{eq:integrator_vpp} chỉ là xấp xỉ. Biểu thức tích phân ghi trên Hình~\ref{fig:practical_opamp_integrator} cũng là xấp xỉ lý tưởng, còn \eqref{eq:practical_integrator_ode} và \eqref{eq:practical_integrator_solution} kể đến $R_f$. Trường hợp mạch gián tiếp với $R_f=R_5$, $R=R_4$ và $C=C_2$ được phân tích ở Chương~2.
+
+\textbf{Tác dụng của tải \texorpdfstring{$R_L$}{RL}:} $R_L$ là điện trở tải nối từ ngõ ra xuống đất, không phải điện trở hồi tiếp $R_f$. Với chiều dòng từ ngõ ra xuống đất, dòng tải là:
+\begin{equation}
+    i_L(t) = \frac{V_{out}(t)}{R_L}
+\end{equation}
+Trong mô hình Op-Amp lý tưởng, $R_L$ không xuất hiện trong KCL tại nút đảo và không làm đổi \eqref{eq:practical_integrator_ode}; Op-Amp cấp hoặc hút dòng tải cùng dòng hồi tiếp. Với Op-Amp thực tế, cần kiểm tra tổng dòng ngõ ra, kể cả dòng tải và dòng qua $R_f$, $C$, theo giới hạn cấp và hút dòng của linh kiện. Tải quá nhỏ có thể làm giảm biên độ hoặc gây méo; chọn $R_L$ đủ lớn hoặc dùng tầng đệm nếu cần.
+
+\section{Phân loại cấu trúc mạch tạo sóng vuông -- tam giác}
+
+Dựa trên cách thức hình thành sóng tam giác và cấu trúc hồi tiếp giữa các tầng khuếch đại thuật toán, mạch phát sóng vuông -- tam giác được chia thành hai phương pháp chính (Hình~\ref{fig:block_classification}):
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/indirect_square_triangle_gen_ref.jpg}
+        \caption{Cấu trúc gián tiếp: dao động đa hài và mạch tích phân nối tiếp \cite{EEEGUIDE_TriangularWave}.}
+        \label{fig:block_classification_indirect}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/direct_square_triangle_gen_ref.jpg}
+        \caption{Cấu trúc trực tiếp: Schmitt Trigger hồi tiếp với mạch tích phân \cite{CircuitsToday_SchmittTrigger}.}
+        \label{fig:block_classification_direct}
+    \end{subfigure}
+    \caption{Các sơ đồ tham khảo cho hai phương pháp tạo sóng vuông -- tam giác.}
+    \label{fig:block_classification}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Phương pháp gián tiếp (Indirect Method):} Tầng 1 tự tạo ra sóng vuông độc lập dựa trên quá trình nạp/xả \textbf{hàm mũ} của tụ $C_1$. Sau đó, sóng vuông này mới được đưa sang Tầng 2 để biến đổi gián tiếp thành sóng tam giác thông qua tụ $C_2$ và trở ổn định DC $R_5$. Do không có hồi tiếp từ Tầng 2 về Tầng 1, biên độ sóng tam giác phụ thuộc ngược vào tần số dao động của Tầng 1 ($V_{tri,pp} \propto 1/f$).
+    \item \textbf{Phương pháp trực tiếp (Direct Method):} Chỉ sử dụng \textbf{một tụ điện định thời duy nhất} nằm trong khối tích phân. Sóng tam giác được tạo ra trực tiếp bằng dòng hằng $\pm V_{sat}/R_3$ và hồi tiếp ngay về ngõ vào khối Schmitt Trigger để tự khống chế đỉnh trên và đỉnh dưới tại $\pm \frac{R_1}{R_2}V_{sat}$, giúp biên độ sóng tam giác hoàn toàn độc lập với tần số dao động và không cần điện trở rò song song tụ tích phân.
+\end{enumerate}
